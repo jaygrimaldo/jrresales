@@ -20,6 +20,15 @@ document.addEventListener('DOMContentLoaded',function(){
     if(qs!==null){qs=qs.trim().slice(0,60);if(qs){try{sessionStorage.setItem('jr_src',qs);}catch(e){}tag=qs;}}
     if(!tag){try{tag=sessionStorage.getItem('jr_src')||'';}catch(e){}}
   }catch(e){}
+  // Guide opens (J.R., 11/29/2026): each tap on an open button sends a Meta Pixel event "GuideOpen"
+  // with the guide's name and the source tag. Nothing about the visitor is sent.
+  document.querySelectorAll('a.gopen').forEach(function(a){a.addEventListener('click',function(){
+    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:a.getAttribute('data-guide'),source:tag||(location.pathname.indexOf('fsbo-guide.html')>=0?'letter':'website')});}catch(e){}});});
+  // Share button: the phone's own share menu, or copy the address.
+  document.querySelectorAll('.js-share').forEach(function(b){b.addEventListener('click',function(){
+    var u=b.getAttribute('data-url');
+    if(navigator.share){navigator.share({url:u}).catch(function(){});return;}
+    try{navigator.clipboard.writeText(u).then(function(){b.textContent=b.getAttribute('data-ok');});}catch(e){}});});
   document.querySelectorAll('form.js-fs').forEach(function(form){
     var sf=form.querySelector('input[name=source]');
     if(!sf){sf=document.createElement('input');sf.type='hidden';sf.name='source';sf.value='website';form.appendChild(sf);}

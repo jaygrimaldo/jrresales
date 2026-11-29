@@ -266,7 +266,7 @@ EN = {
     "hm_sold_p": "A few of the homes I've sold for my clients.",
     "hm_sold_btn": "See all my sales",
     "hm_books_h2": "Free Guides & Books",
-    "hm_books_p": "My Seller's Guide walks you through a home sale, step by step. I'll email it to you. I also have two short printed books, one on selling and one for homes that didn't sell the first time. I'll mail those. No cost, no obligation.",
+    "hm_books_p": "My Seller's Guide walks you through a home sale, step by step. It opens right away, no email needed. I also have two short printed books, one on selling and one for homes that didn't sell the first time. I'll mail those. No cost, no obligation.",
     "hm_books_btn": "See the guides and books",
     # home value page
     "hv_h1": "What's my home worth?",
@@ -354,7 +354,7 @@ EN = {
     "bk_req_h2": "Get your free copy",
     "bk_req_p": "I'll mail it to you. Want the others too? Check them as well.",
     "bk_back": "All guides and books",
-    "bk_p_over": "Pick the one you want to know more about. Each page tells you what's inside and lets you ask for a copy. My two guides come by email. The two books are printed and mailed to you. All free, with no cost and no obligation.",
+    "bk_p_over": "Pick the one you want to know more about. Each page tells you what's inside and lets you ask for a copy. My two guides open right away, with no email needed. The two books are printed and mailed to you. All free, with no cost and no obligation.",
     "bk_fields": {"name": "Your name", "email": "Email", "phone": "Phone (optional)",
                   "street": "Street address", "city": "City", "state": "State", "zip": "ZIP",
                   "submit": "Mail me my books",
@@ -423,7 +423,7 @@ ES = {
     "hm_sold_p": "Algunas de las casas que he vendido para mis clientes.",
     "hm_sold_btn": "Ver todas mis ventas",
     "hm_books_h2": "Guías y libros gratis",
-    "hm_books_p": "Mi guía para vendedores le explica la venta de una casa, paso a paso, y está en español. Se la envío por correo electrónico. También tengo dos libros cortos impresos, en inglés: uno sobre vender y otro para casas que no se vendieron la primera vez. Esos se los envío por correo. Sin costo ni compromiso.",
+    "hm_books_p": "Mi guía para vendedores le explica la venta de una casa, paso a paso, y está en español. Se abre enseguida, sin dar su correo. También tengo dos libros cortos impresos, en inglés: uno sobre vender y otro para casas que no se vendieron la primera vez. Esos se los envío por correo. Sin costo ni compromiso.",
     "hm_books_btn": "Ver las guías y libros",
     "hv_h1": "¿Cuánto vale mi casa?",
     "hv_p": "Llene lo que pueda. Yo busco las ventas recientes a su alrededor, reviso los detalles de su casa, y le envío una valuación por escrito en un día hábil.",
@@ -502,7 +502,7 @@ ES = {
     "bk_req_h2": "Pida su copia gratis",
     "bk_req_p": "Se la envío por correo. ¿Quiere los otros también? Márquelos.",
     "bk_back": "Todas las guías y libros",
-    "bk_p_over": "Elija el que quiera conocer. Cada página explica qué trae y le permite pedir una copia. Mis dos guías se las envío por correo electrónico: la guía para vendedores está en español, y la guía para dueños que venden por su cuenta está en inglés. Los dos libros están en inglés, y se los envío impresos por correo. Todo es gratis, sin costo y sin compromiso.",
+    "bk_p_over": "Elija el que quiera conocer. Cada página explica qué trae y le permite pedir una copia. Mis dos guías se abren enseguida, sin dar su correo: la guía para vendedores está en español, y la guía para dueños que venden por su cuenta está en inglés. Los dos libros están en inglés, y se los envío impresos por correo. Todo es gratis, sin costo y sin compromiso.",
     "bk_fields": {"name": "Su nombre", "email": "Correo electrónico", "phone": "Teléfono (opcional)",
                   "street": "Dirección", "city": "Ciudad", "state": "Estado", "zip": "Código postal",
                   "submit": "Envíenme mis libros",
@@ -710,6 +710,10 @@ details.more-boxes label{margin-top:10px}
 .gshort{margin:0;padding-left:1.1em;font-size:.95rem;line-height:1.35}
 .gshort li{margin:2px 0}
 .gagain{margin-top:24px}
+.gopenp{margin:4px 0 10px}.gopenp .btn{display:block;max-width:420px}
+.gextra-h{margin:10px 0 2px;font-weight:600}.gextra{margin:0 0 6px;padding-left:1.1em}.gextra li{margin:6px 0}.gextra span{font-size:.9rem;color:var(--ink-2)}
+.gshare{margin:14px 0;padding:12px 14px;border:1px dashed var(--ridge);border-radius:8px;max-width:560px}.gshare p{margin:0 0 8px}
+.morehelp{margin-top:22px;padding:16px 18px;background:var(--haze);border-radius:10px;max-width:640px}.morehelp h2{font-size:1.15rem;margin:0 0 4px}.morehelp>p{margin:0 0 8px;font-size:.92rem;color:var(--ink-2)}.morehelp ul{margin:0;padding-left:1.1em}.morehelp li{margin:8px 0}.morehelp li span{font-size:.9rem;color:var(--ink-2)}
 /* Seller's Guide pages carry the short bullets; tighten so the button stays near the first phone screen */
 @media(max-width:799px){.gtop.has-short{padding-top:10px}.gtop.has-short .ghead img{width:60px}.gtop.has-short .ghead h1{font-size:1.3rem}
 .gtop.has-short .gshort-h{margin-top:8px}.gtop.has-short .gline{margin:8px 0 10px;font-size:.95rem}
@@ -919,6 +923,15 @@ document.addEventListener('DOMContentLoaded',function(){
     if(qs!==null){qs=qs.trim().slice(0,60);if(qs){try{sessionStorage.setItem('jr_src',qs);}catch(e){}tag=qs;}}
     if(!tag){try{tag=sessionStorage.getItem('jr_src')||'';}catch(e){}}
   }catch(e){}
+  // Guide opens (J.R., 11/29/2026): each tap on an open button sends a Meta Pixel event "GuideOpen"
+  // with the guide's name and the source tag. Nothing about the visitor is sent.
+  document.querySelectorAll('a.gopen').forEach(function(a){a.addEventListener('click',function(){
+    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:a.getAttribute('data-guide'),source:tag||(location.pathname.indexOf('fsbo-guide.html')>=0?'letter':'website')});}catch(e){}});});
+  // Share button: the phone's own share menu, or copy the address.
+  document.querySelectorAll('.js-share').forEach(function(b){b.addEventListener('click',function(){
+    var u=b.getAttribute('data-url');
+    if(navigator.share){navigator.share({url:u}).catch(function(){});return;}
+    try{navigator.clipboard.writeText(u).then(function(){b.textContent=b.getAttribute('data-ok');});}catch(e){}});});
   document.querySelectorAll('form.js-fs').forEach(function(form){
     var sf=form.querySelector('input[name=source]');
     if(!sf){sf=document.createElement('input');sf.type='hidden';sf.name='source';sf.value='website';form.appendChild(sf);}
@@ -1460,11 +1473,11 @@ def page_books(T):
     es = T["lang"] == "es"
     guide = (f'<a href="sellers-guide.html"><img src="{up}{GUIDE_ES["cover"] if es else GUIDE["cover"]}" alt="" width="400" height="518">'
              f'<b>{esc(GUIDE_ES["title"] if es else "Selling Your Home, Step by Step")}</b>'
-             f'<span>{esc("Una guía de 8 páginas para vender su casa, desde prepararla hasta el día del cierre. En español. Se la envío por correo electrónico." if es else "My 8-page guide to selling your home, from getting ready to closing day. Emailed to you.")}</span>'
+             f'<span>{esc("Una guía de 8 páginas para vender su casa, desde prepararla hasta el día del cierre. En español. Se abre enseguida, sin dar su correo." if es else "My 8-page guide to selling your home, from getting ready to closing day. Opens right away, no email needed.")}</span>'
              f'<span class="go btn quiet">{esc("Obtener esta guía" if es else "Get this guide")}</span></a>')
     fsbo = (f'<a href="{up}fsbo-guide-info.html"><img src="{up}{FSBO_GUIDE["cover"]}" alt="" width="400" height="518">'
             f'<b>Selling Your Home on Your Own, Step by Step</b>'
-            f'<span>{esc("Para dueños que venden su casa por su cuenta. Una guía gratis de 8 páginas, con el formulario de divulgación de Carolina del Sur, por correo electrónico. La guía está en inglés." if es else "For owners selling their home on their own. A free 8-page guide, plus the South Carolina disclosure form, emailed to you.")}</span>'
+            f'<span>{esc("Para dueños que venden su casa por su cuenta. Una guía gratis de 8 páginas, con el formulario de divulgación de Carolina del Sur. Se abre enseguida. La guía está en inglés." if es else "For owners selling their home on their own. A free 8-page guide, plus the South Carolina disclosure form. Opens right away, no email needed.")}</span>'
             f'<span class="go btn quiet">{esc("Obtener esta guía" if es else "Get this guide")}</span></a>')
     shelf = guide + fsbo + "".join(
         f'<a href="{b["slug"]}.html"><img src="{up}assets/{b["photo"]}" alt="" width="396" height="601">'
@@ -1880,25 +1893,31 @@ def page_contact(T):
 
 
 # ------------------------------------------------------------- SELLER'S GUIDE
-# Request page for J.R.'s 8-page guide. Emailed, not a plain download (J.R., 11/4/2026).
-# The site address is written jrREsales.com on this page (J.R., 11/4/2026).
+# J.R., 11/29/2026: the Seller's Guide (English and Spanish) and the FSBO guide open right away.
+# No form, no email address. "I want my name out there in people's hands and my advice in their
+# hands a lot more than I want email addresses." (claude/Guides_No_Email_Decision_2026-11-29.md)
+# The Buyer's Guide, the tax-sale guide and the books keep their forms.
+# A "More free help, if you want it" box goes BELOW the open button, never above it.
+# Each tap on an open button is counted as a Meta Pixel event named GuideOpen, with the guide
+# and the source tag (?src=...). J.R. sees the count in Meta Events Manager.
 GUIDE = {
     "title": "Selling Your Home, Step by Step",
     "pdf": "assets/sellers-guide.pdf",
     "cover": "assets/sellers-guide-cover.jpg",
 }
 
-GUIDE_LINE_EN = "Free, 8 pages. I'll email it to you myself, usually within a few hours."
-GUIDE_LINE_ES = "Gratis, 8 páginas. Se la mando yo mismo por correo electrónico, por lo general en unas pocas horas."
+GUIDE_LINE_EN = "Free, 8 pages. Tap the button and it opens right away. No email needed."
+GUIDE_LINE_ES = "Gratis, 8 páginas. Toque el botón y se abre enseguida. No hace falta dar su correo."
 GUIDE_ES = {
     "title": "Cómo vender su casa, paso a paso",
+    "pdf": "assets/guia-vendedores.pdf",
     "cover": "assets/guia-vendedores-cover.jpg",
 }
 
 
 def guide_top(cover, kicker, h1, line, form, bullets=None, bullets_label=""):
-    """Phone-first top of a request page: small cover beside the title, one short line,
-    then the form, all on the first phone screen (J.R., 11/5/2026)."""
+    """Phone-first top of a guide page: small cover beside the title, one short line,
+    then the form or the open button, all on the first phone screen (J.R., 11/5/2026)."""
     short = ""
     if bullets:
         short = (f'<p class="gshort-h">{esc(bullets_label)}</p><ul class="gshort">'
@@ -1911,22 +1930,52 @@ def again_btn(label):
     """Second button at the end of a request page; jumps back up to the form (J.R., 11/6/2026)."""
     return f'<p class="gagain"><a class="btn" href="#request">{esc(label)}</a></p>'
 
+def open_btn(href, label, guide, big=True):
+    """Button that opens a guide PDF in a new tab. data-guide names it for the GuideOpen count."""
+    return (f'<a class="btn{" btn-big" if big else ""} gopen" href="{href}" target="_blank" rel="noopener" '
+            f'data-guide="{esc(guide)}">{esc(label)}</a>')
+
+def more_help(es, up):
+    """The 'More free help, if you want it' box. Goes below the open button (J.R., 11/29/2026)."""
+    if es:
+        items = [(f"{up}sales-list.html", "Una lista de ventas recientes cerca de usted", "Casas parecidas que se vendieron cerca, con los precios reales. La lista está en inglés."),
+                 ("home-value.html", "Cuánto vale su casa", "Una valoración gratis por escrito, preparada por mí."),
+                 ("free-books.html", "Libros gratis sobre vender su casa", "Dos libros cortos impresos, en inglés, que le envío por correo."),
+                 ("newsletter.html", "Mi boletín mensual, Front Porch Notes", "Noticias de las casas de la zona, una vez al mes. En inglés.")]
+        h = "Más ayuda gratis, si la quiere"
+        p = "Nada de esto hace falta para abrir la guía. Es solo por si le sirve."
+    else:
+        items = [("sales-list.html", "A list of recent sales near you", "Similar homes that sold near you, with the real sold prices."),
+                 ("home-value.html", "What your home is worth", "A free written home value, prepared by me."),
+                 ("free-books.html", "Free books on selling your home", "Two short printed books, mailed to you."),
+                 ("newsletter.html", "My monthly newsletter, Front Porch Notes", "Local home news, once a month.")]
+        h = "More free help, if you want it"
+        p = "None of this is needed to open the guide. It's here in case it helps."
+    li = "".join(f'<li><a href="{a}">{esc(b)}</a><br><span>{esc(c)}</span></li>' for a, b, c in items)
+    return f'<div class="morehelp"><h2>{esc(h)}</h2><p>{esc(p)}</p><ul>{li}</ul></div>'
+
+def share_line(es, short_url, what):
+    """Share-with-a-friend line. The Share button uses the phone's own share menu; otherwise it copies the address."""
+    if es:
+        t = f"¿Conoce a alguien que esté pensando en {what}? Pásele esta guía: {short_url}"
+        b, ok = "Compartir esta guía", "Dirección copiada"
+    else:
+        t = f"Know someone thinking about {what}? Pass this guide along: {short_url}"
+        b, ok = "Share this guide", "Address copied"
+    return (f'<div class="gshare"><p>{esc(t)}</p><button type="button" class="btn quiet js-share" '
+            f'data-url="https://{short_url}" data-ok="{esc(ok)}">{esc(b)}</button></div>')
+
 def page_guide(T=None):
     es = bool(T) and T["lang"] == "es"
     up = "../" if es else ""
     cov = GUIDE_ES["cover"] if es else GUIDE["cover"]
+    pdf = up + (GUIDE_ES["pdf"] if es else GUIDE["pdf"])
     cover = ""
     if (SRC / cov).exists():
         alt = ("Portada de la guía para vendedores, Cómo vender su casa, paso a paso" if es
                else "Cover of the Seller's Guide, Selling Your Home, Step by Step")
-        cover = f'<img src="{up}{cov}" alt="{esc(alt)}" width="400" height="518">'
+        cover = f'<a href="{pdf}" target="_blank" rel="noopener" class="gopen" data-guide="{"sellers-guide-es" if es else "sellers-guide"}"><img src="{up}{cov}" alt="{esc(alt)}" width="400" height="518"></a>'
     if es:
-        fields = ('<input type="hidden" name="idioma" value="es">'
-                  + '<div class="two">' + field("name", "Su nombre", req=True) + field("email", "Correo electrónico", "email", req=True) + '</div>'
-                  + '<p class="fine">También recibirá mi boletín mensual, Front Porch Notes, que está en inglés. '
-                    'Puede cancelarlo cuando quiera. Nunca vendo su información. La uso solo para contestarle y enviarle lo que pidió.</p>')
-        form = mail_form(T, "es", "Solicitud: Guía para vendedores (español)", fields, "Envíeme la guía", "sg-form",
-                         ok="Gracias. Recibí su solicitud. Le enviaré la guía yo mismo por correo electrónico, por lo general en unas pocas horas.")
         parts = [
             ("Parte 1: Antes de poner su casa a la venta", "Qué arreglar, qué limpiar y qué puede esperar. Los papeles que conviene reunir. Cómo prepararse para el día de las fotos. Cómo fijamos el precio. Y cómo comprar su próxima casa al mismo tiempo."),
             ("Parte 2: Mientras su casa está a la venta", "Cómo los compradores encuentran su casa. Cómo se programan las visitas, cómo funciona la caja para la llave y qué hacer antes de que lleguen los compradores. Y qué pensar de los comentarios de los compradores."),
@@ -1935,14 +1984,9 @@ def page_guide(T=None):
         kicker, h1 = "Guía gratis para vendedores", GUIDE_ES["title"]
         p1 = ("¿Está pensando en vender? Esta guía corta le explica toda la venta, desde que prepara su casa para ponerla a la venta "
               "hasta el día en que entrega las llaves. Son 8 páginas, en palabras sencillas, y la escribí yo a partir de mis propias ventas aquí en el Upstate.")
-        p2 = "Dígame a dónde se la envío. Se la mando yo mismo por correo electrónico, por lo general en unas pocas horas. Es gratis."
-        btn, inside, req_h2 = "Envíeme la guía", "Qué contiene", "Pida su copia gratis"
+        btn, inside = "Abrir la guía ahora", "Qué contiene"
+        guide_id, short_url, what = "sellers-guide-es", "jrREsales.com/guia", "vender su casa"
     else:
-        fields = ('<div class="two">' + field("name", "Your name", req=True) + field("email", "Email", "email", req=True) + '</div>'
-                  + '<p class="fine">You\'ll also get my monthly newsletter, Front Porch Notes. '
-                    'You can stop it anytime. I never sell your information. I use it only to answer you and to send what you asked for.</p>')
-        form = mail_form(EN, "en", "Seller's Guide request from jrREsales.com", fields, "Email me the guide", "sg-form",
-                         ok="Thank you. I got your request. I'll email the guide to you myself, usually within a few hours.")
         parts = [
             ("Part 1: Getting ready to list", "What to fix, what to clean, and what can wait. The papers to gather. How to get ready for photo day. How we set your price. And how to buy your next home at the same time."),
             ("Part 2: While your home is for sale", "How buyers find your home. How showings get booked, how the lockbox works, and what to do before buyers arrive. And what to make of buyer feedback."),
@@ -1951,8 +1995,8 @@ def page_guide(T=None):
         kicker, h1 = "Free Seller's Guide", "Selling Your Home, Step by Step"
         p1 = ("Thinking about selling? This short guide walks you through the whole sale, from getting ready to list to the day you hand over the keys. "
               "It's 8 pages, in plain English, and written by me from my own sales here in the Upstate.")
-        p2 = "Tell me where to send it. I'll email it to you myself, usually within a few hours. It's free."
-        btn, inside, req_h2 = "Email me the guide", "What's inside", "Get your free copy"
+        btn, inside = "Open the guide now", "What's inside"
+        guide_id, short_url, what = "sellers-guide", "jrREsales.com/guide", "selling their home"
     p_html = "".join(f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in parts)
     line = (GUIDE_LINE_ES if es else GUIDE_LINE_EN)
     short = ([ "Antes de vender: arreglos, papeles, fotos, precio",
@@ -1961,32 +2005,37 @@ def page_guide(T=None):
              [ "Getting ready to list: repairs, papers, photos, and price",
                "While it's for sale: showings, the lockbox, and feedback",
                "Offer to closing: inspections, the appraisal, and closing day"])
-    return guide_top(cover, kicker, h1, line, form, short, inside) + f"""
-<section class="alt"><div class="wrap"><h2>{esc(inside)}</h2><p class="glong">{esc(p1)}</p><div class="truths">{p_html}</div>{again_btn(btn)}</div></section>"""
+    top_btn = f'<p class="gopenp">{open_btn(pdf, btn, guide_id)}</p>' + share_line(es, short_url, what) + more_help(es, up)
+    return guide_top(cover, kicker, h1, line, top_btn, short, inside) + f"""
+<section class="alt"><div class="wrap"><h2>{esc(inside)}</h2><p class="glong">{esc(p1)}</p><div class="truths">{p_html}</div><p class="gagain">{open_btn(pdf, btn, guide_id, big=False)}</p></div></section>"""
 
 
 # ------------------------------------------------------------- FSBO GUIDE
-# Request page for J.R.'s 8-page guide for owners selling on their own (J.R., 11/5/2026).
-# Emailed by J.R. with three attachments (claude/FSBO_Guide_Reply_Email.md). The QR code on
-# the FSBO letter points to this page, so keep the address fsbo-guide.html.
+# Page for J.R.'s 8-page guide for owners selling on their own (J.R., 11/5/2026).
+# Opens right away, with the SC disclosure form and the showing checklist (J.R., 11/29/2026).
+# The QR code on the FSBO letter points to fsbo-guide.html, so keep that address.
 POST_HOME_BOX = """
 <section><div class="wrap"><h2>Post your home on my website, free</h2>
 <p class="glong">I'll post your home on jrREsales.com for free, with your photos and your phone number, so buyers contact you directly.</p>
 <p><a class="btn quiet" href="post-your-home.html">Ask for your free page</a></p></div></section>"""
-FSBO_GUIDE = {"title": "Selling Your Home on Your Own, Step by Step", "cover": "assets/fsbo-guide-cover.jpg"}
+FSBO_GUIDE = {"title": "Selling Your Home on Your Own, Step by Step", "cover": "assets/fsbo-guide-cover.jpg", "pdf": "assets/fsbo-guide.pdf"}
 
 def page_fsbo_guide(info=False):
-    """info=False: fsbo-guide.html, form first (QR code on letters, source=letter).
-    info=True: fsbo-guide-info.html for website visitors (source=website), short bullets before the form (J.R., 11/6/2026)."""
+    """info=False: fsbo-guide.html (QR code on letters; source 'letter' when no ?src= tag).
+    info=True: fsbo-guide-info.html for website visitors (source 'website'), short bullets first (J.R., 11/6/2026)."""
+    gid = "fsbo-guide" if info else "fsbo-guide-letter"
     cover = ""
     if (SRC / FSBO_GUIDE["cover"]).exists():
-        cover = f'<img src="{FSBO_GUIDE["cover"]}" alt="Cover of the guide Selling Your Home on Your Own, Step by Step" width="400" height="518">'
-    fields = (f'<input type="hidden" name="source" value="{"website" if info else "letter"}">'
-              + '<div class="two">' + field("name", "Your name", req=True) + field("email", "Email", "email", req=True) + '</div>'
-              + '<p class="fine">You\'ll also get my monthly newsletter, Front Porch Notes. '
-                'You can stop it anytime. I never sell your information. I use it only to answer you and to send what you asked for.</p>')
-    form = mail_form(EN, "en", "FSBO Guide request from jrREsales.com", fields, "Email me the guide", "fg-form",
-                     ok="Thank you. I got your request. I'll email the guide to you myself, usually within a few hours.")
+        cover = (f'<a href="{FSBO_GUIDE["pdf"]}" target="_blank" rel="noopener" class="gopen" data-guide="{gid}">'
+                 f'<img src="{FSBO_GUIDE["cover"]}" alt="Cover of the guide Selling Your Home on Your Own, Step by Step" width="400" height="518"></a>')
+    extras = ('<ul class="gextra">'
+              f'<li><a class="gopen" href="assets/sc-disclosure-form.pdf" target="_blank" rel="noopener" data-guide="sc-disclosure-form">The South Carolina disclosure form</a><br>'
+              '<span>Most owners must give this to the buyer before you both sign a contract.</span></li>'
+              f'<li><a class="gopen" href="assets/fsbo-showing-checklist.pdf" target="_blank" rel="noopener" data-guide="fsbo-showing-checklist">A one-page showing checklist</a><br>'
+              '<span>Print it and keep it on your fridge.</span></li></ul>')
+    top_btn = (f'<p class="gopenp">{open_btn(FSBO_GUIDE["pdf"], "Open the guide now", gid)}</p>'
+               '<p class="gextra-h">Two free extras that go with it:</p>' + extras
+               + share_line(False, "jrREsales.com/byowner", "selling their home on their own") + more_help(False, ""))
     parts = [
         ("Part 1: Pricing It Right on Your Own", "Where to find real sold prices, why online estimates miss, why starting high costs you, and what selling on your own still costs."),
         ("Part 2: Getting Buyers in the Door", "Where buyers actually look, tips for better photos, showings and safety, the yard sign, and what to do when agents call."),
@@ -1998,13 +2047,13 @@ def page_fsbo_guide(info=False):
              "The disclosure form most owners must give buyers",
              "Offers, inspections, and closing day"] if info else None
     top = guide_top(cover, "Free guide for owners selling on their own", FSBO_GUIDE["title"],
-                    "Free, 8 pages, plus the South Carolina disclosure form. I'll email it to you myself, usually within a few hours.", form,
+                    "Free, 8 pages, plus the South Carolina disclosure form. Tap the button and it opens right away. No email needed.", top_btn,
                     short, "What's inside")
     return top + f"""
 <section class="alt"><div class="wrap"><h2>What's inside</h2>
 <p class="glong">Selling your home yourself? That's your call, and I respect it. This 8-page guide walks you through it in order: pricing, showings, and closing in South Carolina. It's honest about the parts that usually trip owners up.</p>
 <p class="glong">It comes with the South Carolina disclosure form and a one-page showing checklist.</p>
-<div class="truths">{p_html}</div>{again_btn("Email me the guide")}</div></section>""" + (POST_HOME_BOX if info else "")
+<div class="truths">{p_html}</div><p class="gagain">{open_btn(FSBO_GUIDE["pdf"], "Open the guide now", gid, big=False)}</p></div></section>""" + (POST_HOME_BOX if info else "")
 
 
 # ------------------------------------------------------------- SALES LIST
@@ -2288,17 +2337,17 @@ META_EN = {
  "reviews.html": ("Client Reviews – J.R. Grimaldo, Real Estate Professional",
    "What clients say about selling and buying homes with J.R. Grimaldo, Real Estate Professional, in Landrum and the Upstate SC."),
  "free-books.html": ("Free Guides & Books on Selling Your Home – J.R. Grimaldo",
-   "Free guides and books on selling your home from J.R. Grimaldo in Landrum, SC: an 8-page Seller's Guide by email and two printed books by mail. No cost."),
+   "Free guides and books on selling your home from J.R. Grimaldo in Landrum, SC: an 8-page Seller's Guide that opens right away and two printed books by mail. No cost."),
  "newsletter.html": ("Monthly Newsletter, Front Porch Notes – J.R. Grimaldo",
    "Free monthly email: what homes sold for in Landrum and nearby Upstate SC towns, whether sales are up or down, and where mortgage rates stand."),
  "contact.html": ("Contact J.R. Grimaldo, Real Estate Professional",
    "Text J.R. Grimaldo at 864-381-2326. It's the fastest way to reach him. If you call and he doesn't pick up, leave a message. Landrum and Upstate SC Real Estate."),
  "sellers-guide.html": ("Free Seller's Guide: Sell Your Home Step by Step",
-   "Free 8-page Seller's Guide from J.R. Grimaldo in Landrum, SC: getting ready to list, showings, and the road from offer to closing. Emailed to you."),
+   "Free 8-page Seller's Guide from J.R. Grimaldo in Landrum, SC: getting ready to list, showings, and the road from offer to closing. Free, no email needed."),
  "fsbo-guide.html": ("Free FSBO Guide: Sell Your Home on Your Own – J.R. Grimaldo",
-   "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo: pricing, showings, the disclosure form, and closing. Emailed to you."),
+   "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo: pricing, showings, the disclosure form, and closing. Free, no email needed."),
  "fsbo-guide-info.html": ("Free FSBO Guide: Sell Your Home on Your Own – J.R. Grimaldo",
-   "Selling your home yourself in SC? A free 8-page guide: pricing, showings, the disclosure form, and closing. Emailed to you with the state disclosure form."),
+   "Selling your home yourself in SC? A free 8-page guide: pricing, showings, the disclosure form, and closing. Opens right away, with the state disclosure form."),
  "sales-list.html": ("Recent Sales Near You, Free List – J.R. Grimaldo",
    "Get a free one-page list of similar homes that sold near you, with the real sold prices, from J.R. Grimaldo. No estimate, no pressure, no cost."),
  "post-your-home.html": ("Selling on Your Own? Post Your Home Free – J.R. Grimaldo",
@@ -2332,7 +2381,7 @@ META_ES = {
  "contact.html": ("Contácteme – J.R. Grimaldo",
    "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate."),
  "sellers-guide.html": ("Guía gratis para vendedores, paso a paso – J.R. Grimaldo",
-   "Guía gratis de 8 páginas de J.R. Grimaldo en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Se la envío por correo."),
+   "Guía gratis de 8 páginas de J.R. Grimaldo en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo."),
  "privacy.html": ("Privacidad – J.R. Grimaldo",
    "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC."),
  "free-book-expired.html": ("Libro gratis si su casa no se vendió – J.R. Grimaldo",
@@ -2376,6 +2425,25 @@ def build():
         '<meta http-equiv="refresh" content="0; url=/sellers-guide.html?src=nextdoor">'
         '<script>location.replace("/sellers-guide.html?src=nextdoor")</script></head>'
         '<body><a href="/sellers-guide.html?src=nextdoor">Get the free Seller\'s Guide</a></body></html>')
+    # Short addresses for the open-right-away guides (J.R., 11/29/2026). Not in the sitemap; noindex.
+    # jrREsales.com/byowner goes to the website FSBO guide page (fsbo-guide-info.html), not the letter page.
+    def _short(folder, to, lang, title, desc, img):
+        (OUT / folder).mkdir(exist_ok=True)
+        _img = "https://jrREsales.com/assets/" + img + "?v=" + _hl.sha1((SRC / "assets" / img).read_bytes()).hexdigest()[:8]
+        (OUT / folder / "index.html").write_text(
+            f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">'
+            f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
+            f'<meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{_img}">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:url" content="https://jrresales.com{to}"><link rel="canonical" href="https://jrresales.com{to}">'
+            f'<script>location.replace("{to}"+location.search)</script>'
+            f'<meta http-equiv="refresh" content="0; url={to}"></head>'
+            f'<body><a href="{to}">{esc(title)}</a></body></html>')
+    _short("guide", "/sellers-guide.html", "en", _sg_t, _sg_d, "share-sellers-guide.jpg")
+    _short("byowner", "/fsbo-guide-info.html", "en", *META_EN["fsbo-guide-info.html"], "share-fsbo-guide.jpg")
+    _short("guia", "/es/sellers-guide.html", "es", *META_ES["sellers-guide.html"], "share-guia-vendedores.jpg")
     (OUT / "defaultsite").mkdir(exist_ok=True)
     (OUT / "defaultsite" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/index.html"><link rel="canonical" href="https://jrresales.com/"><title>J.R. Grimaldo</title><a href="/index.html">Go to jrREsales.com</a><script>location.replace("/index.html")</script>')
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
@@ -2403,14 +2471,14 @@ def build():
         "about.html": "Meet J.R. Grimaldo, a Landrum-based South Carolina Real Estate Professional since 2016. Quality over quantity, quick replies, and clients who come back. Hablo español.",
         "reviews.html": "What clients say about buying and selling with J.R. Grimaldo, Real Estate Professional, in the Upstate SC.",
         "newsletter.html": "J.R. Grimaldo's free monthly newsletter: what homes are selling for in Landrum and nearby Upstate SC towns, whether sales are up or down, and where mortgage rates stand. Sign up by email.",
-        "free-books.html": "Free guides and books on selling your home from J.R. Grimaldo, Real Estate Professional in Landrum, SC: an 8-page Seller's Guide by email, and two printed books by mail. No cost, no obligation.",
+        "free-books.html": "Free guides and books on selling your home from J.R. Grimaldo, Real Estate Professional in Landrum, SC: an 8-page Seller's Guide that opens right away, and two printed books by mail. No cost, no obligation.",
         "contact.html": "Text J.R. Grimaldo at 864-381-2326. It's the fastest way to reach him. If you call and he doesn't pick up, leave a message. Landrum and Upstate SC Real Estate.",
         "buyers-guide.html": "A free 8-page guide to buying a home in the Upstate SC, from J.R. Grimaldo, Real Estate Professional. Emailed to you.",
         "post-your-home.html": "Selling your home yourself in the Upstate SC? J.R. Grimaldo will post it free on jrREsales.com, with your photos, price and phone number.",
         "sales-list.html": "Get a free one-page list of similar homes that sold near you, with the real sold prices, from J.R. Grimaldo, Real Estate Professional. No estimate, no pressure, no cost.",
-        "fsbo-guide-info.html": "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo, Real Estate Professional: pricing, showings, the disclosure form, and closing. Emailed to you with the state disclosure form.",
-        "fsbo-guide.html": "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo, Real Estate Professional: pricing, showings, the disclosure form, and closing. Emailed to you.",
-        "sellers-guide.html": "Free 8-page Seller's Guide from J.R. Grimaldo, Real Estate Professional in Landrum, SC: getting ready to list, showings, and the road from offer to closing. Emailed to you.",
+        "fsbo-guide-info.html": "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo, Real Estate Professional: pricing, showings, the disclosure form, and closing. Opens right away, with the state disclosure form.",
+        "fsbo-guide.html": "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo, Real Estate Professional: pricing, showings, the disclosure form, and closing. Free, no email needed.",
+        "sellers-guide.html": "Free 8-page Seller's Guide from J.R. Grimaldo, Real Estate Professional in Landrum, SC: getting ready to list, showings, and the road from offer to closing. Free, no email needed.",
         "privacy.html": "What jrREsales.com collects, why, and how to unsubscribe. J.R. Grimaldo, Real Estate Professional, NorthGroup Real Estate, Landrum, SC.",
     }
     DE = {
@@ -2421,9 +2489,9 @@ def build():
         "about.html": "Conozca a J.R. Grimaldo, Profesional de Bienes Raíces de Carolina del Sur desde 2016, con base en Landrum. Calidad antes que cantidad y respuestas rápidas. Hablo español.",
         "reviews.html": "Lo que dicen los clientes de comprar y vender con J.R. Grimaldo, Profesional de Bienes Raíces, en el Upstate de Carolina del Sur.",
         "newsletter.html": "El boletín mensual gratis de J.R. Grimaldo sobre las casas en Landrum y el Upstate de Carolina del Sur. Inscríbase por correo.",
-        "free-books.html": "Guías y libros gratis sobre vender su casa de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: una guía de 8 páginas en español por correo electrónico, y dos libros impresos por correo. Sin costo ni compromiso.",
+        "free-books.html": "Guías y libros gratis sobre vender su casa de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: una guía de 8 páginas en español que se abre enseguida, y dos libros impresos por correo. Sin costo ni compromiso.",
         "contact.html": "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate.",
-        "sellers-guide.html": "Guía gratis de 8 páginas de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Se la envía por correo electrónico.",
+        "sellers-guide.html": "Guía gratis de 8 páginas de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo.",
         "privacy.html": "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC.",
     }
     # English: (title, body, language switch, Spanish twin or None)
