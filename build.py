@@ -1955,12 +1955,12 @@ def more_help(es, up):
     return f'<div class="morehelp"><h2>{esc(h)}</h2><p>{esc(p)}</p><ul>{li}</ul></div>'
 
 def share_line(es, short_url, what):
-    """Share-with-a-friend line. The Share button uses the phone's own share menu; otherwise it copies the address."""
+    """Share-with-a-friend line. No word "sell": J.R. wants it to feel like help, not a sales pitch (11/29/2026). The Share button uses the phone's own share menu; otherwise it copies the address."""
     if es:
-        t = f"¿Conoce a alguien que esté pensando en {what}? Pásele esta guía: {short_url}"
+        t = f"¿Conoce a alguien a quien le podría servir esta guía? Pásesela: {short_url}"
         b, ok = "Compartir esta guía", "Dirección copiada"
     else:
-        t = f"Know someone thinking about {what}? Pass this guide along: {short_url}"
+        t = f"Know someone who could use this guide? Pass it along: {short_url}"
         b, ok = "Share this guide", "Address copied"
     return (f'<div class="gshare"><p>{esc(t)}</p><button type="button" class="btn quiet js-share" '
             f'data-url="https://{short_url}" data-ok="{esc(ok)}">{esc(b)}</button></div>')
