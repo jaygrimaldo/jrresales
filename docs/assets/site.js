@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded',function(){
   // Guide opens (J.R., 11/29/2026): each tap on an open button sends a Meta Pixel event "GuideOpen"
   // with the guide's name and the source tag. Nothing about the visitor is sent.
   document.querySelectorAll('a.gopen').forEach(function(a){a.addEventListener('click',function(){
-    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:a.getAttribute('data-guide'),source:tag||(location.pathname.indexOf('fsbo-guide.html')>=0?'letter':'website')});}catch(e){}});});
+    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:a.getAttribute('data-guide'),source:tag||(location.pathname==='/fsbo-guide.html'?'letter':'website')});}catch(e){}});});
   // Share button: the phone's own share menu, or copy the address.
   document.querySelectorAll('.js-share').forEach(function(b){b.addEventListener('click',function(){
     var u=b.getAttribute('data-url');

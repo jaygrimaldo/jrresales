@@ -957,7 +957,7 @@ document.addEventListener('DOMContentLoaded',function(){
   // Guide opens (J.R., 11/29/2026): each tap on an open button sends a Meta Pixel event "GuideOpen"
   // with the guide's name and the source tag. Nothing about the visitor is sent.
   document.querySelectorAll('a.gopen').forEach(function(a){a.addEventListener('click',function(){
-    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:a.getAttribute('data-guide'),source:tag||(location.pathname.indexOf('fsbo-guide.html')>=0?'letter':'website')});}catch(e){}});});
+    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:a.getAttribute('data-guide'),source:tag||(location.pathname==='/fsbo-guide.html'?'letter':'website')});}catch(e){}});});
   // Share button: the phone's own share menu, or copy the address.
   document.querySelectorAll('.js-share').forEach(function(b){b.addEventListener('click',function(){
     var u=b.getAttribute('data-url');
@@ -1520,9 +1520,9 @@ def page_books(T):
              f'<b>{esc(GUIDE_ES["title"] if es else "Selling Your Home, Step by Step")}</b>'
              f'<span>{esc("Una guía de 8 páginas para vender su casa, desde prepararla hasta el día del cierre. En español. Se abre enseguida, sin dar su correo." if es else "My 8-page guide to selling your home, from getting ready to closing day. Opens right away, no email needed.")}</span>'
              f'<span class="go btn quiet">{esc("Obtener esta guía" if es else "Get this guide")}</span></a>')
-    fsbo = (f'<a href="{up}fsbo-guide-info.html"><img src="{up}{FSBO_GUIDE["cover"]}" alt="" width="400" height="518">'
-            f'<b>Selling Your Home on Your Own, Step by Step</b>'
-            f'<span>{esc("Para dueños que venden su casa por su cuenta. Una guía gratis de 8 páginas, con el formulario de divulgación de Carolina del Sur. Se abre enseguida. La guía está en inglés." if es else "For owners selling their home on their own. A free 8-page guide, plus the South Carolina disclosure form. Opens right away, no email needed.")}</span>'
+    fsbo = (f'<a href="{"fsbo-guide.html" if es else up + "fsbo-guide-info.html"}"><img src="{up}{FSBO_GUIDE_ES["cover"] if es else FSBO_GUIDE["cover"]}" alt="" width="400" height="518">'
+            f'<b>{esc(FSBO_GUIDE_ES["title"] if es else "Selling Your Home on Your Own, Step by Step")}</b>'
+            f'<span>{esc("Para dueños que venden su casa por su cuenta. Una guía gratis de 8 páginas, en español, con el formulario de divulgación de Carolina del Sur. Se abre enseguida, sin dar su correo." if es else "For owners selling their home on their own. A free 8-page guide, plus the South Carolina disclosure form. Opens right away, no email needed.")}</span>'
             f'<span class="go btn quiet">{esc("Obtener esta guía" if es else "Get this guide")}</span></a>')
     shelf = guide + fsbo + "".join(
         f'<a href="{b["slug"]}.html"><img src="{up}assets/{b["photo"]}" alt="" width="396" height="601">'
@@ -2101,6 +2101,51 @@ def page_fsbo_guide(info=False):
 <div class="truths">{p_html}</div><p class="gagain">{open_btn(FSBO_GUIDE["pdf"], "Open the guide now", gid, big=False)}</p></div></section>""" + (POST_HOME_BOX if info else "")
 
 
+FSBO_GUIDE_ES = {"title": "Cómo vender su casa por su cuenta, paso a paso", "cover": "assets/guia-fsbo-cover.jpg", "pdf": "assets/guia-fsbo.pdf"}
+SC_DISCLOSURE_ES_INFO = "https://llr.sc.gov/re/recpdf/Property-Condition-Disclosure-Informational_es.pdf"
+
+def page_fsbo_guide_es():
+    """es/fsbo-guide.html: the Spanish FSBO guide (J.R. approved the text 11/30/2026). Opens right away, no email.
+    Short address jrREsales.com/guia-fsbo. The official SC disclosure form exists in English only; the Commission's
+    Spanish copy is for information only, so both are linked and labeled."""
+    gid = "fsbo-guide-es"
+    pdf = "../" + FSBO_GUIDE_ES["pdf"]
+    cover = ""
+    if (SRC / FSBO_GUIDE_ES["cover"]).exists():
+        cover = (f'<a href="{pdf}" target="_blank" rel="noopener" class="gopen" data-guide="{gid}">'
+                 f'<img src="../{FSBO_GUIDE_ES["cover"]}" alt="Portada de la guía Cómo vender su casa por su cuenta, paso a paso" width="400" height="518"></a>')
+    extras = ('<ul class="gextra">'
+              '<li><a class="gopen" href="../assets/sc-disclosure-form.pdf" target="_blank" rel="noopener" data-guide="sc-disclosure-form-es-page">El formulario de divulgación de Carolina del Sur (en inglés)</a><br>'
+              '<span>El formulario oficial solo existe en inglés. Es el que usted llena y le entrega al comprador antes de que los dos firmen un contrato.</span></li>'
+              f'<li><a href="{SC_DISCLOSURE_ES_INFO}" target="_blank" rel="noopener">La copia en español del estado, solo para información</a><br>'
+              '<span>Úsela para entender las preguntas del formulario.</span></li>'
+              '<li><a class="gopen" href="../assets/lista-visitas-fsbo.pdf" target="_blank" rel="noopener" data-guide="fsbo-showing-checklist-es">Una lista de una página para las visitas</a><br>'
+              '<span>Imprímala y téngala en su refrigerador.</span></li></ul>')
+    top_btn = (f'<p class="gopenp">{open_btn(pdf, "Abrir la guía ahora", gid)}</p>'
+               '<p class="gextra-h">Extras gratis que van con ella:</p>' + extras
+               + share_line(True, "jrREsales.com/guia-fsbo", "vender su casa por su cuenta") + more_help(True, "../"))
+    parts = [
+        ("Parte 1: El precio correcto, por su cuenta", "Dónde encontrar precios de venta reales, por qué fallan los cálculos de internet, por qué empezar alto le cuesta, y lo que todavía cuesta vender por su cuenta."),
+        ("Parte 2: Cómo atraer compradores", "Dónde buscan de verdad los compradores, consejos para mejores fotos, las visitas y su seguridad, el letrero, y qué hacer cuando llaman los agentes."),
+        ("Parte 3: Ofertas, papeles y cierre en Carolina del Sur", "Lo que la ley le obliga a decirles a los compradores, el contrato, el período de revisión, las reparaciones, la tasación, el abogado de cierre, y una lista desde la oferta hasta el cierre."),
+    ]
+    p_html = "".join(f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in parts)
+    short = ["El precio correcto, y lo que todavía cuesta",
+             "Dónde buscan los compradores, fotos, visitas seguras",
+             "El formulario que la mayoría de los dueños deben entregar",
+             "Ofertas, inspecciones y el día del cierre"]
+    top = guide_top(cover, "Guía gratis para dueños que venden por su cuenta", FSBO_GUIDE_ES["title"],
+                    "Gratis, 8 páginas, en español. Toque el botón y se abre enseguida. No hace falta dar su correo.", top_btn,
+                    short, "Qué contiene")
+    return top + f"""
+<section class="alt"><div class="wrap"><h2>Qué contiene</h2>
+<p class="glong">¿Va a vender su casa por su cuenta? Es su decisión, y la respeto. Esta guía de 8 páginas le explica los pasos en orden: el precio, las visitas y el cierre en Carolina del Sur. Le dice con honestidad dónde la gente suele tropezar.</p>
+<div class="truths">{p_html}</div><p class="gagain">{open_btn(pdf, "Abrir la guía ahora", gid, big=False)}</p></div></section>
+<section><div class="wrap"><h2>Publique su casa en mi página web, gratis</h2>
+<p class="glong">Publico su casa gratis en jrREsales.com, con sus fotos y su número de teléfono, para que los compradores le llamen directamente a usted.</p>
+<p><a class="btn quiet" href="post-your-home.html">Pida su página gratis</a></p></div></section>"""
+
+
 # ------------------------------------------------------------- SALES LIST
 # Request page for a one-page list of recent sales near the visitor (J.R., 11/5/2026).
 # Reached only by a QR code in J.R.'s guides; not in the menu. J.R. emails the list himself.
@@ -2500,6 +2545,8 @@ META_ES = {
    "Guía gratis de 8 páginas de J.R. Grimaldo en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo."),
  "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – J.R. Grimaldo",
    "Una lista gratis de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés."),
+ "fsbo-guide.html": ("Guía gratis para vender su casa por su cuenta – J.R. Grimaldo",
+   "¿Vende su casa por su cuenta en Carolina del Sur? Guía gratis de 8 páginas en español: el precio, las visitas, el formulario de divulgación y el cierre. Se abre enseguida, sin dar su correo."),
  "post-your-home.html": ("¿Vende por su cuenta? Publique su casa gratis – J.R. Grimaldo",
    "¿Vende su casa por su cuenta en el Upstate? J.R. Grimaldo la publica gratis en jrREsales.com, con sus fotos, su precio y su teléfono. Los compradores le llaman a usted."),
  "privacy.html": ("Privacidad – J.R. Grimaldo",
@@ -2567,13 +2614,14 @@ def build():
     _short("guide", "/sellers-guide.html", "en", _sg_t, _sg_d, "share-sellers-guide.jpg")
     _short("byowner", "/fsbo-guide-info.html", "en", *META_EN["fsbo-guide-info.html"], "share-fsbo-guide.jpg")
     _short("guia", "/es/sellers-guide.html", "es", *META_ES["sellers-guide.html"], "share-guia-vendedores.jpg")
+    _short("guia-fsbo", "/es/fsbo-guide.html", "es", *META_ES["fsbo-guide.html"], "share-fsbo-guide.jpg")
     (OUT / "defaultsite").mkdir(exist_ok=True)
     (OUT / "defaultsite" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/index.html"><link rel="canonical" href="https://jrresales.com/"><title>J.R. Grimaldo</title><a href="/index.html">Go to jrREsales.com</a><script>location.replace("/index.html")</script>')
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
     urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html",
-            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
+            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html", "es/fsbo-guide.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
     urls += [b["slug"] + ".html" for b in BOOKS] + ["es/" + b["slug"] + ".html" for b in BOOKS] + [k + ".html" for k in TOWN_PAGES if k not in ("greenville", "simpsonville", "fountain-inn")]
@@ -2616,6 +2664,7 @@ def build():
         "contact.html": "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate.",
         "sellers-guide.html": "Guía gratis de 8 páginas de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo.",
         "sales-list.html": "Una lista gratis de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés.",
+        "fsbo-guide.html": "Guía gratis de 8 páginas en español para dueños que venden por su cuenta en Carolina del Sur, de J.R. Grimaldo, Profesional de Bienes Raíces.",
         "post-your-home.html": "¿Vende su casa por su cuenta en el Upstate? J.R. Grimaldo la publica gratis en jrREsales.com, con sus fotos, su precio y su teléfono.",
         "privacy.html": "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC.",
     }
@@ -2632,7 +2681,7 @@ def build():
         "contact.html": ("Contact J.R. Grimaldo, Real Estate Professional", page_contact(EN), "es/contact.html", "contact.html"),
         "sellers-guide.html": ("Free Seller's Guide: Selling Your Home, Step by Step – " + SITE["agent"], page_guide(EN), "es/sellers-guide.html", "sellers-guide.html"),
         "fsbo-guide.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(), "es/index.html", None),
-        "fsbo-guide-info.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(info=True), "es/free-books.html", None),
+        "fsbo-guide-info.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(info=True), "es/fsbo-guide.html", None),
         "sales-list.html": ("A List of Recent Sales Near You – " + SITE["agent"] + ", Real Estate Professional", page_sales_list(), "es/sales-list.html", "sales-list.html"),
         "post-your-home.html": ("Post Your Home Free – " + SITE["agent"], page_post_home(), "es/post-your-home.html", "post-your-home.html"),
         "buyers-guide.html": ("Free Buyer's Guide: Buying Your Home, Step by Step – " + SITE["agent"], page_buyers_guide(), "es/index.html", None),
@@ -2675,6 +2724,7 @@ def build():
         "privacy.html": ("Privacidad – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_privacy(ES), "../privacy.html"),
         "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – " + SITE["agent"], page_sales_list(ES), "../sales-list.html"),
         "post-your-home.html": ("Publique su casa gratis – " + SITE["agent"], page_post_home(ES), "../post-your-home.html"),
+        "fsbo-guide.html": ("Guía gratis: Cómo vender su casa por su cuenta, paso a paso – " + SITE["agent"], page_fsbo_guide_es(), "../fsbo-guide-info.html"),
     }
     for b in BOOKS:
         n = b["slug"] + ".html"
