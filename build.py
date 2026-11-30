@@ -760,6 +760,7 @@ details.more-boxes label{margin-top:10px}
 @media(min-width:760px){.why-one ul.plain{columns:2;column-gap:40px}.why-one ul.plain li{break-inside:avoid}}
 .quote-band blockquote{background:none;margin:0 auto;padding:0;max-width:46rem;text-align:center}
 .quote-band blockquote p{font-size:clamp(1.25rem,2.6vw,1.6rem);font-style:italic;line-height:1.45;margin:0 auto .6em;max-width:none}
+.hero-hl{color:var(--gold);font-weight:700}
 .proof{margin:18px 0 0;font-weight:600;color:#fff;font-size:1.02rem;max-width:560px}
 .hero-guide{margin:12px 0 0;max-width:560px}.hero-guide .btn{white-space:normal;text-align:center}
 .f-links a{white-space:nowrap}
@@ -1415,6 +1416,10 @@ def page_home(T):
                       f'<div class="town-btns">{town_btns}</div></div></section>')
     # Order (J.R., 11/29/2026): hero + proof line, three reviews, free guides, recently sold,
     # quality over quantity, towns, then the rest. The video goes third once J.R. records it.
+    # "Not a computer guess." stands out in gold bold (J.R., 11/30/2026: "I think it's important").
+    hero_p = esc(T["hero_p"])
+    for k in ("Not a computer guess.", "No es un cálculo de computadora."):
+        hero_p = hero_p.replace(esc(k), f'<strong class="hero-hl">{esc(k)}</strong>')
     proof = T["proof"].format(n=len(SOLD) + len(SOLD_MORE), r=REPEAT_FAMILIES, g=GOOGLE_RATING)
     revs = "".join(f'<blockquote><p>“{esc(e if es else en)}”</p><footer>{esc(nm)}</footer></blockquote>'
                    for nm, en, e in HOME_REVIEWS)
@@ -1422,7 +1427,7 @@ def page_home(T):
 <section class="hero"><div class="wrap"><div class="hero-grid"><div>
   <div class="hero-me-m"><img src="{up}assets/jr-headshot-400.jpg" alt="" width="64" height="64"><div><b>{esc(T['hero_who'])}</b>{esc(T['hero_where'])}</div></div>
   <h1>{esc(T['hero_h1'])}</h1>
-  <p>{esc(T['hero_p'])}</p>
+  <p>{hero_p}</p>
   <form class="addr" id="hero-addr" data-to="home-value.html">
     <label class="visually-hidden" style="position:absolute;left:-9999px" for="hero-input">{esc(T['hero_addr'])}</label>
     <input id="hero-input" type="text" placeholder="{esc(T['hero_addr'])}" autocomplete="street-address">
