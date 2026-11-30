@@ -503,10 +503,10 @@ ES = {
         ("Miembro", "Greater Greenville Association of REALTORS®, South Carolina Association of REALTORS®, National Association of REALTORS®"),
         ("Idiomas", "Inglés y español"),
     ],
-    "rv_h1": "Opiniones",
-    "rv_note": "Traducidas del inglés. Las opiniones originales están en la versión en inglés de esta página.",
-    "rv_empty": "Estoy reuniendo opiniones de clientes. Si ha trabajado conmigo, le agradecería unas palabras.",
-    "rv_btn": "Dejar una opinión",
+    "rv_h1": "Reseñas",
+    "rv_note": "Traducidas del inglés. Las reseñas originales están en la versión en inglés de esta página.",
+    "rv_empty": "Estoy reuniendo reseñas de clientes. Si ha trabajado conmigo, le agradecería unas palabras.",
+    "rv_btn": "Dejar una reseña",
     "rv_ask": "¿Trabajó conmigo?",
     "ct_h1": "Contacto",
     "ct_p": "Envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje. No lo pasarán a un asistente ni a un centro de llamadas.",
@@ -1786,7 +1786,7 @@ def page_about(T):
 <section class="alt"><div class="wrap"><h2>{esc(T['ab_why_h2'])}</h2>{"".join(f"<p>{esc(x)}</p>" for x in T["ab_why"])}</div></section>
 <section><div class="wrap"><h2>{esc(T['ab_facts_h2'])}</h2><div class="facts">{facts}</div></div></section>"""
 
-_WHERE_ES = {"bought, then sold": "compró, luego vendió", "Google review": "opinión en Google",
+_WHERE_ES = {"bought, then sold": "compró, luego vendió", "Google review": "reseña en Google",
              "bought and sold": "compró y vendió", "seller": "vendedor"}
 def _where(w, T):
     return _WHERE_ES.get(w, w) if T["lang"] == "es" else w
@@ -2412,7 +2412,7 @@ META_ES = {
    "{n} casas vendidas y compradas desde 2016 en Greer, Taylors, Inman, Landrum y todo el Upstate, con los precios reales. {r} familias volvieron a trabajar con J.R."),
  "about.html": ("Sobre J.R. Grimaldo – Bienes raíces en Landrum, SC",
    "Conozca a J.R. Grimaldo, Profesional de Bienes Raíces con licencia en Carolina del Sur desde 2016, en Landrum. Respuestas rápidas. Hablo español."),
- "reviews.html": ("Opiniones de clientes – J.R. Grimaldo",
+ "reviews.html": ("Reseñas de clientes – J.R. Grimaldo",
    "Lo que dicen los clientes de vender y comprar casas con J.R. Grimaldo, Profesional de Bienes Raíces, en el Upstate de Carolina del Sur."),
  "free-books.html": ("Guías y libros gratis para vender su casa – J.R. Grimaldo",
    "Guías y libros gratis para vender su casa, de J.R. Grimaldo en Landrum, SC: una guía de 8 páginas en español por correo electrónico y dos libros impresos."),
@@ -2581,7 +2581,7 @@ def build():
         "listings.html": ("Mis propiedades – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_list(ES, ES["li_h1"], LISTINGS, ES["li_empty"]), "../listings.html"),
         "sold.html": ("Casas vendidas – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_sold(ES), "../sold.html"),
         "about.html": ("Sobre J.R. Grimaldo, Profesional de Bienes Raíces – Landrum, SC", page_about(ES), "../about.html"),
-        "reviews.html": ("Opiniones de clientes – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_reviews(ES), "../reviews.html"),
+        "reviews.html": ("Reseñas de clientes – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_reviews(ES), "../reviews.html"),
         "free-books.html": ("Guías y libros gratis sobre vender su casa – " + SITE["agent"], page_books(ES), "../free-books.html"),
         "newsletter.html": ("Boletín mensual – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_newsletter(ES), "../newsletter.html"),
         "contact.html": ("Contácteme – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_contact(ES), "../contact.html"),
