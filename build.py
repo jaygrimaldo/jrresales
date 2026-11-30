@@ -240,8 +240,8 @@ REVIEWS = [
 EN = {
     "lang": "en", "dir_prefix": "", "other_lang": "es", "other_label": "Español",
     # Menu cut from 11 links to 6 (J.R., 11/29/2026, claude/Website_Review_Decisions_2026-11-29.md item 4).
-    # Newsletter, My Listings and Search Homes moved to the bottom of every page (FOOT_LINKS). No "Home" link.
-    "nav": [("home-value.html", "Home Value"), ("free-books.html", "Free Guides"),
+    # Newsletter, My Listings and Search Homes moved to the bottom of every page (FOOT_LINKS). "Home" link put back 11/30 (J.R.: most visitors won't know to tap his name).
+    "nav": [("index.html", "Home"), ("home-value.html", "Home Value"), ("free-books.html", "Free Guides"),
             ("sold.html", "Sold Homes"), ("reviews.html", "Reviews"),
             ("about.html", "About J.R."), ("contact.html", "Contact")],
     "foot_links": [("newsletter.html", "Newsletter"), ("listings.html", "My Listings")],
@@ -401,7 +401,7 @@ EN = {
 
 ES = {
     "lang": "es", "dir_prefix": "es/", "other_lang": "en", "other_label": "English",
-    "nav": [("home-value.html", "Valor de su casa"), ("free-books.html", "Guías gratis"),
+    "nav": [("index.html", "Inicio"), ("home-value.html", "Valor de su casa"), ("free-books.html", "Guías gratis"),
             ("sold.html", "Casas vendidas"), ("reviews.html", "Reseñas"),
             ("about.html", "Sobre J.R."), ("contact.html", "Contacto")],
     "foot_links": [("newsletter.html", "Boletín"), ("listings.html", "Mis propiedades")],
