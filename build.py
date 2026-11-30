@@ -1983,7 +1983,7 @@ def open_btn(href, label, guide, big=True):
 def more_help(es, up):
     """The 'More free help, if you want it' box. Goes below the open button (J.R., 11/29/2026)."""
     if es:
-        items = [("sales-list.html", "Una lista de ventas recientes cerca de usted", "Casas parecidas que se vendieron cerca, con los precios reales. La lista está en inglés."),
+        items = [("sales-list.html", "Una lista de ventas recientes cerca de usted", "Casas parecidas a la suya que se vendieron cerca, con los precios reales. La lista está en inglés."),
                  ("home-value.html", "Cuánto vale su casa", "Una valoración gratis por escrito, preparada por mí."),
                  ("free-books.html", "Libros gratis sobre vender su casa", "Dos libros cortos impresos, en inglés, que le envío por correo."),
                  ("newsletter.html", "Mi boletín mensual, Front Porch Notes", "Noticias de las casas de la zona, una vez al mes. En inglés.")]
@@ -2115,8 +2115,8 @@ def page_sales_list(T=None):
         form = mail_form(T, "es", "Solicitud: Lista de ventas (español)", fields, "Envíeme la lista", "sl-form",
                          ok="Gracias. Recibí su solicitud. Se la envío yo mismo por correo electrónico, por lo general en un día.")
         return guide_top("", "Gratis, de J.R. Grimaldo", "Una lista de ventas recientes cerca de usted",
-                         "Casas parecidas que se vendieron cerca de usted, con los precios reales. Se la envío yo mismo por correo electrónico, por lo general en un día. La lista está en inglés.", form) + """
-<section class="alt"><div class="wrap"><p class="glong">Le envío una lista de una página con casas parecidas que se vendieron cerca de usted, con los precios reales de venta. No es un cálculo, sin presión y sin costo.</p>""" + again_btn("Envíeme la lista") + """</div></section>"""
+                         "Casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. Se la envío yo mismo por correo electrónico, por lo general en un día. La lista está en inglés.", form) + """
+<section class="alt"><div class="wrap"><p class="glong">Le envío una lista de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales de venta. No es un cálculo, sin presión y sin costo.</p>""" + again_btn("Envíeme la lista") + """</div></section>"""
     fields = ('<input type="hidden" name="request" value="saleslist">'
               + '<div class="two">' + field("name", "Your name", req=True) + field("email", "Email", "email", req=True) + '</div>'
               + '<div class="pair">' + field("street", "Home address (street)", req=True) + field("city", "Town", req=True) + '</div>'
@@ -2440,7 +2440,7 @@ META_ES = {
  "sellers-guide.html": ("Guía gratis para vendedores, paso a paso – J.R. Grimaldo",
    "Guía gratis de 8 páginas de J.R. Grimaldo en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo."),
  "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – J.R. Grimaldo",
-   "Una lista gratis de una página con casas parecidas que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés."),
+   "Una lista gratis de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés."),
  "privacy.html": ("Privacidad – J.R. Grimaldo",
    "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC."),
  "free-book-expired.html": ("Libro gratis si su casa no se vendió – J.R. Grimaldo",
@@ -2551,7 +2551,7 @@ def build():
         "free-books.html": "Guías y libros gratis sobre vender su casa de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: una guía de 8 páginas en español que se abre enseguida, y dos libros impresos por correo. Sin costo ni compromiso.",
         "contact.html": "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate.",
         "sellers-guide.html": "Guía gratis de 8 páginas de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo.",
-        "sales-list.html": "Una lista gratis de una página con casas parecidas que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés.",
+        "sales-list.html": "Una lista gratis de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés.",
         "privacy.html": "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC.",
     }
     # English: (title, body, language switch, Spanish twin or None)
