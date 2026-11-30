@@ -203,14 +203,14 @@ REPEAT_FAMILIES = 10
 # Update when the listing changes (J.R., 11/29/2026).
 GOOGLE_RATING = "5.0"
 # Three short reviews on the home page (J.R., 11/29/2026). Exact words from REVIEWS, shortened with "…".
-# J.R. picks the three; candidates in claude/Home_Page_Review_Picks_2026-11-30.md.
+# J.R. picked Brooke, Kerri and Darrell on 11/30/2026.
 HOME_REVIEWS = [
     ("Brooke H.", "4 years later I've chosen JR to help me sell my home. It's been an excellent experience. He is very prompt with every detail of the process.",
      "4 años después, elegí a JR para ayudarme a vender mi casa. Ha sido una experiencia excelente. Es muy puntual con cada detalle del proceso."),
     ("Kerri H.", "We bought and sold and bought again from JR and the timing was like none other. … He's very hard working and will go the extra mile.",
      "Compramos, vendimos y volvimos a comprar con JR, y la coordinación fue como ninguna otra. … Es muy trabajador y hace el esfuerzo extra."),
-    ("Peter H.", "I always felt like we were in good hands with JR. … JR takes a lot of the stress of selling or buying a home out of the process.",
-     "Siempre sentí que estábamos en buenas manos con JR. … JR le quita mucho del estrés a vender o comprar una casa."),
+    ("Darrell K.", "I truly appreciate you and what you did for us. … We couldn't be happier that we got everything completed in time for Mom to enjoy it.",
+     "De verdad le agradezco lo que hizo por nosotros. … No podríamos estar más contentos de haber terminado todo a tiempo para que mamá lo disfrutara."),
 ]
 
 REVIEWS = [
