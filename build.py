@@ -199,6 +199,19 @@ SOLD_MORE = [
     ("926 Winterhawk Cir", "Inman", "S", "$95,000"),               # 2016
 ]
 REPEAT_FAMILIES = 10
+# Google rating on the home page proof line. Checked on Google Maps 11/30/2026: 5.0 stars, 5 reviews.
+# Update when the listing changes (J.R., 11/29/2026).
+GOOGLE_RATING = "5.0"
+# Three short reviews on the home page (J.R., 11/29/2026). Exact words from REVIEWS, shortened with "…".
+# J.R. picks the three; candidates in claude/Home_Page_Review_Picks_2026-11-30.md.
+HOME_REVIEWS = [
+    ("Brooke H.", "4 years later I've chosen JR to help me sell my home. It's been an excellent experience. He is very prompt with every detail of the process.",
+     "4 años después, elegí a JR para ayudarme a vender mi casa. Ha sido una experiencia excelente. Es muy puntual con cada detalle del proceso."),
+    ("Kerri H.", "We bought and sold and bought again from JR and the timing was like none other. … He's very hard working and will go the extra mile.",
+     "Compramos, vendimos y volvimos a comprar con JR, y la coordinación fue como ninguna otra. … Es muy trabajador y hace el esfuerzo extra."),
+    ("Peter H.", "I always felt like we were in good hands with JR. … JR takes a lot of the stress of selling or buying a home out of the process.",
+     "Siempre sentí que estábamos en buenas manos con JR. … JR le quita mucho del estrés a vender o comprar una casa."),
+]
 
 REVIEWS = [
     {"quote": "Had a great first home buyers experience with this agent. He worked on my time frame and went over and above to get things going. I just closed on my first house and I couldn't have picked a better realtor! Thanks JR for all of your help! UPDATE: 4 years later I've chosen JR to help me sell my home. It's been an excellent experience. He uses a really neat drone for professional pictures for the listing. He is very prompt with every detail of the process. I'm very pleased and couldn't ask for a better realtor.",
@@ -226,11 +239,16 @@ REVIEWS = [
 
 EN = {
     "lang": "en", "dir_prefix": "", "other_lang": "es", "other_label": "Español",
-    "nav": [("index.html", "Home"), ("home-value.html", "What's My Home Worth"),
-            ("free-books.html", "Free Guides & Books"), ("sold.html", "Sold Homes"),
-            ("reviews.html", "Reviews"), ("about.html", "About J.R."),
-            ("contact.html", "Contact Me"), ("newsletter.html", "Newsletter"),
-            ("listings.html", "My Listings")],
+    # Menu cut from 11 links to 6 (J.R., 11/29/2026, claude/Website_Review_Decisions_2026-11-29.md item 4).
+    # Newsletter, My Listings and Search Homes moved to the bottom of every page (FOOT_LINKS). No "Home" link.
+    "nav": [("home-value.html", "Home Value"), ("free-books.html", "Free Guides"),
+            ("sold.html", "Sold Homes"), ("reviews.html", "Reviews"),
+            ("about.html", "About J.R."), ("contact.html", "Contact")],
+    "foot_links": [("newsletter.html", "Newsletter"), ("listings.html", "My Listings")],
+    "hero_guide_btn": "Read my free seller guide. No email needed.",
+    "proof": "{n} homes sold and bought since 2016. {r} families came back. {g} stars on Google.",
+    "rev_h2": "What clients say",
+    "rev_more": "Read all reviews",
     "search_label": "Search Homes",
     "hero_h1": "Thinking about selling your Upstate home? Start with a real number.",
     "hero_p": "Tell me the address. Within one business day, I'll prepare your valuation myself. I look at your home and the recent sales around it. Not a computer guess.",
@@ -383,11 +401,14 @@ EN = {
 
 ES = {
     "lang": "es", "dir_prefix": "es/", "other_lang": "en", "other_label": "English",
-    "nav": [("index.html", "Inicio"), ("home-value.html", "¿Cuánto vale mi casa?"),
-            ("free-books.html", "Guías y libros gratis"), ("sold.html", "Casas vendidas"),
-            ("reviews.html", "Opiniones"), ("about.html", "Sobre J.R."),
-            ("contact.html", "Contácteme"), ("newsletter.html", "Boletín"),
-            ("listings.html", "Mis propiedades")],
+    "nav": [("home-value.html", "Valor de su casa"), ("free-books.html", "Guías gratis"),
+            ("sold.html", "Casas vendidas"), ("reviews.html", "Reseñas"),
+            ("about.html", "Sobre J.R."), ("contact.html", "Contacto")],
+    "foot_links": [("newsletter.html", "Boletín"), ("listings.html", "Mis propiedades")],
+    "hero_guide_btn": "Lea mi guía gratis para vendedores. No hace falta dar su correo.",
+    "proof": "{n} casas vendidas y compradas desde 2016. {r} familias regresaron. {g} estrellas en Google.",
+    "rev_h2": "Lo que dicen mis clientes",
+    "rev_more": "Leer todas las reseñas",
     "search_label": "Buscar casas",
     "hero_h1": "¿Piensa vender su casa en el Upstate? Empiece con un número real.",
     "hero_p": "Deme la dirección. En un día hábil, yo mismo le preparo su valuación. Reviso su casa y las ventas recientes a su alrededor. No es un cálculo de computadora.",
@@ -739,6 +760,15 @@ details.more-boxes label{margin-top:10px}
 @media(min-width:760px){.why-one ul.plain{columns:2;column-gap:40px}.why-one ul.plain li{break-inside:avoid}}
 .quote-band blockquote{background:none;margin:0 auto;padding:0;max-width:46rem;text-align:center}
 .quote-band blockquote p{font-size:clamp(1.25rem,2.6vw,1.6rem);font-style:italic;line-height:1.45;margin:0 auto .6em;max-width:none}
+.proof{margin:18px 0 0;font-weight:600;color:#fff;font-size:1.02rem;max-width:560px}
+.hero-guide{margin:12px 0 0;max-width:560px}.hero-guide .btn{white-space:normal;text-align:center}
+.f-links a{white-space:nowrap}
+.quote-band.three h2{text-align:center}
+.q3{display:grid;gap:22px;margin:10px auto 18px;max-width:72rem}
+@media(min-width:860px){.q3{grid-template-columns:repeat(3,1fr)}}
+.quote-band .q3 blockquote{text-align:left;max-width:none;background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.quote-band .q3 blockquote p{font-size:1.05rem;margin:0 0 .5em}
+.quote-band.three>.wrap>p{text-align:center}
 .quote-band .mark{font-size:4rem;line-height:.5;color:var(--gold);display:block;margin-bottom:10px}
 /* sections */
 section{padding:48px 0}
@@ -1214,7 +1244,10 @@ def layout(T, page, title, body, lang_switch, desc=None, alt=None):
         cur = ' aria-current="page"' if href.endswith(page) and not href.startswith("..") else ""
         nav_links += f'<a href="{href}"{cur}>{esc(label)}</a>'
         drawer += f'<a href="{href}"{cur}>{esc(label)}</a>'
-    search = f'<a class="srch" href="{BRAND["brokerage_site"]}" rel="noopener">{esc(T["search_label"])}</a>'
+    search = ""
+    fx = "../" if T["nav"][0][0].startswith("../") else ""
+    foot_links = " · ".join(f'<a href="{fx}{h}">{esc(l)}</a>' for h, l in T["foot_links"]) + \
+        f' · <a href="{BRAND["brokerage_site"]}" rel="noopener">{esc(T["search_label"])}</a>'
     lang = f'<a class="lang" href="{lang_switch}" lang="{T["other_lang"]}">{T["other_label"]}</a>'
     note = BRAND["brokerage_note"] if T["lang"] == "en" else BRAND["brokerage_note_es"]
     root = "https://" + SITE["domain"] + "/"
@@ -1278,6 +1311,7 @@ def layout(T, page, title, body, lang_switch, desc=None, alt=None):
         <li><a href="tel:{SITE['phone_tel']}">{'Llamar al' if T['lang'] == 'es' else 'Call'} {SITE['phone']}</a></li>
         <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
       </ul>
+      <p class="f-links">{foot_links}</p>
       <p class="f-towns">{esc(towns_label)}:<br>{towns_links}</p>
       <p>{esc(T['footer_eho'])} © 2026 {esc(SITE['agent'])}. {esc(T['footer_rights'])} · <a href="{'privacy.html' if p in ('', 'es/') else '../privacy.html'}">{'Privacidad' if T['lang'] == 'es' else 'Privacy'}</a></p>
     </div>
@@ -1379,8 +1413,11 @@ def page_home(T):
         towns_band = (f'<section class="towns-band"><div class="wrap"><h2>Towns I serve</h2>'
                       f'<p>Tap your town to learn more about selling your home there.</p>'
                       f'<div class="town-btns">{town_btns}</div></div></section>')
-    q = next(r for r in REVIEWS if r["name"] == "Jeff D.")
-    qt = q["quote_es"] if es else q["quote"]
+    # Order (J.R., 11/29/2026): hero + proof line, three reviews, free guides, recently sold,
+    # quality over quantity, towns, then the rest. The video goes third once J.R. records it.
+    proof = T["proof"].format(n=len(SOLD) + len(SOLD_MORE), r=REPEAT_FAMILIES, g=GOOGLE_RATING)
+    revs = "".join(f'<blockquote><p>“{esc(e if es else en)}”</p><footer>{esc(nm)}</footer></blockquote>'
+                   for nm, en, e in HOME_REVIEWS)
     return f"""
 <section class="hero"><div class="wrap"><div class="hero-grid"><div>
   <div class="hero-me-m"><img src="{up}assets/jr-headshot-400.jpg" alt="" width="64" height="64"><div><b>{esc(T['hero_who'])}</b>{esc(T['hero_where'])}</div></div>
@@ -1391,21 +1428,24 @@ def page_home(T):
     <input id="hero-input" type="text" placeholder="{esc(T['hero_addr'])}" autocomplete="street-address">
     <button class="btn" type="submit">{esc(T['hero_btn'])}</button>
   </form>
+  <p class="hero-guide"><a class="btn btn-text" href="sellers-guide.html">{esc(T['hero_guide_btn'])}</a></p>
   <p class="hero-call"><a class="btn btn-text" href="sms:{SITE['phone_tel']}">{esc(T['text_btn'])}</a><span>{esc(T['text_fast'])}</span></p></div>
   <div class="hero-me"><img src="{up}assets/jr-headshot-600.jpg" alt="{esc(SITE['agent'])}" width="280" height="280"><b>{esc(T['hero_who'])}</b><span>{esc(T['hero_where'])}</span></div>
 </div>
+<p class="proof">{esc(proof)}</p>
 <div class="truths hero-truths">{truths}</div></div></section>
-<section class="alt quote-band"><div class="wrap"><blockquote><span class="mark">“</span><p>{esc(qt)}</p><footer>{esc(q['name'])}{", " + ("opinión en Google" if es else "Google review")}</footer></blockquote></div></section>
+<section class="alt quote-band three"><div class="wrap"><h2>{esc(T['rev_h2'])}</h2><div class="q3">{revs}</div>
+<p><a class="btn quiet" href="reviews.html">{esc(T['rev_more'])}</a></p></div></section>
+<section class="books-band"><div class="wrap">
+  <div><h2>{esc(T['hm_books_h2'])}</h2><p>{esc(T['hm_books_p'])}</p><a class="btn" href="free-books.html">{esc(T['hm_books_btn'])}</a></div>
+  <div class="books-row">{covers}</div>
+</div></section>
 <section><div class="wrap"><h2>{esc(T['hm_sold_h2'])}</h2><p>{esc(T['hm_sold_p'])}</p>
 <div class="sold-strip">{figs}</div>
 <p style="margin-top:22px"><a class="btn quiet" href="sold.html">{esc(T['hm_sold_btn'])}</a></p></div></section>
 <section class="alt"><div class="wrap why-one">
   <h2>{esc(T['why_h2'])}</h2><p>{esc(T['why_p'])}</p><ul class="plain">{bullets}</ul>
   <a class="btn quiet" href="about.html">{esc(T['why_btn'])}</a>
-</div></section>
-<section class="books-band"><div class="wrap">
-  <div><h2>{esc(T['hm_books_h2'])}</h2><p>{esc(T['hm_books_p'])}</p><a class="btn" href="free-books.html">{esc(T['hm_books_btn'])}</a></div>
-  <div class="books-row">{covers}</div>
 </div></section>
 {towns_band}
 <section><div class="wrap"><h2>{esc(T['listings_h2'])}</h2>{('<div class="sold-strip mini">' + minis + '</div>') if minis else ('<div class="cards">' + cards + '</div>')}
