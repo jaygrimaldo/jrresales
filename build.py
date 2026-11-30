@@ -763,12 +763,12 @@ details.more-boxes label{margin-top:10px}
 .proof{margin:18px 0 0;font-weight:600;color:#fff;font-size:1.02rem;max-width:560px}
 .hero-guide{margin:12px 0 0;max-width:560px}.hero-guide .btn{white-space:normal;text-align:center}
 .f-links a{white-space:nowrap}
-.quote-band.three h2{text-align:center}
+.quote-band.reviews3 h2{text-align:center}
 .q3{display:grid;gap:22px;margin:10px auto 18px;max-width:72rem}
 @media(min-width:860px){.q3{grid-template-columns:repeat(3,1fr)}}
 .quote-band .q3 blockquote{text-align:left;max-width:none;background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .quote-band .q3 blockquote p{font-size:1.05rem;margin:0 0 .5em}
-.quote-band.three>.wrap>p{text-align:center}
+.quote-band.reviews3>.wrap>p{text-align:center;margin-left:auto;margin-right:auto}
 .quote-band .mark{font-size:4rem;line-height:.5;color:var(--gold);display:block;margin-bottom:10px}
 /* sections */
 section{padding:48px 0}
@@ -1434,7 +1434,7 @@ def page_home(T):
 </div>
 <p class="proof">{esc(proof)}</p>
 <div class="truths hero-truths">{truths}</div></div></section>
-<section class="alt quote-band three"><div class="wrap"><h2>{esc(T['rev_h2'])}</h2><div class="q3">{revs}</div>
+<section class="alt quote-band reviews3"><div class="wrap"><h2>{esc(T['rev_h2'])}</h2><div class="q3">{revs}</div>
 <p><a class="btn quiet" href="reviews.html">{esc(T['rev_more'])}</a></p></div></section>
 <section class="books-band"><div class="wrap">
   <div><h2>{esc(T['hm_books_h2'])}</h2><p>{esc(T['hm_books_p'])}</p><a class="btn" href="free-books.html">{esc(T['hm_books_btn'])}</a></div>
