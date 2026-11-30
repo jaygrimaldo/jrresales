@@ -760,7 +760,7 @@ details.more-boxes label{margin-top:10px}
 @media(min-width:760px){.why-one ul.plain{columns:2;column-gap:40px}.why-one ul.plain li{break-inside:avoid}}
 .quote-band blockquote{background:none;margin:0 auto;padding:0;max-width:46rem;text-align:center}
 .quote-band blockquote p{font-size:clamp(1.25rem,2.6vw,1.6rem);font-style:italic;line-height:1.45;margin:0 auto .6em;max-width:none}
-.hero-hl{color:var(--gold);font-weight:700}
+.hero-hl{color:#1b1503;font-weight:700;background:var(--gold);padding:1px 6px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .proof{margin:18px 0 0;font-weight:600;color:#fff;font-size:1.02rem;max-width:560px}
 .hero-guide{margin:12px 0 0;max-width:560px}.hero-guide .btn{white-space:normal;text-align:center}
 .f-links a{white-space:nowrap}
