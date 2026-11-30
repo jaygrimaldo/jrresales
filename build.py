@@ -1983,7 +1983,7 @@ def open_btn(href, label, guide, big=True):
 def more_help(es, up):
     """The 'More free help, if you want it' box. Goes below the open button (J.R., 11/29/2026)."""
     if es:
-        items = [(f"{up}sales-list.html", "Una lista de ventas recientes cerca de usted", "Casas parecidas que se vendieron cerca, con los precios reales. La lista está en inglés."),
+        items = [("sales-list.html", "Una lista de ventas recientes cerca de usted", "Casas parecidas que se vendieron cerca, con los precios reales. La lista está en inglés."),
                  ("home-value.html", "Cuánto vale su casa", "Una valoración gratis por escrito, preparada por mí."),
                  ("free-books.html", "Libros gratis sobre vender su casa", "Dos libros cortos impresos, en inglés, que le envío por correo."),
                  ("newsletter.html", "Mi boletín mensual, Front Porch Notes", "Noticias de las casas de la zona, una vez al mes. En inglés.")]
@@ -2104,7 +2104,19 @@ def page_fsbo_guide(info=False):
 # ------------------------------------------------------------- SALES LIST
 # Request page for a one-page list of recent sales near the visitor (J.R., 11/5/2026).
 # Reached only by a QR code in J.R.'s guides; not in the menu. J.R. emails the list himself.
-def page_sales_list():
+def page_sales_list(T=None):
+    """English and (since 11/30/2026, J.R. approved 11/29) Spanish. The list itself is in English."""
+    if T and T["lang"] == "es":
+        fields = ('<input type="hidden" name="request" value="saleslist"><input type="hidden" name="idioma" value="es">'
+                  + '<div class="two">' + field("name", "Su nombre", req=True) + field("email", "Correo electrónico", "email", req=True) + '</div>'
+                  + '<div class="pair">' + field("street", "Dirección de su casa (calle)", req=True) + field("city", "Pueblo", req=True) + '</div>'
+                  + '<p class="fine">También recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Puede cancelarlo cuando quiera. '
+                    'Nunca vendo su información. La uso solo para contestarle y enviarle lo que pidió.</p>')
+        form = mail_form(T, "es", "Solicitud: Lista de ventas (español)", fields, "Envíeme la lista", "sl-form",
+                         ok="Gracias. Recibí su solicitud. Se la envío yo mismo por correo electrónico, por lo general en un día.")
+        return guide_top("", "Gratis, de J.R. Grimaldo", "Una lista de ventas recientes cerca de usted",
+                         "Casas parecidas que se vendieron cerca de usted, con los precios reales. Se la envío yo mismo por correo electrónico, por lo general en un día. La lista está en inglés.", form) + """
+<section class="alt"><div class="wrap"><p class="glong">Le envío una lista de una página con casas parecidas que se vendieron cerca de usted, con los precios reales de venta. No es un cálculo, sin presión y sin costo.</p>""" + again_btn("Envíeme la lista") + """</div></section>"""
     fields = ('<input type="hidden" name="request" value="saleslist">'
               + '<div class="two">' + field("name", "Your name", req=True) + field("email", "Email", "email", req=True) + '</div>'
               + '<div class="pair">' + field("street", "Home address (street)", req=True) + field("city", "Town", req=True) + '</div>'
@@ -2427,6 +2439,8 @@ META_ES = {
    "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate."),
  "sellers-guide.html": ("Guía gratis para vendedores, paso a paso – J.R. Grimaldo",
    "Guía gratis de 8 páginas de J.R. Grimaldo en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo."),
+ "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – J.R. Grimaldo",
+   "Una lista gratis de una página con casas parecidas que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés."),
  "privacy.html": ("Privacidad – J.R. Grimaldo",
    "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC."),
  "free-book-expired.html": ("Libro gratis si su casa no se vendió – J.R. Grimaldo",
@@ -2495,7 +2509,7 @@ def build():
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
     urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html",
-            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html"]
+            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
     urls += [b["slug"] + ".html" for b in BOOKS] + ["es/" + b["slug"] + ".html" for b in BOOKS] + [k + ".html" for k in TOWN_PAGES if k not in ("greenville", "simpsonville", "fountain-inn")]
@@ -2537,6 +2551,7 @@ def build():
         "free-books.html": "Guías y libros gratis sobre vender su casa de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: una guía de 8 páginas en español que se abre enseguida, y dos libros impresos por correo. Sin costo ni compromiso.",
         "contact.html": "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate.",
         "sellers-guide.html": "Guía gratis de 8 páginas de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo.",
+        "sales-list.html": "Una lista gratis de una página con casas parecidas que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés.",
         "privacy.html": "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC.",
     }
     # English: (title, body, language switch, Spanish twin or None)
@@ -2553,7 +2568,7 @@ def build():
         "sellers-guide.html": ("Free Seller's Guide: Selling Your Home, Step by Step – " + SITE["agent"], page_guide(EN), "es/sellers-guide.html", "sellers-guide.html"),
         "fsbo-guide.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(), "es/index.html", None),
         "fsbo-guide-info.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(info=True), "es/free-books.html", None),
-        "sales-list.html": ("A List of Recent Sales Near You – " + SITE["agent"] + ", Real Estate Professional", page_sales_list(), "es/index.html", None),
+        "sales-list.html": ("A List of Recent Sales Near You – " + SITE["agent"] + ", Real Estate Professional", page_sales_list(), "es/sales-list.html", "sales-list.html"),
         "post-your-home.html": ("Post Your Home Free – " + SITE["agent"], page_post_home(), "es/index.html", None),
         "buyers-guide.html": ("Free Buyer's Guide: Buying Your Home, Step by Step – " + SITE["agent"], page_buyers_guide(), "es/index.html", None),
         "privacy.html": ("Privacy – " + SITE["agent"] + ", Real Estate Professional", page_privacy(EN), "es/privacy.html", "privacy.html"),
@@ -2592,6 +2607,7 @@ def build():
         "contact.html": ("Contácteme – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_contact(ES), "../contact.html"),
         "sellers-guide.html": ("Guía gratis para vendedores: Cómo vender su casa, paso a paso – " + SITE["agent"], page_guide(ES), "../sellers-guide.html"),
         "privacy.html": ("Privacidad – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_privacy(ES), "../privacy.html"),
+        "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – " + SITE["agent"], page_sales_list(ES), "../sales-list.html"),
     }
     for b in BOOKS:
         n = b["slug"] + ".html"
