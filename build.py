@@ -2138,7 +2138,37 @@ def page_sales_list(T=None):
 POST_HOME_PERMISSION = ("I give J.R. Grimaldo and " + BRAND["brokerage"] + " permission to post my home on jrREsales.com "
                         "as a courtesy. I understand he does not represent me.")
 
-def page_post_home():
+POST_HOME_PERMISSION_ES = ("Le doy permiso a J.R. Grimaldo y a " + BRAND["brokerage"] + " para publicar mi casa en jrREsales.com "
+                           "como cortesía. Entiendo que él no me representa.")
+
+def page_post_home(T=None):
+    """English and (since 11/30/2026, J.R. asked for it) Spanish. Same Formspree form; Spanish adds idioma=es."""
+    if T and T["lang"] == "es":
+        fields = ('<input type="hidden" name="request" value="fsbopage"><input type="hidden" name="idioma" value="es">'
+                  + '<div class="two">' + field("name", "Su nombre", req=True) + field("phone", "Celular (para textos)", "tel", req=True) + '</div>'
+                  + field("email", "Correo electrónico", "email", req=True)
+                  + '<div class="pair">' + field("street", "Dirección de su casa (calle)", req=True) + field("city", "Pueblo", req=True) + '</div>'
+                  + field("price", "Precio que pide", req=True)
+                  + '<div class="three nums">' + field("beds", "Recámaras") + field("baths", "Baños") + field("sqft", "Pies cuadrados") + '</div>'
+                  + field("description", "Una descripción corta de su casa", textarea=True)
+                  + '<p class="fine">Fotos: después de enviar esto, le mando un texto para recibir sus fotos.</p>'
+                  + '<label class="consent"><input type="checkbox" name="permission" value="yes" required>'
+                  + '<span>' + esc(POST_HOME_PERMISSION_ES) + '</span></label>'
+                  + '<p class="fine">También recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Puede cancelarlo cuando quiera. '
+                    'Nunca vendo su información. La uso solo para contestarle y enviarle lo que pidió.</p>')
+        form = mail_form(T, "es", "FSBO page request from jrREsales.com (español)", fields, "Publique mi casa", "fp-form",
+                         ok="Gracias. Recibí su solicitud. Le mando un texto yo mismo, por lo general en un día, para recibir sus fotos.")
+        gets = ["Una página para su casa en jrREsales.com, con sus fotos y su precio.",
+                "Su número de teléfono en la página, no el mío. Los compradores le llaman directamente a usted.",
+                "Es gratis. Sin compromiso.",
+                "¿Quiere que la quite? Envíeme un texto, y la quito."]
+        return guide_top("", "Gratis, para dueños que venden por su cuenta", "Publique su casa en mi página web",
+                         "Llene esto. Le mando un texto para recibir sus fotos.", form,
+                         gets, "Lo que recibe") + f"""
+<section class="alt"><div class="wrap"><h2>Cómo funciona</h2>
+<p class="glong">Envíe el formulario. Le mando un texto para recibir sus fotos. Le muestro la página antes de publicarla.</p>
+<p class="glong">¿Preguntas? Envíeme un texto al {SITE["phone"]}. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje. Hablo español.</p>
+<p class="glong">J.R. Grimaldo, Profesional de Bienes Raíces, {esc(BRAND["brokerage"])}.</p>{again_btn("Publique mi casa")}</div></section>"""
     fields = ('<input type="hidden" name="request" value="fsbopage">'
               + '<div class="two">' + field("name", "Your name", req=True) + field("phone", "Cell phone (for texts)", "tel", req=True) + '</div>'
               + field("email", "Email", "email", req=True)
@@ -2170,7 +2200,7 @@ def page_post_home():
 # advertisement). Rules: the OWNER's phone (Text and Call), never J.R.'s phone; no forms; no valuation link;
 # describe the house, never the buyer or neighbors (fair housing). Live only after the owner approves the
 # preview; remove the entry when the home sells, lists with an agent, or the owner asks.
-# Each entry: slug, street, town, price, beds, baths, sqft, desc, owner_name, owner_phone (10 digits),
+# Each entry: slug, street, town, price, beds, baths, sqft, desc, desc_es (optional Spanish description), owner_name, owner_phone (10 digits),
 # photos (file names in src/assets/fsbo/<slug>/), permission_on (date of the Formspree email with permission = yes).
 OWNER_HOMES = []
 
@@ -2179,38 +2209,67 @@ OWNER_DISCLAIMER = ("Posted as a courtesy. This home is for sale by its owner. I
                     "or offers. The owner provided the details and photos, and I haven't verified them. Posted with the "
                     "owner's written permission.")
 
-def page_owner_home(h, photo_prefix="../assets/fsbo/"):
+OWNER_DISCLAIMER_ES = ("Publicada como cortesía. El dueño vende esta casa por su cuenta. Yo no represento al vendedor, no soy el "
+                       "agente de la propiedad, y no me pagan por esta página. Comuníquese directamente con el dueño para cualquier "
+                       "pregunta u oferta. El dueño dio los datos y las fotos, y yo no los he verificado. Publicada con el permiso "
+                       "por escrito del dueño.")
+
+def page_owner_home(h, photo_prefix="../assets/fsbo/", es=False):
+    """es=True: Spanish labels (J.R., 11/30/2026). The description uses desc_es if given, else the owner's own words."""
     ph = h["owner_phone"]
     pretty = f"{ph[0:3]}-{ph[3:6]}-{ph[6:10]}"
+    if es:
+        L = dict(beds="recámaras", baths="baños", sqft="pies cuadrados", kick="Se vende por el dueño",
+                 contact="Comuníquese con el dueño", text="Enviar texto a", call="Llamar a", photo="Foto {n} de {s}",
+                 disc=OWNER_DISCLAIMER_ES, role="Profesional de Bienes Raíces")
+        desc_txt = h.get("desc_es") or h.get("desc", "")
+    else:
+        L = dict(beds="beds", baths="baths", sqft="square feet", kick="For sale by owner",
+                 contact="Contact the owner", text="Text", call="Call", photo="Photo {n} of {s}",
+                 disc=OWNER_DISCLAIMER, role="Real Estate Professional")
+        desc_txt = h.get("desc", "")
     facts = " · ".join(x for x in [
-        f'{h["beds"]} beds' if h.get("beds") else "", f'{h["baths"]} baths' if h.get("baths") else "",
-        f'{h["sqft"]} square feet' if h.get("sqft") else ""] if x)
-    photos = "".join(f'<img src="{photo_prefix}{h["slug"]}/{esc(f)}" alt="Photo {i + 1} of {esc(h["street"])}" width="1200" height="800">'
+        f'{h["beds"]} {L["beds"]}' if h.get("beds") else "", f'{h["baths"]} {L["baths"]}' if h.get("baths") else "",
+        f'{h["sqft"]} {L["sqft"]}' if h.get("sqft") else ""] if x)
+    photos = "".join(f'<img src="{photo_prefix}{h["slug"]}/{esc(f)}" alt="{esc(L["photo"].format(n=i + 1, s=h["street"]))}" width="1200" height="800">'
                      for i, f in enumerate(h.get("photos", [])))
-    desc = "".join(f"<p>{esc(x)}</p>" for x in h.get("desc", "").split("\n") if x.strip())
+    desc = "".join(f"<p>{esc(x)}</p>" for x in desc_txt.split("\n") if x.strip())
     first = h["owner_name"].split()[0]
     return f"""
 <section><div class="wrap">
-<p class="kick">For sale by owner</p>
+<p class="kick">{L["kick"]}</p>
 <h1>{esc(h["street"])}, {esc(h["town"])}, SC</h1>
 <p class="oh-price">{esc(h["price"])}</p>
 <p class="oh-facts">{esc(facts)}</p>
 <div class="oh-photos">{photos}</div>
 {desc}
-<div class="oh-owner"><p class="kick">Contact the owner</p>
+<div class="oh-owner"><p class="kick">{L["contact"]}</p>
 <p><b>{esc(h["owner_name"])}</b></p>
 <p class="oh-phone">{pretty}</p>
-<a class="btn" href="sms:+1{ph}">Text {esc(first)}</a><a class="btn quiet" href="tel:+1{ph}">Call {esc(first)}</a></div>
-<div class="oh-disc"><p>{esc(OWNER_DISCLAIMER)}</p><p>J.R. Grimaldo, Real Estate Professional · {esc(BRAND["brokerage"])}</p></div>
+<a class="btn" href="sms:+1{ph}">{L["text"]} {esc(first)}</a><a class="btn quiet" href="tel:+1{ph}">{L["call"]} {esc(first)}</a></div>
+<div class="oh-disc"><p>{esc(L["disc"])}</p><p>J.R. Grimaldo, {L["role"]} · {esc(BRAND["brokerage"])}</p></div>
 </div></section>"""
 
-def owner_layout(h, photo_prefix="../assets/fsbo/"):
-    """Full owner page: the usual layout, minus J.R.'s phone/email links and the footer sign-up form."""
-    OT = dict(EN, dir_prefix="fsbo/", nav=[("../" + x, l) for x, l in EN["nav"]])
-    title = f'{h["street"]}, {h["town"]}, SC – For Sale by Owner'
-    desc = f'For sale by owner: {h["street"]}, {h["town"]}, SC. {h["price"]}. Contact the owner directly.'
-    html = layout(OT, h["slug"] + ".html", title, page_owner_home(h, photo_prefix), "../es/index.html", desc)
+def owner_layout(h, photo_prefix="../assets/fsbo/", es=False):
+    """Full owner page: the usual layout, minus J.R.'s phone/email links and the footer sign-up form.
+    Each home gets two pages in the same folder: fsbo/<slug>.html (English) and fsbo/<slug>-es.html (Spanish),
+    linked by the English/Español button like the rest of the site (J.R., 11/30/2026)."""
     import re as _re
+    if es:
+        OT = dict(ES, dir_prefix="fsbo/", nav=[("../es/" + x, l) for x, l in ES["nav"]],
+                  foot_links=[("es/" + x, l) for x, l in ES["foot_links"]])
+        name, other = h["slug"] + "-es.html", h["slug"] + ".html"
+        title = f'{h["street"]}, {h["town"]}, SC – Se vende por el dueño'
+        desc = f'Se vende por el dueño: {h["street"]}, {h["town"]}, SC. {h["price"]}. Comuníquese directamente con el dueño.'
+    else:
+        OT = dict(EN, dir_prefix="fsbo/", nav=[("../" + x, l) for x, l in EN["nav"]])
+        name, other = h["slug"] + ".html", h["slug"] + "-es.html"
+        title = f'{h["street"]}, {h["town"]}, SC – For Sale by Owner'
+        desc = f'For sale by owner: {h["street"]}, {h["town"]}, SC. {h["price"]}. Contact the owner directly.'
+    html = layout(OT, name, title, page_owner_home(h, photo_prefix, es), other, desc)
+    if es:
+        html = html.replace('<a class="brand" href="../index.html">', '<a class="brand" href="../es/index.html">')
+        html = html.replace('<a href="../privacy.html">Privacidad</a>', '<a href="../es/privacy.html">Privacidad</a>')
     html = _re.sub(r'<ul class="f-contact">.*?</ul>', "", html, flags=_re.S)
     # No hidden business card for Google either: it carries J.R.'s phone.
     html = _re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", html, flags=_re.S)
@@ -2441,6 +2500,8 @@ META_ES = {
    "Guía gratis de 8 páginas de J.R. Grimaldo en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo."),
  "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – J.R. Grimaldo",
    "Una lista gratis de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés."),
+ "post-your-home.html": ("¿Vende por su cuenta? Publique su casa gratis – J.R. Grimaldo",
+   "¿Vende su casa por su cuenta en el Upstate? J.R. Grimaldo la publica gratis en jrREsales.com, con sus fotos, su precio y su teléfono. Los compradores le llaman a usted."),
  "privacy.html": ("Privacidad – J.R. Grimaldo",
    "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC."),
  "free-book-expired.html": ("Libro gratis si su casa no se vendió – J.R. Grimaldo",
@@ -2459,7 +2520,10 @@ def build():
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     (OUT / "es").mkdir()
-    for f in (SRC / "assets").iterdir(): shutil.copy(f, OUT / "assets" / f.name)
+    for f in (SRC / "assets").iterdir():
+        # Folders (owner photos in assets/fsbo/<slug>/) are copied whole.
+        if f.is_dir(): shutil.copytree(f, OUT / "assets" / f.name, dirs_exist_ok=True)
+        else: shutil.copy(f, OUT / "assets" / f.name)
     (OUT / "assets" / "site.css").write_text(CSS)
     (OUT / "assets" / "site.js").write_text(JS)
     (OUT / "assets" / "favicon.svg").write_text(FAVICON)
@@ -2509,7 +2573,7 @@ def build():
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
     urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html",
-            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html"]
+            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
     urls += [b["slug"] + ".html" for b in BOOKS] + ["es/" + b["slug"] + ".html" for b in BOOKS] + [k + ".html" for k in TOWN_PAGES if k not in ("greenville", "simpsonville", "fountain-inn")]
@@ -2552,6 +2616,7 @@ def build():
         "contact.html": "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate.",
         "sellers-guide.html": "Guía gratis de 8 páginas de J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC: cómo preparar su casa, las visitas y el camino de la oferta al cierre. Gratis, sin dar su correo.",
         "sales-list.html": "Una lista gratis de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés.",
+        "post-your-home.html": "¿Vende su casa por su cuenta en el Upstate? J.R. Grimaldo la publica gratis en jrREsales.com, con sus fotos, su precio y su teléfono.",
         "privacy.html": "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC.",
     }
     # English: (title, body, language switch, Spanish twin or None)
@@ -2569,7 +2634,7 @@ def build():
         "fsbo-guide.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(), "es/index.html", None),
         "fsbo-guide-info.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(info=True), "es/free-books.html", None),
         "sales-list.html": ("A List of Recent Sales Near You – " + SITE["agent"] + ", Real Estate Professional", page_sales_list(), "es/sales-list.html", "sales-list.html"),
-        "post-your-home.html": ("Post Your Home Free – " + SITE["agent"], page_post_home(), "es/index.html", None),
+        "post-your-home.html": ("Post Your Home Free – " + SITE["agent"], page_post_home(), "es/post-your-home.html", "post-your-home.html"),
         "buyers-guide.html": ("Free Buyer's Guide: Buying Your Home, Step by Step – " + SITE["agent"], page_buyers_guide(), "es/index.html", None),
         "privacy.html": ("Privacy – " + SITE["agent"] + ", Real Estate Professional", page_privacy(EN), "es/privacy.html", "privacy.html"),
     }
@@ -2591,6 +2656,7 @@ def build():
         (OUT / "fsbo").mkdir(exist_ok=True)
         for h in OWNER_HOMES:
             (OUT / "fsbo" / (h["slug"] + ".html")).write_text(owner_layout(h))
+            (OUT / "fsbo" / (h["slug"] + "-es.html")).write_text(owner_layout(h, es=True))
     for k in TOWN_PAGES:
         title, desc = town_meta(k)
         (OUT / (k + ".html")).write_text(layout(EN, k + ".html", title, page_town(k), "es/index.html", desc))
@@ -2608,6 +2674,7 @@ def build():
         "sellers-guide.html": ("Guía gratis para vendedores: Cómo vender su casa, paso a paso – " + SITE["agent"], page_guide(ES), "../sellers-guide.html"),
         "privacy.html": ("Privacidad – " + SITE["agent"] + ", Profesional de Bienes Raíces", page_privacy(ES), "../privacy.html"),
         "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – " + SITE["agent"], page_sales_list(ES), "../sales-list.html"),
+        "post-your-home.html": ("Publique su casa gratis – " + SITE["agent"], page_post_home(ES), "../post-your-home.html"),
     }
     for b in BOOKS:
         n = b["slug"] + ".html"
