@@ -61,11 +61,7 @@ LISTINGS = [
         "mls": "Greenville MLS 1605021",
         "link": "https://jrgrimaldo.northgroupre.com/property/63-1605021-300-colony-road-travelers-rest-SC-29690",
         "photo": "300-colony-rd.jpg",
-        # Temporarily off the market (J.R., 10/27/2026) until the tenants leave
-        # 11/30/2026. He may not advertise it while it is off the market, so it
-        # was hidden 10/27; J.R. then chose to show it with a banner instead.
-        # Delete this line when it is back on the market.
-        "off_market": True,
+        # Back on the market (Active) 12/15/2026; banner removed 12/16 (J.R.).
     },
     {
         "address": "207 Penrith Ct, Simpsonville, SC 29681",
