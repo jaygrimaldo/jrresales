@@ -61,6 +61,7 @@ LISTINGS = [
         "mls": "Greenville MLS 1605021",
         "link": "https://jrgrimaldo.northgroupre.com/property/63-1605021-300-colony-road-travelers-rest-SC-29690",
         "photo": "300-colony-rd.jpg",
+        "video": "https://youtu.be/FHupS4fN2ik",  # walkthrough tour, posted 12/16/2026
         # Back on the market (Active) 12/15/2026; banner removed 12/16 (J.R.).
     },
     {
@@ -1338,7 +1339,7 @@ def card(it, T):
     return f"""<article class="card">{phdiv}<div class="body">{role}
 <p class="price">{esc(price_t)}</p><p class="addr-l">{esc(it['address'])}</p>
 <p>{esc(line_t)}</p>{('<p class="mls">'+esc(it['mls'])+'</p>') if it.get('mls') else ''}
-{('<a class="btn quiet" href="'+it['link']+'">'+esc(T['li_btn'])+'</a>') if it.get('link') else ''}</div></article>"""
+{('<a class="btn quiet" href="'+it['link']+'">'+esc(T['li_btn'])+'</a>') if it.get('link') else ''}{(' <a class="btn quiet" href="'+it['video']+'">'+('Ver el video' if T['lang']=='es' else 'Watch the video tour')+'</a>') if it.get('video') else ''}</div></article>"""
 
 def _ridge_art():
     """Layered Blue Ridge silhouettes, back (hazy, light) to front (dark).
