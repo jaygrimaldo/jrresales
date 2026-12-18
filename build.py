@@ -1650,7 +1650,92 @@ def page_issue1():
 <p class="fine">Got this from a friend? <a href="../newsletter.html">Sign up to get Front Porch Notes by email.</a></p>
 </div></section>"""
 
+# Issue 2 (December 2026), web copy of the email J.R. approved and sent 12/3/2026. Left out on the web (J.R., 12/18/2026):
+# the lender's name and contact details (no lender names on the site) and the "what should I cover in January" question.
+# Numbers: project doc Newsletter_Issue2_Towns.md. (town, sold 2025, sold 2026, typical price 2025, typical price 2026)
+ISSUE2_TOWNS = [
+    ("Landrum & Campobello", 53, 63, 351700, 367500),
+    ("Inman", 157, 162, 315000, 299500),
+    ("Boiling Springs", 115, 106, 292000, 302500),
+    ("Greer", 214, 198, 384950, 395000),
+    ("Lyman", 75, 65, 304900, 344900),
+    ("Duncan", 31, 43, 350000, 330000),
+    ("Wellford", 65, 49, 289900, 284900),
+    ("Travelers Rest", 81, 70, 476900, 499950),
+    ("Taylors", 140, 98, 325500, 349250),
+]
+ISSUE2_ALL = ("All 10 towns", 931, 854, 329500, 342250)
+
+def page_issue2():
+    def row(r, cls=""):
+        t, s25, s26, p25, p26 = r
+        return (f'<tr{cls}><th scope="row">{esc(t)}</th><td>{s26}</td><td>{s25}</td><td>${p26:,}</td></tr>')
+    rows = "".join(row(r) for r in ISSUE2_TOWNS) + row(ISSUE2_ALL, ' class="tot"')
+    def box(r, cls=""):
+        t, s25, s26, p25, p26 = r
+        return (f'<li{cls}><b>{esc(t)}</b><span>Homes sold: {s26} ({s25} the same time last year)</span>'
+                f'<span>Typical price: ${p26:,}</span></li>')
+    boxes = "".join(box(r) for r in ISSUE2_TOWNS) + box(ISSUE2_ALL, ' class="tot"')
+    return f"""
+<section class="nl-head"><div class="wrap">
+<p class="fine"><a href="../newsletter.html">&larr; All newsletters</a></p>
+<p class="nl-kicker">Front Porch Notes with J.R. · Issue 2 · December 2026</p>
+<h1>Front Porch Notes with J.R.</h1>
+<p>How much homes in our towns sold for this fall, one story from my own work, and a tip if you're thinking about selling this winter. Jump to: <a href="#towns">This month in our towns</a> · <a href="#story">One home, one story</a> · <a href="#tip">Seller tip</a></p>
+</div></section>
+
+<section id="towns"><div class="wrap nl-body">
+<h2>This month in our towns</h2>
+<h3>Fewer sales this fall, but prices held up</h3>
+<p>From September through November, 854 homes sold in our ten towns. At the same time last year, 931 sold.</p>
+<p>The typical home sold for $342,250. Last year it was $329,500. So prices went up a little, even with fewer sales.</p>
+</div><div class="wrap"><div class="tbl-wrap"><table class="nl-table">
+<caption>Homes sold September 1 to November 29, 2026, compared with the same time in 2025</caption>
+<thead><tr><th scope="col">Town</th><th scope="col">Homes sold 2026</th><th scope="col">Same time 2025</th><th scope="col">Typical price 2026</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<ul class="nl-boxes"><li class="cap">September 1 to November 29, 2026</li>{boxes}</ul></div>
+<div class="wrap nl-body">
+<p class="fine">Source: Greenville and Spartanburg MLS. Single-family homes, $150,000 to $800,000, sold September 1 to November 29, 2026. "Typical price" is the middle sale: half sold for more, half for less. Landrum &amp; Campobello includes Gowensville.</p>
+<p>Want to know what this means for your street? Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a> and I'll pull the recent sales near you. It's free.</p>
+</div></section>
+
+<section class="alt" id="story"><div class="wrap nl-body">
+<h2>One home, one story</h2>
+<h3>One family, four homes</h3>
+<p>One family first bought a home with me in 2018. Since then, they've come back three more times.</p>
+<p>Each time, I sold the home they had and helped them buy the next one. Twice, we closed on the sale and the purchase on the same day.</p>
+<p>The part I'm proudest of isn't the sales. It's that they keep coming back. Selling and buying in the area? Ask me how I can save you real money.</p>
+<p><a href="../sold.html">See the homes I've sold</a></p>
+</div></section>
+
+<section id="tip"><div class="wrap nl-body">
+<h2>Seller tip</h2>
+<h3>Selling in December? Let the light in.</h3>
+<p>It's dark by suppertime now, and lots of showings happen after work. A few cheap things help buyers see your home at its best:</p>
+<p>Turn on the porch light and every lamp inside. In the daytime, open the curtains. Clear the leaves from the walk. Warm the house up before buyers arrive. Then step out for a while, so they can look around freely.</p>
+<p>If life says it's time to move, the season shouldn't stop you. My free Seller's Guide walks through the whole sale, from getting ready to closing day. It opens right away, free. No email needed.</p>
+<p><a href="../sellers-guide.html">Open the free Seller's Guide</a></p>
+</div></section>
+
+<section id="rates"><div class="wrap nl-body">
+<h2>Rates this week</h2>
+<p>The national average 30-year fixed mortgage rate was <b>7.21%</b> for the week of November 25, 2026. That's down from 7.28% the week before. (Source: Freddie Mac.)</p>
+<p>Your rate depends on you. A lender can tell you yours.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>What's your home worth today?</h2>
+<p>Send me your address. Within one business day I'll prepare a written valuation. I look at your home and the recent sales around it. I prepare each one myself. It's not an automatic estimate. Free, with no obligation.</p>
+<p><a class="btn" href="../home-value.html">Get my free valuation</a></p>
+<p class="nl-sign">“Principles Before Profits” · J.R. Grimaldo, Real Estate Professional · SC License #95641 · {esc(BRAND['brokerage'])} · {esc(BRAND['office'])} · Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. · <a href="mailto:{SITE['email']}">jr@jrREsales.com</a> · <a href="../index.html">jrREsales.com</a> · Hablo español.</p>
+<p class="fine">Got this from a friend? <a href="../newsletter.html">Sign up to get Front Porch Notes by email.</a></p>
+</div></section>"""
+
 NEWSLETTERS = [
+    {"path": "newsletter/issue-2.html", "date": "December 2026",
+     "title": "Front Porch Notes, Issue 2",
+     "summary": "How much homes in our towns sold for this fall. Plus one family and four homes, and a tip for selling in December.",
+     "builder": page_issue2},
     {"path": "newsletter/issue-1.html", "date": "November 2026",
      "title": "Front Porch Notes, Issue 1",
      "summary": "Are home sales up or down in our towns? Plus the house with the wrong kind of deed, and when to fix it or leave it before you sell.",
@@ -1858,13 +1943,19 @@ def town_sales(name):
 def town_listings(name):
     return [x for x in LISTINGS if [p.strip() for p in x["address"].split(",")][1] == name]
 
+def sold_for_a_seller(name):
+    """True when J.R. has helped a seller in this town. Where he has only helped buyers, the page must not
+    say "buy and sell" (J.R., 12/18/2026). Never write that he hasn't sold in a town."""
+    return any("seller" in r[1] for r in town_sales(name))
+
 def town_meta(key):
     t = TOWNS[key]; n = len(town_sales(t["name"]))
+    did = "buy and sell homes" if sold_for_a_seller(t["name"]) else "buy homes"
     title = f"Sell Your Home in {t['name']}, SC – J.R. Grimaldo"
     if key == "landrum":
         desc = "J.R. Grimaldo lives in Landrum and has helped neighbors buy and sell homes here since 2016. Get a free home valuation from him within one business day."
     elif n >= 1:
-        desc = (f"J.R. Grimaldo has helped folks buy and sell homes in {t['name']}, SC. "
+        desc = (f"J.R. Grimaldo has helped folks {did} in {t['name']}, SC. "
                 "Get a free written home valuation, prepared by J.R. himself, within one business day.")
     else:
         desc = (f"Selling your home in {t['name']}, SC? J.R. Grimaldo lives close by in Landrum. "
@@ -1884,7 +1975,7 @@ def page_town(key):
         elif n >= 3:
             first = f"I've been selling homes across the Upstate since 2016, and I've helped folks buy and sell homes in {name}."
         elif n >= 1:
-            first = f"I live close by in Landrum, and {name} is part of the area I focus on. I've helped folks buy and sell homes here, and I'd be glad to help you sell."
+            first = f"I live close by in Landrum, and {name} is part of the area I focus on. I've helped folks {'buy and sell homes' if sold_for_a_seller(name) else 'buy homes'} here, and I'd be glad to help you sell."
         else:
             first = f"I live close by in Landrum, and {name} is part of the area I focus on. I'd be glad to help you sell your home here."
         intro_l = [first,
