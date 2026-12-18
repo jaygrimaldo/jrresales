@@ -2105,7 +2105,47 @@ def town_more(key):
 <section class="alt"><div class="wrap"><h2>What sellers here should know</h2><ul class="plain">{"".join(item(x) for x in m["know"])}</ul>{how}
 <p class="town-line">“{esc(m["line"])}”<br><span class="fine">J.R. Grimaldo</span></p></div></section>'''
 
-SELL_LANDRUM_LIVE = False
+SELL_LANDRUM_LIVE = True
+
+# "How do I sell my house in Landrum, SC?" (J.R. approved 12/18/2026, project doc claude_Town_Page_Drafts_TP3_2026-12-18.md).
+# The steps come from his Seller's Guide. The for-sale-by-owner part stays (J.R.: it shows goodwill).
+SELL_LANDRUM_META = ("How Do I Sell My House in Landrum, SC? – J.R. Grimaldo",
+    "How to sell a house in Landrum, SC, in six plain steps: value, repairs, papers, listing, offers and closing. From J.R. Grimaldo, who lives in Landrum.")
+SELL_LANDRUM_STEPS = [
+    ("Find out what it's worth.", "Tell me the address. I look at your home and the recent sales around it, and I send you a written value within one business day. I prepare each one myself. It's free. It's my opinion of value as a Real Estate agent, not an appraisal."),
+    ("Get the house ready.", "Fix what's broken, like a roof leak or a plumbing problem. Clean everything. Wait on paint and carpet until a buyer asks, unless something really stands out."),
+    ("Gather a few papers.", "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater. If your home has a septic tank or a well, find those records too. Homes built before 1978 also need a federal lead paint form."),
+    ("Put it on the market.", "I take the listing photos, put your home in the MLS (the listing system agents search), and post it on my website and Facebook. I also mail your neighbors and put up a yard sign."),
+    ("Go over the offers.", "I write you a plain summary of every offer, then we go over it together. You can accept it, turn it down, or make a counteroffer. After that, the buyer usually gets about two weeks to look the home over."),
+    ("Close.", "Most closings take 4 to 6 weeks from the day we agree on an offer. In South Carolina, an attorney handles the closing. You sign, the attorney pays off your loan, and you get the rest of your money."),
+]
+
+def page_sell_landrum():
+    steps = "".join(f"<li><b>{esc(h)}</b> {esc(x)}</li>" for h, x in SELL_LANDRUM_STEPS)
+    return f"""
+<section><div class="wrap"><div class="me-head"><img src="assets/jr-headshot-400.jpg" alt="" width="72" height="72"><div><h1>How do I sell my house in Landrum, SC?</h1><p class="me-by">J.R. Grimaldo, Landrum, SC</p></div></div>
+<p>I'm J.R. Grimaldo. I live in Landrum, and I've been helping folks across the Upstate buy and sell homes since 2016. Here is how selling a house works, start to finish, in plain English.</p>
+<p><a class="btn" href="home-value.html">Get my free valuation</a></p>
+<p><a class="btn quiet" href="sellers-guide.html">Read my free seller guide. No email needed.</a></p></div></section>
+<section class="alt"><div class="wrap"><h2>The six steps</h2><ol class="steps">{steps}</ol></div></section>
+<section><div class="wrap"><h2>What will I pay at closing?</h2><ul class="plain">
+<li>Your loan payoff.</li>
+<li>The state deed recording fee, $3.70 for each $1,000 of the price.</li>
+<li>Preparing the deed, and the attorney's fee for your side.</li>
+<li>Your share of this year's property taxes.</li>
+<li>Any neighborhood association dues you owe.</li>
+<li>My fee, as our listing agreement says.</li></ul></div></section>
+<section class="alt"><div class="wrap"><h2>What are homes selling for in Landrum?</h2>
+<p>In Landrum and Campobello together, 63 homes sold from September 1 to November 29, 2026. The typical price was $367,500, up about 4% from a year ago.</p>
+<p class="fine"><a href="{TOWN_ISSUE[0]}">{esc(TOWN_ISSUE[1])}</a>. {esc(TOWN_SOURCE)}</p>
+<p><a href="landrum.html">More about selling in Landrum, and my sales here</a></p></div></section>
+<section><div class="wrap"><h2>What if I want to sell it on my own?</h2>
+<p>That's fine. I wrote a free guide for that too.</p>
+<p><a class="btn quiet" href="fsbo-guide-info.html">Open the free for-sale-by-owner guide</a></p></div></section>
+<section class="alt"><div class="wrap"><h2>Ready to talk?</h2>
+<p>Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. If you'd rather call and I don't pick up, please leave a message.</p>
+<p><a class="btn" href="home-value.html">Get my free valuation</a></p>
+<p class="fine">This page explains the process in plain words. It isn't legal advice. Rules can change; check with a Real Estate attorney.</p></div></section>"""
 
 def town_meta(key):
     t = TOWNS[key]; n = len(town_sales(t["name"]))
@@ -2872,7 +2912,7 @@ def build():
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
-    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html",
+    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html",
             "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
@@ -2961,6 +3001,7 @@ def build():
     for k in TOWN_PAGES:
         title, desc = town_meta(k)
         (OUT / (k + ".html")).write_text(layout(EN, k + ".html", title, page_town(k), "es/index.html", desc))
+    (OUT / "sell-my-house-landrum.html").write_text(layout(EN, "sell-my-house-landrum.html", SELL_LANDRUM_META[0], page_sell_landrum(), "es/index.html", SELL_LANDRUM_META[1]))
     # Spanish
     es_pages = {
         "index.html": ("J.R. Grimaldo, Profesional de Bienes Raíces – Venda su casa en el Upstate de Carolina del Sur", page_home(ES), "../index.html"),
