@@ -778,6 +778,7 @@ section.alt{background:var(--stone)}
 .split{display:grid;gap:28px;align-items:start}
 @media(min-width:800px){.split{grid-template-columns:260px 1fr;gap:48px}}
 .portrait{border-radius:14px;width:100%;max-width:300px;box-shadow:0 10px 30px rgba(33,55,70,.18)}
+.town-line{font-style:italic;font-size:1.12rem;border-left:3px solid var(--gold);padding-left:14px;margin:22px 0 0;max-width:62ch}.town-line .fine{font-style:normal}
 ul.plain{padding-left:1.15em;margin:0 0 1.2em}
 ul.plain li{margin-bottom:.45em}
 /* listings */
@@ -1163,7 +1164,8 @@ ADDR_SCRUB = ("<script>(function(){try{var u=new URL(location.href),a=u.searchPa
               "history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();</script>")
 
 # Pages kept out of search and the sitemap: the unlisted Buyer's Guide page, and the letter-only
-# FSBO page (fsbo-guide-info.html is the FSBO page for Google).
+# FSBO page (fsbo-guide-info.html is the FSBO page for Google). Matched by file name, so es/fsbo-guide.html
+# is hidden too, ON PURPOSE (J.R., 12/18/2026). A Spanish Buyer's Guide page, if ever made, must be added here.
 NOINDEX_PAGES = {"buyers-guide.html", "fsbo-guide.html"}
 
 # Share pictures (og:image) that differ from the default share.jpg: the guide pages show
@@ -1903,7 +1905,7 @@ TOWN_EXTRA = ["greenville", "simpsonville", "fountain-inn"]
 TOWN_PAGES = TOWN_ORDER + TOWN_EXTRA
 TOWNS = {
     "landrum": {"name": "Landrum",
-        "intro": ["I live in Landrum, and I've been helping my neighbors here buy and sell homes since 2016.",
+        "intro": ["I live in Landrum, and I've been helping folks across the Upstate buy and sell homes since 2016.",
                   "When you sell with me, you get an agent who knows the streets, the neighborhoods, and what buyers here are looking for. I also work in the towns around us, including Campobello, Inman, and Lyman."],
         "note": "The same family on all three. They bought Page Creek with me, then came back years later to sell it and buy Talbert Trail."},
     "campobello": {"name": "Campobello"},
@@ -1948,18 +1950,177 @@ def sold_for_a_seller(name):
     say "buy and sell" (J.R., 12/18/2026). Never write that he hasn't sold in a town."""
     return any("seller" in r[1] for r in town_sales(name))
 
+# The longer town pages (J.R. approved 12/18/2026; final text: project doc claude_Town_Page_Drafts_TP3_2026-12-18.md).
+# "sold" comes from the newest Front Porch Notes issue: update it, TOWN_ISSUE and the numbers on
+# page_sell_landrum() every month. "like" is U.S. Census Bureau, ACS 2019-2023, table DP04.
+# Fair housing: homes, prices, places and facts only.
+TOWN_ISSUE = ("newsletter/issue-2.html#towns", "From Front Porch Notes, Issue 2")
+TOWN_SOURCE = ("Source: Greenville and Spartanburg MLS (the listing databases agents use). Single-family homes sold for $150,000 to $800,000. "
+               "Typical price is the middle sale: half sold for more, half for less. These areas are bigger than the town limits.")
+USDA_MAP = "https://eligibility.sc.egov.usda.gov"
+EPA_LEAD = "https://www.epa.gov/lead/real-estate-disclosures-about-potential-lead-hazards"
+TOWN_MORE = {
+    "landrum": {
+        "sold": 'In Landrum and Campobello together, 63 homes sold from September 1 to November 29, 2026. The same time last year, 53 sold. The typical price was $367,500, up about 4% from a year ago.',
+        "like": 'Inside the town limits, about 4 in 5 homes are single-family houses (78%). Most were built before 1980 (63%). About 6 in 10 have three or more bedrooms (58%). About 8% are mobile homes.',
+        "know": [
+            'Landrum is in Spartanburg County. Property taxes go through the Spartanburg County Treasurer.',
+            'Water and sewer in town come from Spartanburg Water. Outside the town limits, some homes have public water and a septic tank, like mine. Check your property records.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Landrum showed as eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            'Many homes here were built before 1978. If yours was, federal law says you must give buyers a lead-based paint disclosure.',
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+        ],
+        "line": "I live in Landrum. When I talk about homes here, I'm talking about my own town."},
+    "campobello": {
+        "sold": 'In Landrum and Campobello together, 63 homes sold from September 1 to November 29, 2026. The same time last year, 53 sold. The typical price was $367,500, up about 4% from a year ago.',
+        "like": 'Inside the town limits, about 9 in 10 homes are single-family houses (94%). Most were built before 1980 (56%). About 3 in 4 have three or more bedrooms (74%). About 5% are mobile homes.',
+        "know": [
+            'Campobello is in Spartanburg County. Property taxes go through the Spartanburg County Treasurer.',
+            "A Campobello mailing address doesn't always mean the home is inside the town limits. The Spartanburg County Assessor's website shows which it is.",
+            'Water here comes from the Inman-Campobello Water District. Some homes use a septic tank. Check your property records.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Campobello showed as eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            'Many homes here were built before 1978. If yours was, federal law says you must give buyers a lead-based paint disclosure.',
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+        ],
+        "line": "Campobello is just down the road from me in Landrum, so I'm close by for showings and questions."},
+    "inman": {
+        "sold": 'In Inman, 162 homes sold from September 1 to November 29, 2026. The same time last year, 157 sold. The typical price was $299,500, down about 5% from a year ago.',
+        "like": 'Inside the town limits, about 2 in 3 homes are single-family houses (69%). Almost half were built before 1980 (48%), and about 2 in 5 in 2000 or later (40%). More than half have three or more bedrooms (55%). About 7% are mobile homes.',
+        "know": [
+            'Inman is in Spartanburg County. Property taxes go through the Spartanburg County Treasurer.',
+            "The City of Inman runs the sewer in town. The Inman-Campobello Water District supplies the water. Outside the city's sewer area, some homes use a septic tank. Check your property records.",
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Inman showed as eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            'Many homes here were built before 1978. If yours was, federal law says you must give buyers a lead-based paint disclosure.',
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+        ],
+        "line": "I've helped folks buy and sell in Inman, and I watch every sale here for my newsletter."},
+    "boiling-springs": {
+        "sold": 'In Boiling Springs, 106 homes sold from September 1 to November 29, 2026. The same time last year, 115 sold. The typical price was $302,500, up about 4% from a year ago.',
+        "like": 'In the area the Census counts as Boiling Springs, about 3 in 4 homes are single-family houses (75%). Most were built in 2000 or later (66%). About 4 in 5 have three or more bedrooms (80%).',
+        "know": [
+            'Boiling Springs is in Spartanburg County. Property taxes go through the Spartanburg County Treasurer.',
+            'Boiling Springs has no town limits, so water and sewer depend on the street. Some homes have public sewer and some have a septic tank. Check your property records or ask your water provider.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, most spots checked showed as eligible, but not toward Spartanburg. Each address is checked on its own, and buyers confirm with their lender.',
+            'Lots of newer homes here. If yours is in a neighborhood with an HOA (a homeowners association), have its contact and rules ready.',
+        ],
+        "line": 'Most homes in Boiling Springs are newer, so buyers here compare yours with other newer homes. Pricing it right matters.'},
+    "greer": {
+        "sold": 'In Greer, 198 homes sold from September 1 to November 29, 2026. The same time last year, 214 sold. The typical price was $395,000, up about 3% from a year ago.',
+        "like": 'Inside the city limits, about 7 in 10 homes are single-family houses (71%). Most were built in 2000 or later (56%). About 2 in 3 have three or more bedrooms (68%).',
+        "know": [
+            "Greer sits in two counties, Greenville and Spartanburg. Which tax office handles your home depends on which side of the county line it's on: the Greenville County Tax Collector or the Spartanburg County Treasurer.",
+            "Greer CPW, the city's utility company, supplies water and sewer in and around the city. Some homes farther out use a septic tank. Check your property records.",
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, the city spots checked were not eligible, but an outer spot on the east side was. Each address is checked on its own, and buyers confirm with their lender.',
+        ],
+        "line": "Greer is where I've helped the most folks buy and sell."},
+    "lyman": {
+        "sold": 'In Lyman, 65 homes sold from September 1 to November 29, 2026. The same time last year, 75 sold. The typical price was $344,900, up about 13% from a year ago. In a small town, a few sales can swing the typical price a lot.',
+        "like": 'Inside the town limits, about 9 in 10 homes are single-family houses (93%). Most were built in 2000 or later (56%). About 4 in 5 have three or more bedrooms (79%).',
+        "know": [
+            'Lyman is in Spartanburg County. Property taxes go through the Spartanburg County Treasurer.',
+            'The Town of Lyman runs the sewer. SJWD Water District supplies the water. Outside the sewer area, some homes use a septic tank. Check your property records.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Lyman showed as eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            'Lots of newer homes here. If yours is in a neighborhood with an HOA (a homeowners association), have its contact and rules ready.',
+        ],
+        "line": 'Lyman has grown fast. Nearly half its homes were built since 2010.'},
+    "duncan": {
+        "sold": 'In Duncan, 43 homes sold from September 1 to November 29, 2026. The same time last year, 31 sold. The typical price was $330,000, down about 6% from a year ago. In a small town, a few sales can swing the typical price a lot.',
+        "like": 'Inside the town limits, about 6 in 10 homes are single-family houses (62%). Most were built in 2000 or later (52%). About 2 in 3 have three or more bedrooms (67%). About 14% are mobile homes.',
+        "know": [
+            'Duncan is in Spartanburg County. Property taxes go through the Spartanburg County Treasurer.',
+            'Some homes here have public sewer and some use a septic tank. Check your property records.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Duncan showed as eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+            'Lots of newer homes here. If yours is in a neighborhood with an HOA (a homeowners association), have its contact and rules ready.',
+        ],
+        "line": "Duncan is a short drive from me. I've helped a buyer find a home there, and I'd be glad to help you sell yours."},
+    "wellford": {
+        "sold": 'In Wellford, 49 homes sold from September 1 to November 29, 2026. The same time last year, 65 sold. The typical price was $284,900, down about 2% from a year ago.',
+        "like": 'Inside the city limits, about 7 in 10 homes are single-family houses (69%). About 2 in 5 were built before 1980 (38%), and a bit more, about 45%, in 2000 or later. About 2 in 3 have three or more bedrooms (66%). About 13% are mobile homes.',
+        "know": [
+            'Wellford is in Spartanburg County. Property taxes go through the Spartanburg County Treasurer.',
+            'SJWD Water District, based in Wellford, supplies water here. Some homes have public sewer and some use a septic tank. Check your property records.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Wellford showed as eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+            'Lots of newer homes here. If yours is in a neighborhood with an HOA (a homeowners association), have its contact and rules ready.',
+        ],
+        "line": 'Wellford is a short drive from me in Landrum, and I track every Wellford sale for my newsletter.'},
+    "travelers-rest": {
+        "sold": 'In Travelers Rest, 70 homes sold from September 1 to November 29, 2026. The same time last year, 81 sold. The typical price was $499,950, up about 5% from a year ago.',
+        "like": 'Inside the city limits, about 6 in 10 homes are single-family houses (63%). About 37% were built before 1980, and about 37% in 2000 or later. About 6 in 10 have three or more bedrooms (59%). About 7% are mobile homes.',
+        "know": [
+            'Travelers Rest is in Greenville County. Property taxes go through the Greenville County Tax Collector.',
+            'In the city, Greenville Water supplies the water and the city has its own sewer lines. Farther out, some homes use a septic tank, and some have wells. Check your property records.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Travelers Rest showed as eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+        ],
+        "line": 'This fall, Travelers Rest had the highest typical price of all the towns in my newsletter.'},
+    "taylors": {
+        "sold": 'In Taylors, 98 homes sold from September 1 to November 29, 2026. The same time last year, 140 sold. The typical price was $349,250, up about 7% from a year ago.',
+        "like": 'In the area the Census counts as Taylors, about 3 in 4 homes are single-family houses (74%). Almost half were built before 1980 (45%), and about 1 in 4 in 2000 or later (23%). About 4 in 5 have three or more bedrooms (80%). About 7% are mobile homes.',
+        "know": [
+            'Taylors is in Greenville County. Property taxes go through the Greenville County Tax Collector.',
+            'Taylors has no town limits. Depending on the street, water comes from Greenville Water or Blue Ridge Rural Water. Some homes have public sewer and some use a septic tank. Check your property records.',
+            'USDA loans are home loans backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, the spots checked in Taylors were not eligible. Each address is checked on its own, and buyers confirm with their lender.',
+            'Many homes here were built before 1978. If yours was, federal law says you must give buyers a lead-based paint disclosure.',
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+        ],
+        "line": "After Greer, Taylors is where I've helped the most folks buy and sell."},
+    "greenville": {
+        "like": 'Inside the city limits, about 2 in 5 homes are single-family houses (43%). About 42% were built before 1980, and about 37% in 2000 or later. About 2 in 5 have three or more bedrooms (41%).',
+        "know": [
+            'Property taxes go through the Greenville County Tax Collector.',
+            'Many homes here were built before 1978. If yours was, federal law says you must give buyers a lead-based paint disclosure.',
+        ],
+        "line": "I've helped folks buy and sell in Greenville, and I'm glad to help you too."},
+    "simpsonville": {
+        "like": 'Inside the city limits, about 7 in 10 homes are single-family houses (69%). About 1 in 4 were built before 1980 (25%), and about half in 2000 or later (49%). About 2 in 3 have three or more bedrooms (66%).',
+        "know": [
+            'Simpsonville is in Greenville County. Property taxes go through the Greenville County Tax Collector.',
+        ],
+        "line": "I've helped folks buy and sell in Simpsonville, and I'm glad to help you too."},
+    "fountain-inn": {
+        "like": 'Inside the city limits, about 7 in 10 homes are single-family houses (69%). About 1 in 3 were built before 1980 (31%), and about 45% in 2000 or later. About 4 in 5 have three or more bedrooms (78%).',
+        "know": [
+            "Fountain Inn sits in two counties, Greenville and Laurens. Which tax office handles your home depends on which side of the county line it's on.",
+            'Lots of newer homes here. If yours is in a neighborhood with an HOA (a homeowners association), have its contact and rules ready.',
+        ],
+        "line": "I've helped folks buy and sell in Fountain Inn, and I'm glad to help you too."},
+}
+
+def town_more(key):
+    """Homes sold lately, What homes here are like, What sellers here should know, A line from J.R."""
+    m = TOWN_MORE[key]
+    def item(x):
+        h = esc(x)
+        if x.startswith("USDA loans"): h += f' <a href="{USDA_MAP}" rel="noopener">USDA map</a>'
+        if "lead-based paint" in x: h += f' <a href="{EPA_LEAD}" rel="noopener">EPA page on lead paint</a>'
+        return f"<li>{h}</li>"
+    sold = (f'''<section><div class="wrap"><h2>Homes sold lately</h2><p>{esc(m["sold"])}</p>
+<p class="fine"><a href="{TOWN_ISSUE[0]}">{esc(TOWN_ISSUE[1])}</a>. {esc(TOWN_SOURCE)}</p></div></section>''') if m.get("sold") else ""
+    how = ('<p><a href="sell-my-house-landrum.html">How do I sell my house in Landrum, SC? Here are the steps.</a></p>'
+           if key == "landrum" and SELL_LANDRUM_LIVE else "")
+    return sold, f'''<section><div class="wrap"><h2>What homes here are like</h2><p>{esc(m["like"])}</p>
+<p class="fine">Source: U.S. Census Bureau, 2019 to 2023 survey.</p></div></section>
+<section class="alt"><div class="wrap"><h2>What sellers here should know</h2><ul class="plain">{"".join(item(x) for x in m["know"])}</ul>{how}
+<p class="town-line">“{esc(m["line"])}”<br><span class="fine">J.R. Grimaldo</span></p></div></section>'''
+
+SELL_LANDRUM_LIVE = False
+
 def town_meta(key):
     t = TOWNS[key]; n = len(town_sales(t["name"]))
     did = "buy and sell homes" if sold_for_a_seller(t["name"]) else "buy homes"
-    title = f"Sell Your Home in {t['name']}, SC – J.R. Grimaldo"
-    if key == "landrum":
-        desc = "J.R. Grimaldo lives in Landrum and has helped neighbors buy and sell homes here since 2016. Get a free home valuation from him within one business day."
-    elif n >= 1:
+    if key in TOWN_ORDER:
+        # J.R. OK'd these 12/18/2026 (project doc claude_Keyword_Search_Check_2026-12-18.md): people search "[town] SC real estate".
+        title = f"{t['name']}, SC Real Estate: Sell Your Home"
+        if len(title) < 46: title += " – J.R. Grimaldo"
+        where = "who lives here in Landrum" if key == "landrum" else "in nearby Landrum"
+        desc = (f"Selling a house in {t['name']}, SC? See recent home sales and prices, then get a free written home value "
+                f"from J.R. Grimaldo{',' if key == 'landrum' else ''} {where}.")
+    else:
+        title = f"Sell Your Home in {t['name']}, SC – J.R. Grimaldo"
         desc = (f"J.R. Grimaldo has helped folks {did} in {t['name']}, SC. "
                 "Get a free written home valuation, prepared by J.R. himself, within one business day.")
-    else:
-        desc = (f"Selling your home in {t['name']}, SC? J.R. Grimaldo lives close by in Landrum. "
-                "Get a free written home valuation from him within one business day.")
     return title, desc
 
 def page_town(key):
@@ -1994,13 +2155,16 @@ def page_town(key):
     sales_html = (f'''<section class="alt"><div class="wrap"><h2>My {esc(name)} sales</h2>
 <ul class="sold-list">{rows}</ul>{note}
 <p><a class="btn quiet" href="sold.html">See all my sales</a></p></div></section>''') if sales else ""
+    sold_html, more_html = town_more(key)
     how = "".join(f"<li>{esc(x)}</li>" for x in TOWN_HOW)
     others = " · ".join(f'<a href="{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in TOWN_ORDER if k != key)
     return f"""
 <section><div class="wrap"><div class="me-head"><img src="assets/jr-headshot-400.jpg" alt="" width="72" height="72"><div><h1>Selling your home in {esc(name)}</h1><p class="me-by">J.R. Grimaldo, Landrum, SC</p></div></div>{intro}
 <p><a class="btn" href="home-value.html">Get my free valuation</a></p></div></section>
 {lst_html}
+{sold_html}
 {sales_html}
+{more_html}
 <section><div class="wrap"><h2>What you get when you sell with me</h2><ul class="plain">{how}</ul></div></section>
 <section class="alt"><div class="wrap"><h2>What's your {esc(name)} home worth?</h2>
 <p>A free written valuation, within one business day.</p>
@@ -2709,7 +2873,7 @@ def build():
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
     urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html",
-            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html", "es/fsbo-guide.html"]
+            "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
     urls += [b["slug"] + ".html" for b in BOOKS] + ["es/" + b["slug"] + ".html" for b in BOOKS] + [k + ".html" for k in TOWN_PAGES if k not in ("greenville", "simpsonville", "fountain-inn")]
