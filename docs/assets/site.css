@@ -290,6 +290,7 @@ form.sheet .book input[type=checkbox]{position:absolute;top:12px;right:12px;widt
 form.sheet .books label{display:grid}
 .shelf{display:grid;gap:18px}
 @media(min-width:720px){.shelf{grid-template-columns:repeat(2,1fr);max-width:760px}}
+@media(max-width:359px){.shelf{grid-template-columns:1fr}}
 .shelf a{display:grid;gap:10px;padding:18px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);text-align:center;background:#fff}
 .shelf a:hover{border-color:var(--gold);background:#fbf6ea}
 .shelf img{width:170px;height:auto;margin:0 auto}
