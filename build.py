@@ -617,6 +617,7 @@ nav.menu a.lang{border:1px solid rgba(255,255,255,.4);border-radius:999px;paddin
 .burger{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:8px 10px;font:inherit;font-size:.95rem;cursor:pointer}
 .topright{display:flex;align-items:center;gap:8px}
 .lang-m{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font-size:.92rem;white-space:nowrap}
+@media(max-width:340px){.brand{font-size:1.1rem}.brand small{font-size:.75rem}.topright{gap:6px}.topright .lang-m,.topright .burger{font-size:.85rem;padding-left:8px;padding-right:8px}}
 .drawer{display:none;background:var(--ridge);padding:8px 0 14px}
 .drawer.open{display:block}
 .drawer a{display:block;color:#fff;text-decoration:none;padding:12px var(--gutter);border-top:1px solid rgba(255,255,255,.12);font-size:1.05rem}
