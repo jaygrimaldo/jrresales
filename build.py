@@ -2236,7 +2236,7 @@ def page_contact(T):
 # J.R., 11/29/2026: the Seller's Guide (English and Spanish) and the FSBO guide open right away.
 # No form, no email address. "I want my name out there in people's hands and my advice in their
 # hands a lot more than I want email addresses." (claude/Guides_No_Email_Decision_2026-11-29.md)
-# The Buyer's Guide, the tax-sale guide and the books keep their forms.
+# The Buyer's Guide opens right away too (J.R., 12/20/2026). The tax-sale guide and the books keep their forms.
 # A "More free help, if you want it" box goes BELOW the open button, never above it.
 # Each tap on an open button is counted as a Meta Pixel event named GuideOpen, with the guide
 # and the source tag (?src=...). J.R. sees the count in Meta Events Manager.
@@ -2629,26 +2629,21 @@ BUYERS_GUIDE_PARTS = [
     ("Part 2: Finding Your Home", "Getting new listings by email, sending me the homes you like, keeping notes as we tour, and what to look at on a showing."),
     ("Part 3: From Offer to Closing", "Deciding what to offer, the seller's disclosure form, earnest money, due diligence, inspections and repairs, the appraisal, why to hold off on new credit, and closing day."),
 ]
-BUYERS_GUIDE = {"title": "Buying Your Home, Step by Step", "cover": "assets/buyers-guide-cover.jpg"}
+BUYERS_GUIDE = {"title": "Buying Your Home, Step by Step", "cover": "assets/buyers-guide-cover.jpg", "pdf": "assets/buyers-guide.pdf"}
 
 def page_buyers_guide():
+    """Opens right away, no form, no email (J.R., 12/20/2026). Still unlisted: J.R. shares the link himself."""
+    gid, pdf = "buyers-guide", BUYERS_GUIDE["pdf"]
     cover = ""
     if (SRC / BUYERS_GUIDE["cover"]).exists():
-        cover = f'<img src="{BUYERS_GUIDE["cover"]}" alt="Cover of the guide Buying Your Home, Step by Step" width="400" height="518">'
-    fields = ('<input type="hidden" name="guide" value="buyers">'
-              + '<div class="two">' + field("name", "Your name", req=True) + field("email", "Email", "email", req=True) + '</div>'
-              + '<p class="fine">You\'ll also get my monthly newsletter, Front Porch Notes. '
-                'You can stop it anytime. I never sell your information. I use it only to answer you and to send what you asked for.</p>')
-    form = mail_form(EN, "en", "Buyer's Guide request from jrREsales.com", fields, "Email me the guide", "bg-form",
-                     ok="Thank you. I got your request. I'll email the guide to you myself, usually within a few hours.")
-    parts = BUYERS_GUIDE_PARTS
-    p_html = "".join(f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in parts)
-    top = guide_top(cover, "Free Buyer's Guide", BUYERS_GUIDE["title"],
-                    "Free, 8 pages. I'll email it to you myself, usually within a few hours.", form)
-    return top + f"""
+        cover = (f'<a href="{pdf}" target="_blank" rel="noopener" class="gopen" data-guide="{gid}">'
+                 f'<img src="{BUYERS_GUIDE["cover"]}" alt="Cover of the guide Buying Your Home, Step by Step" width="400" height="518"></a>')
+    p_html = "".join(f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in BUYERS_GUIDE_PARTS)
+    top_btn = f'<p class="gopenp">{open_btn(pdf, "Open the guide now", gid)}</p>'
+    return guide_top(cover, "Free Buyer's Guide", BUYERS_GUIDE["title"], GUIDE_LINE_EN, top_btn) + f"""
 <section class="alt"><div class="wrap"><h2>What's inside</h2>
 <p class="glong">{esc(BUYERS_GUIDE_INTRO)}</p>
-<div class="truths">{p_html}</div>{again_btn("Email me the guide")}</div></section>"""
+<div class="truths">{p_html}</div><p class="gagain">{open_btn(pdf, "Open the guide now", gid, big=False)}</p></div></section>"""
 
 # ------------------------------------------------------------- REPLY PAGE
 # Opened from the "tap_to_reply" link in each Formspree email. Everything
@@ -2809,7 +2804,7 @@ META_EN = {
  "post-your-home.html": ("Selling on Your Own? Post Your Home Free – J.R. Grimaldo",
    "Selling your home yourself in the Upstate SC? J.R. Grimaldo will post it free on jrREsales.com, with your photos, price and phone number. Buyers contact you."),
  "buyers-guide.html": ("Free Buyer's Guide: Buy Your Home Step by Step",
-   "A free 8-page guide to buying a home in the Upstate SC, from J.R. Grimaldo, Real Estate Professional. Emailed to you."),
+   "A free 8-page guide to buying a home in the Upstate SC, from J.R. Grimaldo, Real Estate Professional. Opens right away."),
  "privacy.html": ("Privacy – J.R. Grimaldo, Real Estate Professional",
    "What jrREsales.com collects, why, and how to unsubscribe. J.R. Grimaldo, Real Estate Professional, NorthGroup Real Estate, Landrum, SC."),
  "free-book-expired.html": ("Free Book for Owners Whose Home Didn't Sell – J.R. Grimaldo",
@@ -2939,7 +2934,7 @@ def build():
         "newsletter.html": "J.R. Grimaldo's free monthly newsletter: what homes are selling for in Landrum and nearby Upstate SC towns, whether sales are up or down, and where mortgage rates stand. Sign up by email.",
         "free-books.html": "Free guides and books on selling your home from J.R. Grimaldo, Real Estate Professional in Landrum, SC: an 8-page Seller's Guide that opens right away, and two printed books by mail. No cost, no obligation.",
         "contact.html": "Text J.R. Grimaldo at 864-381-2326. It's the fastest way to reach him. If you call and he doesn't pick up, leave a message. Landrum and Upstate SC Real Estate.",
-        "buyers-guide.html": "A free 8-page guide to buying a home in the Upstate SC, from J.R. Grimaldo, Real Estate Professional. Emailed to you.",
+        "buyers-guide.html": "A free 8-page guide to buying a home in the Upstate SC, from J.R. Grimaldo, Real Estate Professional. Opens right away.",
         "post-your-home.html": "Selling your home yourself in the Upstate SC? J.R. Grimaldo will post it free on jrREsales.com, with your photos, price and phone number.",
         "sales-list.html": "Get a free one-page list of similar homes that sold near you, with the real sold prices, from J.R. Grimaldo, Real Estate Professional. No estimate, no pressure, no cost.",
         "fsbo-guide-info.html": "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo, Real Estate Professional: pricing, showings, the disclosure form, and closing. Opens right away, with the state disclosure form.",
