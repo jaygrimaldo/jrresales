@@ -958,7 +958,11 @@ document.addEventListener('DOMContentLoaded',function(){
   // Guide opens (J.R., 11/29/2026): each tap on an open button sends a Meta Pixel event "GuideOpen"
   // with the guide's name and the source tag. Nothing about the visitor is sent.
   document.querySelectorAll('a.gopen').forEach(function(a){a.addEventListener('click',function(){
-    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:a.getAttribute('data-guide'),source:tag||(location.pathname==='/fsbo-guide.html'?'letter':'website')});}catch(e){}});});
+    var g=a.getAttribute('data-guide'),src=tag||(location.pathname==='/fsbo-guide.html'?'letter':'website');
+    try{if(window.fbq)fbq('trackCustom','GuideOpen',{content_name:g,source:src});}catch(e){}
+    // Google Analytics (12/21/2026): one event name per guide (open_land_guide, open_sellers_guide_es, ...)
+    // so the guide shows in the plain Events report; the source tag rides along as "source".
+    try{if(window.gtag)gtag('event','open_'+String(g||'guide').replace(/[^a-z0-9]+/gi,'_').toLowerCase(),{source:src,guide:g});}catch(e){}});});
   // Share button: the phone's own share menu, or copy the address.
   document.querySelectorAll('.js-share').forEach(function(b){b.addEventListener('click',function(){
     var u=b.getAttribute('data-url');
@@ -1159,6 +1163,19 @@ src="https://www.facebook.com/tr?id=1432161975184837&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->"""
 
+# Google tag for Google Analytics (J.R., 12/21/2026): the website's own visit counter, so J.R. can see
+# which guide was opened and where visitors came from (Facebook's tracking page hides those details).
+# Account "J.R. Grimaldo Real Estate" under jaygrimaldo4@gmail.com; property jrREsales.com; Google's
+# optional data sharing turned off. Snippet exactly as Google gave it (container GTM-PZDSR9CG).
+GOOGLE_TAG = """<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZDSR9CG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google tag -->"""
+
 # Runs before the Pixel: if a street address arrived in the page address (?address=..., from an
 # old link), move it into this visit's storage and take it out of the address bar, so the Pixel
 # never sends a street address to Facebook as part of the page address.
@@ -1289,6 +1306,7 @@ def layout(T, page, title, body, lang_switch, desc=None, alt=None):
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 {ADDR_SCRUB}
 {META_PIXEL}
+{GOOGLE_TAG}
 </head>
 <body>
 <header class="top">
