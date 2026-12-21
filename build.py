@@ -1177,7 +1177,9 @@ OG_IMAGES = {("en", "sellers-guide.html"): "share-sellers-guide.jpg",
              ("es", "sellers-guide.html"): "share-guia-vendedores.jpg",
              ("en", "fsbo-guide.html"): "share-fsbo-guide.jpg",
              ("en", "fsbo-guide-info.html"): "share-fsbo-guide.jpg",
-             ("en", "buyers-guide.html"): "share-buyers-guide.jpg"}
+             ("en", "buyers-guide.html"): "share-buyers-guide.jpg",
+             ("en", "land-guide.html"): "share-land-guide.jpg",
+             ("es", "land-guide.html"): "share-guia-terrenos.jpg"}
 
 def footer_signup(T):
     """Small newsletter sign-up in every footer. Same Formspree form and subject as the newsletter page; source=footer."""
@@ -1526,7 +1528,12 @@ def page_books(T):
             f'<b>{esc(FSBO_GUIDE_ES["title"] if es else "Selling Your Home on Your Own, Step by Step")}</b>'
             f'<span>{esc("Para dueños que venden su casa por su cuenta. Una guía gratis de 8 páginas, en español, con el formulario de divulgación de Carolina del Sur. Se abre enseguida, sin dar su correo." if es else "For owners selling their home on their own. A free 8-page guide, plus the South Carolina disclosure form. Opens right away, no email needed.")}</span>'
             f'<span class="go btn quiet">{esc("Obtener esta guía" if es else "Get this guide")}</span></a>')
-    shelf = guide + fsbo + "".join(
+    LG = LAND_GUIDE_ES if es else LAND_GUIDE
+    land = (f'<a href="land-guide.html"><img src="{up}{LG["cover"]}" alt="" width="400" height="518">'
+            f'<b>{esc(LG["title"])}</b>'
+            f'<span>{esc("Para dueños de terrenos: lo que revisan los compradores, qué papeles juntar, cómo se pone el precio y a quién llamar. En español. Se abre enseguida, sin dar su correo." if es else "For landowners: what buyers check, what papers to gather, how land is priced, and who to call. Opens right away, no email needed.")}</span>'
+            f'<span class="go btn quiet">{esc("Obtener esta guía" if es else "Get this guide")}</span></a>')
+    shelf = guide + fsbo + land + "".join(
         f'<a href="{b["slug"]}.html"><img src="{up}assets/{b["photo"]}" alt="" width="396" height="601">'
         f'<b>{esc(b["title"])}</b><span>{esc(b["line_es"] if es else b["line"])}</span>'
         f'<span class="go btn quiet">{esc("Obtener este libro" if es else "Get this book")}</span></a>' for b in BOOKS)
@@ -2350,6 +2357,65 @@ def page_guide(T=None):
 <section class="alt"><div class="wrap"><h2>{esc(inside)}</h2><p class="glong">{esc(p1)}</p><div class="truths">{p_html}</div><p class="gagain">{open_btn(pdf, btn, guide_id, big=False)}</p></div></section>"""
 
 
+# ------------------------------------------------------------- LAND GUIDE
+# J.R.'s Selling Land guide, English and Spanish (text approved 12/21/2026 12:18 and 12:19 PM; look approved 12:42 PM).
+# Opens right away, no email, like the Seller's Guide. Short addresses jrREsales.com/land and /terreno.
+# The help box is land-only: no home value or home books (they don't fit land owners).
+LAND_GUIDE = {"title": "Selling Land in the Upstate", "pdf": "assets/land-guide.pdf", "cover": "assets/land-guide-cover.jpg"}
+LAND_GUIDE_ES = {"title": "Cómo vender su terreno en el Upstate", "pdf": "assets/guia-terrenos.pdf", "cover": "assets/guia-terrenos-cover.jpg"}
+
+def land_help(es, up):
+    if es:
+        h, p = "Más ayuda gratis, si la quiere", "Nada de esto hace falta para abrir la guía. Es solo por si le sirve."
+        items = [("sms:+18643812326", "Las ventas de terrenos cerca de usted", "Mándeme un texto al 864-381-2326 con la dirección o el número de parcela. Le busco gratis las ventas de terrenos parecidos cerca."),
+                 ("newsletter.html", "Mi boletín mensual, Front Porch Notes", "Noticias de las casas y terrenos de la zona, una vez al mes. En inglés.")]
+    else:
+        h, p = "More free help, if you want it", "None of this is needed to open the guide. It's here in case it helps."
+        items = [("sms:+18643812326", "Land sales near you", "Text me at 864-381-2326 with the address or parcel number. I'll pull the land sales near you for free."),
+                 ("newsletter.html", "My monthly newsletter, Front Porch Notes", "Local home and land news, once a month.")]
+    li = "".join(f'<li><a href="{a}">{esc(b)}</a><br><span>{esc(c)}</span></li>' for a, b, c in items)
+    return f'<div class="morehelp"><h2>{esc(h)}</h2><p>{esc(p)}</p><ul>{li}</ul></div>'
+
+def page_land_guide(T=None):
+    es = bool(T) and T["lang"] == "es"
+    up = "../" if es else ""
+    G = LAND_GUIDE_ES if es else LAND_GUIDE
+    pdf = up + G["pdf"]
+    gid = "land-guide-es" if es else "land-guide"
+    cover = ""
+    if (SRC / G["cover"]).exists():
+        alt = ("Portada de la guía " if es else "Cover of the guide ") + G["title"]
+        cover = f'<a href="{pdf}" target="_blank" rel="noopener" class="gopen" data-guide="{gid}"><img src="{up}{G["cover"]}" alt="{esc(alt)}" width="400" height="518"></a>'
+    if es:
+        parts = [("Parte 1: Lo primero que revisan los compradores", "Zonificación, pozo séptico, agua, luz, acceso, inundaciones y linderos, y dónde averiguar cada cosa."),
+                 ("Parte 2: Papeles y datos que debe juntar", "La escritura, el survey o plat, servidumbres, el estado del séptico, impuestos y el uso agrícola."),
+                 ("Parte 3: Impuestos, precio y fotos", "Quién paga los rollback taxes, cómo se pone precio a un terreno y por qué importan las fotos aéreas."),
+                 ("Parte 4: Problemas, cierre y costos", "Los problemas que atrasan una venta y cómo arreglarlos a tiempo, el cierre en Carolina del Sur y lo que paga el vendedor."),
+                 ("Parte 5: A quién llamar", "Todos los teléfonos y páginas en un solo lugar: pueblos, condados, sépticos, agua, mapas y más.")]
+        kicker, btn, inside = "Guía gratis para vender terrenos", "Abrir la guía ahora", "Qué contiene"
+        line = "Gratis, 7 páginas. Toque el botón y se abre enseguida. No hace falta dar su correo."
+        p1 = ("¿Está pensando en vender su terreno? Esta guía le explica, en palabras sencillas, lo que revisan los compradores, qué papeles juntar, "
+              "cómo se pone el precio y a quién llamar. Cada cosa que le pido averiguar viene con el teléfono o la página donde averiguarla.")
+        short = ["Lo que revisan los compradores, y dónde averiguarlo", "Los papeles que debe juntar", "Rollback taxes, precio y cierre", "A quién llamar: todos los teléfonos"]
+        short_url = "jrREsales.com/terreno"
+    else:
+        parts = [("Part 1: What land buyers check first", "Zoning, septic, water, power, access, flooding and boundary lines, and where to find out about each one."),
+                 ("Part 2: Papers and facts to gather", "Your deed, a survey or plat, easements, septic status, taxes and ag use."),
+                 ("Part 3: Taxes, price and photos", "Who pays rollback taxes, how land is priced, and why aerial photos matter."),
+                 ("Part 4: Problems, closing and costs", "What slows land sales and how to fix it early, closing in South Carolina, and what the seller pays."),
+                 ("Part 5: Who to call", "Every phone number and website in one place: towns, counties, septic, water, maps and more.")]
+        kicker, btn, inside = "Free Land Seller's Guide", "Open the guide now", "What's inside"
+        line = "Free, 7 pages. Tap the button and it opens right away. No email needed."
+        p1 = ("Thinking about selling land? This guide explains, in plain words, what buyers check, what papers to gather, how land is priced, "
+              "and who to call. Everything it asks you to find out comes with the phone number or website where you can find it.")
+        short = ["What buyers check, and where to find out", "The papers to gather", "Rollback taxes, price and closing", "Who to call: every phone number"]
+        short_url = "jrREsales.com/land"
+    p_html = "".join(f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in parts)
+    top_btn = f'<p class="gopenp">{open_btn(pdf, btn, gid)}</p>' + share_line(es, short_url, "") + land_help(es, up)
+    return guide_top(cover, kicker, G["title"], line, top_btn, short, inside) + f"""
+<section class="alt"><div class="wrap"><h2>{esc(inside)}</h2><p class="glong">{esc(p1)}</p><div class="truths">{p_html}</div><p class="gagain">{open_btn(pdf, btn, gid, big=False)}</p></div></section>"""
+
+
 # ------------------------------------------------------------- FSBO GUIDE
 # Page for J.R.'s 8-page guide for owners selling on their own (J.R., 11/5/2026).
 # Opens right away, with the SC disclosure form and the showing checklist (J.R., 11/29/2026).
@@ -2775,6 +2841,8 @@ FAVICON ='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect widt
 
 # W7 (J.R. 11/13/2026): titles about 60 characters, descriptions about 160, important words first. No REALTOR® (W4).
 META_EN = {
+ "land-guide.html": ("Free Guide: Selling Land in the Upstate SC – J.R. Grimaldo",
+   "Free 7-page guide to selling land in Landrum, Campobello, Inman and the Upstate SC, from J.R. Grimaldo: what buyers check, papers to gather, pricing, and who to call. No email needed."),
  "index.html": ("Sell Your Home in Landrum & the Upstate SC – J.R. Grimaldo",
    "Selling in Landrum or the Upstate SC? J.R. Grimaldo, Real Estate Professional since 2016, prepares a free written home valuation himself within one business day."),
  "home-value.html": ("What's My Home Worth? Free Home Valuation – J.R. Grimaldo",
@@ -2813,6 +2881,8 @@ META_EN = {
    "For homeowners thinking about selling: how to get your home ready, find buyers, and negotiate the best price. Free, mailed to you by J.R. Grimaldo."),
 }
 META_ES = {
+ "land-guide.html": ("Guía gratis: Cómo vender su terreno en el Upstate – J.R. Grimaldo",
+   "Guía gratis de 7 páginas para vender su terreno en Landrum, Campobello, Inman y el Upstate, de J.R. Grimaldo: lo que revisan los compradores, papeles, precio y a quién llamar. Sin dar su correo."),
  "index.html": ("Venda su casa en Landrum y el Upstate – J.R. Grimaldo",
    "¿Piensa vender en el Upstate? J.R. Grimaldo, Profesional de Bienes Raíces desde 2016, le prepara una valuación gratis por escrito en un día hábil. Hablo español."),
  "home-value.html": ("¿Cuánto vale mi casa? Valuación gratis – J.R. Grimaldo",
@@ -2905,12 +2975,14 @@ def build():
     _short("byowner", "/fsbo-guide-info.html", "en", *META_EN["fsbo-guide-info.html"], "share-fsbo-guide.jpg")
     _short("guia", "/es/sellers-guide.html", "es", *META_ES["sellers-guide.html"], "share-guia-vendedores.jpg")
     _short("guia-fsbo", "/es/fsbo-guide.html", "es", *META_ES["fsbo-guide.html"], "share-fsbo-guide.jpg")
+    _short("land", "/land-guide.html", "en", *META_EN["land-guide.html"], "share-land-guide.jpg")
+    _short("terreno", "/es/land-guide.html", "es", *META_ES["land-guide.html"], "share-guia-terrenos.jpg")
     (OUT / "defaultsite").mkdir(exist_ok=True)
     (OUT / "defaultsite" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/index.html"><link rel="canonical" href="https://jrresales.com/"><title>J.R. Grimaldo</title><a href="/index.html">Go to jrREsales.com</a><script>location.replace("/index.html")</script>')
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
-    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html",
+    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html", "land-guide.html", "es/land-guide.html",
             "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
@@ -2940,6 +3012,7 @@ def build():
         "fsbo-guide-info.html": "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo, Real Estate Professional: pricing, showings, the disclosure form, and closing. Opens right away, with the state disclosure form.",
         "fsbo-guide.html": "Selling your home yourself in South Carolina? A free 8-page guide from J.R. Grimaldo, Real Estate Professional: pricing, showings, the disclosure form, and closing. Free, no email needed.",
         "sellers-guide.html": "Free 8-page Seller's Guide from J.R. Grimaldo, Real Estate Professional in Landrum, SC: getting ready to list, showings, and the road from offer to closing. Free, no email needed.",
+        "land-guide.html": "Free 7-page guide to selling land in Landrum, Campobello, Inman and the Upstate SC, from J.R. Grimaldo: what buyers check, papers to gather, pricing, and who to call. No email needed.",
         "privacy.html": "What jrREsales.com collects, why, and how to unsubscribe. J.R. Grimaldo, Real Estate Professional, NorthGroup Real Estate, Landrum, SC.",
     }
     DE = {
@@ -2956,6 +3029,7 @@ def build():
         "sales-list.html": "Una lista gratis de una página con casas parecidas a la suya que se vendieron cerca de usted, con los precios reales. De J.R. Grimaldo, Profesional de Bienes Raíces en Landrum, SC. La lista está en inglés.",
         "fsbo-guide.html": "Guía gratis de 8 páginas en español para dueños que venden por su cuenta en Carolina del Sur, de J.R. Grimaldo, Profesional de Bienes Raíces.",
         "post-your-home.html": "¿Vende su casa por su cuenta en el Upstate? J.R. Grimaldo la publica gratis en jrREsales.com, con sus fotos, su precio y su teléfono.",
+        "land-guide.html": "Guía gratis de 7 páginas para vender su terreno en Landrum, Campobello, Inman y el Upstate, de J.R. Grimaldo: lo que revisan los compradores, papeles, precio y a quién llamar. Sin dar su correo.",
         "privacy.html": "Qué recoge jrREsales.com, para qué y cómo cancelar la suscripción. J.R. Grimaldo, Profesional de Bienes Raíces, NorthGroup Real Estate, Landrum, SC.",
     }
     # English: (title, body, language switch, Spanish twin or None)
@@ -2975,6 +3049,7 @@ def build():
         "sales-list.html": ("A List of Recent Sales Near You – " + SITE["agent"] + ", Real Estate Professional", page_sales_list(), "es/sales-list.html", "sales-list.html"),
         "post-your-home.html": ("Post Your Home Free – " + SITE["agent"], page_post_home(), "es/post-your-home.html", "post-your-home.html"),
         "buyers-guide.html": ("Free Buyer's Guide: Buying Your Home, Step by Step – " + SITE["agent"], page_buyers_guide(), "es/index.html", None),
+        "land-guide.html": ("Free Guide: Selling Land in the Upstate – " + SITE["agent"], page_land_guide(EN), "es/land-guide.html", "land-guide.html"),
         "privacy.html": ("Privacy – " + SITE["agent"] + ", Real Estate Professional", page_privacy(EN), "es/privacy.html", "privacy.html"),
     }
     for b in BOOKS:
@@ -3016,6 +3091,7 @@ def build():
         "sales-list.html": ("Lista gratis de ventas recientes cerca de usted – " + SITE["agent"], page_sales_list(ES), "../sales-list.html"),
         "post-your-home.html": ("Publique su casa gratis – " + SITE["agent"], page_post_home(ES), "../post-your-home.html"),
         "fsbo-guide.html": ("Guía gratis: Cómo vender su casa por su cuenta, paso a paso – " + SITE["agent"], page_fsbo_guide_es(), "../fsbo-guide-info.html"),
+        "land-guide.html": ("Guía gratis: Cómo vender su terreno en el Upstate – " + SITE["agent"], page_land_guide(ES), "../land-guide.html"),
     }
     for b in BOOKS:
         n = b["slug"] + ".html"
