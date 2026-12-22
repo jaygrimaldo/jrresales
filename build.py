@@ -2371,7 +2371,7 @@ def page_guide(T=None):
                "While it's for sale: showings, the lockbox, and feedback",
                "Offer to closing: inspections, the appraisal, and closing day"])
     top_btn = f'<p class="gopenp">{open_btn(pdf, btn, guide_id)}</p>' + share_line(es, short_url, what) + more_help(es, up)
-    return guide_top(cover, kicker, h1, line, top_btn, short, inside) + f"""
+    return guide_top(cover, kicker, h1, line, top_btn, short, inside) + seller_video(es) + f"""
 <section class="alt"><div class="wrap"><h2>{esc(inside)}</h2><p class="glong">{esc(p1)}</p><div class="truths">{p_html}</div><p class="gagain">{open_btn(pdf, btn, guide_id, big=False)}</p></div></section>"""
 
 
@@ -2397,16 +2397,38 @@ def land_help(es, up):
 # Land guide video on YouTube (J.R., 12/22/2026). The player loads only when someone taps the picture, so the page stays fast.
 LAND_VIDEO = "EZsq_O9WSQk"
 
+# Guide videos on YouTube (J.R. approved each one 12/22/2026). No AI line on the website (J.R. 12/22 12:34 PM).
+SELLER_VIDEO = ""  # set to "jQUUdpQFbmw" once that video is Public on YouTube
+FSBO_VIDEO = "w2uNeJzfgmA"
+
+def guide_video(vid, h2, poster, alt, secs, title, event):
+    """A still picture first; YouTube's player loads only when tapped."""
+    url = f"https://www.youtube.com/watch?v={vid}"
+    return f"""
+<section><div class="wrap"><h2>{h2}</h2>
+<div class="lvid"><a href="{url}" target="_blank" rel="noopener" id="lvid" aria-label="Play the video, {secs} seconds"><img src="assets/{poster}" alt="{alt}" width="960" height="540" loading="lazy"><span class="lplay" aria-hidden="true"></span></a></div>
+<p class="lnote">{secs} seconds, with captions.</p></div></section>
+<style>.lvid{{max-width:760px;aspect-ratio:16/9;position:relative;border-radius:10px;overflow:hidden;background:#000}}.lvid a{{display:block;height:100%}}.lvid img,.lvid iframe{{width:100%;height:100%;object-fit:cover;display:block;border:0}}.lplay{{position:absolute;left:50%;top:68%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.68)}}.lplay::after{{content:"";position:absolute;left:33px;top:24px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #fff}}.lvid a:focus-visible{{outline:4px solid #c9a24b;outline-offset:-4px}}.lnote{{font-size:.95rem;margin-top:.6rem}}</style>
+<script>(function(){{var a=document.getElementById("lvid");if(!a)return;a.addEventListener("click",function(e){{e.preventDefault();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&rel=0&playsinline=1";f.title="{title}";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";if(window.gtag)gtag("event","{event}");a.replaceWith(f);f.focus();}});}})();</script>"""
+
 def land_video(es):
     if es:
         return ""  # the video is in English; the Spanish page waits for the Spanish video
-    url = f"https://www.youtube.com/watch?v={LAND_VIDEO}"
-    return f"""
-<section><div class="wrap"><h2>Watch: 3 things land buyers will ask</h2>
-<div class="lvid"><a href="{url}" target="_blank" rel="noopener" id="lvid" aria-label="Play the video, 52 seconds"><img src="assets/land-video-poster.jpg" alt="J.R. Grimaldo walking up a gravel road beside a pasture gate" width="960" height="540" loading="lazy"><span class="lplay" aria-hidden="true"></span></a></div>
-<p class="lnote">52 seconds, with captions.</p></div></section>
-<style>.lvid{{max-width:760px;aspect-ratio:16/9;position:relative;border-radius:10px;overflow:hidden;background:#000}}.lvid a{{display:block;height:100%}}.lvid img,.lvid iframe{{width:100%;height:100%;object-fit:cover;display:block;border:0}}.lplay{{position:absolute;left:50%;top:68%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.68)}}.lplay::after{{content:"";position:absolute;left:33px;top:24px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #fff}}.lvid a:focus-visible{{outline:4px solid #c9a24b;outline-offset:-4px}}.lnote{{font-size:.95rem;margin-top:.6rem}}</style>
-<script>(function(){{var a=document.getElementById("lvid");if(!a)return;a.addEventListener("click",function(e){{e.preventDefault();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/{LAND_VIDEO}?autoplay=1&rel=0&playsinline=1";f.title="Selling Land in Landrum SC and the Upstate: 3 Things Buyers Ask";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";if(window.gtag)gtag("event","video_land_guide");a.replaceWith(f);f.focus();}});}})();</script>"""
+    return guide_video(LAND_VIDEO, "Watch: 3 things land buyers will ask", "land-video-poster.jpg",
+                       "J.R. Grimaldo walking up a gravel road beside a pasture gate", 52,
+                       "Selling Land in Landrum SC and the Upstate: 3 Things Buyers Ask", "video_land_guide")
+
+def seller_video(es):
+    if es or not SELLER_VIDEO:
+        return ""
+    return guide_video(SELLER_VIDEO, "Watch: 3 things to know before you list", "seller-video-poster.jpg",
+                       "J.R. Grimaldo on the front porch of a white house", 45,
+                       "Selling Your Home in Landrum SC and the Upstate: 3 Things to Know Before You List", "video_sellers_guide")
+
+def fsbo_video():
+    return guide_video(FSBO_VIDEO, "Watch: 3 things that can help", "fsbo-video-poster.jpg",
+                       "J.R. Grimaldo in the front yard of a brick home", 51,
+                       "Selling Your Home On Your Own in Upstate SC: 3 Things That Can Help", "video_fsbo_guide")
 
 def page_land_guide(T=None):
     es = bool(T) and T["lang"] == "es"
@@ -2487,7 +2509,7 @@ def page_fsbo_guide(info=False):
     top = guide_top(cover, "Free guide for owners selling on their own", FSBO_GUIDE["title"],
                     "Free, 8 pages, plus the South Carolina disclosure form. Tap the button and it opens right away. No email needed.", top_btn,
                     short, "What's inside")
-    return top + f"""
+    return top + fsbo_video() + f"""
 <section class="alt"><div class="wrap"><h2>What's inside</h2>
 <p class="glong">Selling your home yourself? That's your call, and I respect it. This 8-page guide walks you through it in order: pricing, showings, and closing in South Carolina. It's honest about the parts that usually trip owners up.</p>
 <p class="glong">It comes with the South Carolina disclosure form and a one-page showing checklist.</p>
