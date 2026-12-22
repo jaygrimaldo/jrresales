@@ -2181,7 +2181,7 @@ def page_sell_landrum():
 # "How do I sell my house in [town], SC?" Inman and Campobello approved by J.R. 12/22/2026 4:30 PM (project doc claude_Sell_My_House_Inman_Campobello_DRAFT_2026-12-22.md).
 # Each page is written for its own town, not copied.
 # Only the towns named here are built. Add a town only after J.R. approves its wording.
-SELL_TOWNS_LIVE = ("inman", "campobello")
+SELL_TOWNS_LIVE = ("campobello", "inman", "boiling-springs", "greer", "lyman", "duncan", "wellford", "travelers-rest", "taylors")
 SELL_TOWNS = {
     "inman": {
         "title": "How Do I Sell My House in Inman, SC? – J.R. Grimaldo",
@@ -2230,7 +2230,7 @@ SELL_TOWNS = {
     },
 }
 
-# The other seven towns: DRAFTS 12/22/2026, not live until J.R. approves. "know" and the sales numbers come straight from
+# The other seven towns: approved by J.R. 12/22/2026 4:36 PM. "know" and the sales numbers come straight from
 # TOWN_MORE (approved 12/18/2026), so the monthly number update reaches these pages by itself.
 _VALUE = "I send you a written value within one business day. It's free. It's my opinion of value as a Real Estate agent, not an appraisal."
 _PAPERS = "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater."
