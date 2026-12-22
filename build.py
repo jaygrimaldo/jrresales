@@ -2578,7 +2578,7 @@ def land_help(es, up):
 LAND_VIDEO = "EZsq_O9WSQk"
 
 # Guide videos on YouTube (J.R. approved each one 12/22/2026). No AI line on the website (J.R. 12/22 12:34 PM).
-SELLER_VIDEO = ""  # set to "jQUUdpQFbmw" once that video is Public on YouTube
+SELLER_VIDEO = "jQUUdpQFbmw"  # set to "jQUUdpQFbmw" once that video is Public on YouTube
 FSBO_VIDEO = "w2uNeJzfgmA"
 
 def guide_video(vid, h2, poster, alt, secs, title, event):
