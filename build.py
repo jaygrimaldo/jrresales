@@ -2178,9 +2178,9 @@ def page_sell_landrum():
 <p><a class="btn" href="home-value.html">Get my free valuation</a></p>
 <p class="fine">This page explains the process in plain words. It isn't legal advice. Rules can change; check with a Real Estate attorney.</p></div></section>"""
 
-# "How do I sell my house in Inman / Campobello, SC?" DRAFTS, 12/22/2026 (project doc claude_Sell_My_House_Inman_Campobello_DRAFT_2026-12-22.md).
-# Each page is written for its own town, not copied. Set SELL_TOWNS_LIVE = True only after J.R. approves the wording.
-SELL_TOWNS_LIVE = False
+# "How do I sell my house in [town], SC?" Inman and Campobello approved by J.R. 12/22/2026 4:30 PM (project doc claude_Sell_My_House_Inman_Campobello_DRAFT_2026-12-22.md).
+# Each page is written for its own town, not copied.
+SELL_TOWNS_LIVE = True
 SELL_TOWNS = {
     "inman": {
         "title": "How Do I Sell My House in Inman, SC? – J.R. Grimaldo",
