@@ -2128,7 +2128,7 @@ def town_more(key):
 <p class="fine"><a href="{TOWN_ISSUE[0]}">{esc(TOWN_ISSUE[1])}</a>. {esc(TOWN_SOURCE)}</p></div></section>''') if m.get("sold") else ""
     how = ('<p><a href="sell-my-house-landrum.html">How do I sell my house in Landrum, SC? Here are the steps.</a></p>'
            if key == "landrum" and SELL_LANDRUM_LIVE else "")
-    if key in SELL_TOWNS and SELL_TOWNS_LIVE:
+    if key in SELL_TOWNS_LIVE:
         nm = TOWNS[key]["name"]
         how = f'<p><a href="sell-my-house-{key}.html">How do I sell my house in {esc(nm)}, SC? Here are the steps.</a></p>'
     return sold, f'''<section><div class="wrap"><h2>What homes here are like</h2><p>{esc(m["like"])}</p>
@@ -2180,7 +2180,8 @@ def page_sell_landrum():
 
 # "How do I sell my house in [town], SC?" Inman and Campobello approved by J.R. 12/22/2026 4:30 PM (project doc claude_Sell_My_House_Inman_Campobello_DRAFT_2026-12-22.md).
 # Each page is written for its own town, not copied.
-SELL_TOWNS_LIVE = True
+# Only the towns named here are built. Add a town only after J.R. approves its wording.
+SELL_TOWNS_LIVE = ("inman", "campobello")
 SELL_TOWNS = {
     "inman": {
         "title": "How Do I Sell My House in Inman, SC? – J.R. Grimaldo",
@@ -2228,6 +2229,96 @@ SELL_TOWNS = {
 <p><a class="btn quiet" href="land-guide.html">Open the free land guide</a></p></div></section>""",
     },
 }
+
+# The other seven towns: DRAFTS 12/22/2026, not live until J.R. approves. "know" and the sales numbers come straight from
+# TOWN_MORE (approved 12/18/2026), so the monthly number update reaches these pages by itself.
+_VALUE = "I send you a written value within one business day. It's free. It's my opinion of value as a Real Estate agent, not an appraisal."
+_PAPERS = "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater."
+_MLS = "I put your home in the MLS (the listing system agents search), and on my website and Facebook. I also mail your neighbors and put up a yard sign."
+_CLOSE = "Most closings take 4 to 6 weeks from the day we agree on an offer. In South Carolina, an attorney handles the closing."
+SELL_TOWNS.update({
+    "boiling-springs": {
+        "desc": "How to sell a house in Boiling Springs, SC, in six plain steps, with recent home prices and what to know about newer homes and HOAs. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. I live close by in Landrum, and Boiling Springs is part of the area I focus on. I've helped folks buy homes here, and I'd be glad to help you sell. Here is how it works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what it's worth.", "Send me the address. Most homes in Boiling Springs were built in 2000 or later, so buyers can easily compare yours with others like it. I do the same comparison before they do. " + _VALUE),
+            ("Make it feel cared for.", "A newer home still needs a once-over. Fix leaks and anything that's broken, change the filters, and clean everything. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Gather your papers.", _PAPERS + " If your neighborhood has an HOA (a homeowners association), get its contact, rules and dues too. Buyers ask for those early."),
+            ("Put it on the market.", "I take the photos, including drone photos. " + _MLS + " If a builder is selling new homes close by, we'll talk about what yours has that a new one doesn't."),
+            ("Go over the offers.", "I write you a plain summary of each one, and we look at them together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
+        ]},
+    "greer": {
+        "desc": "How to sell a house in Greer, SC, in six plain steps, with recent Greer home prices and what to know about its two counties. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. Greer is where I've helped the most folks buy and sell. I live in Landrum, and I've been selling homes across the Upstate since 2016. Here is how selling a house in Greer works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what it's worth.", "Send me the address. Greer is a big area with older homes near downtown and newer neighborhoods all around, so one average price won't tell you much. I compare yours with homes like it close by. " + _VALUE),
+            ("Get it ready to show.", "Fix leaks, plumbing and anything that's broken. Clean every room. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Gather your papers.", _PAPERS + " Look at your tax bill to see which county you're in, Greenville or Spartanburg. If your home was built before 1978, federal law says you must also give buyers a lead-based paint disclosure."),
+            ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
+            ("Compare the offers.", "The highest price isn't always the best offer. I write you a plain summary of each one, and we go over them together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Close and get paid.", _CLOSE + " The attorney pays off your loan, and you get the rest of your money."),
+        ]},
+    "lyman": {
+        "desc": "How to sell a house in Lyman, SC, in six plain steps, with recent Lyman home prices and what to know about sewer, septic and HOAs. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. I live close by in Landrum, and Lyman is part of the area I focus on. I've helped folks buy and sell homes here, and I'd be glad to help you sell. Here is how it works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what it's worth.", "Send me the address. Lyman is a small town, and a few sales can swing the typical price a lot. So I don't go by the average. I look at your home and the sales closest to it. " + _VALUE),
+            ("Take care of repairs first.", "Fix leaks, plumbing and anything that's broken, then clean the whole house. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Gather your papers.", _PAPERS + " Find out if you're on the town sewer or a septic tank. If there's an HOA (a homeowners association), get its contact and rules."),
+            ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
+            ("Go over the offers.", "You'll get a plain summary of every offer from me, and we'll talk each one through. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Close.", _CLOSE + " You sign, your loan gets paid off, and the rest of the money is yours."),
+        ]},
+    "duncan": {
+        "desc": "How to sell a house in Duncan, SC, in six plain steps, with recent Duncan home prices and what to know about septic, HOAs and mobile homes. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. I live a short drive away in Landrum. I've helped a buyer find a home in Duncan, and I'd be glad to help you sell yours. Here is how it works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what it's worth.", "Send me the address. Duncan has newer neighborhoods, older houses and mobile homes on their own land. Each kind sells differently, so I compare yours with the same kind of home. " + _VALUE),
+            ("Fix and clean.", "Take care of leaks, plumbing and anything that's broken, and clean inside and out. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Gather your papers.", _PAPERS + " If you're selling a mobile home with land, find the title to the home. If you're in a neighborhood with an HOA (a homeowners association), get its rules and contact."),
+            ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
+            ("Pick the offer that fits you.", "I write you a plain summary of each offer. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
+        ]},
+    "wellford": {
+        "desc": "How to sell a house in Wellford, SC, in six plain steps, with recent Wellford home prices and what to know about water, septic and paperwork. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. I live a short drive away in Landrum, and I track every Wellford sale for my newsletter. I'd be glad to help you sell your home here. Here is how it works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what it's worth.", "Send me the address. Wellford has a real mix of older and newer homes, so age and condition matter. I compare yours with homes like it that sold nearby. " + _VALUE),
+            ("Get the house ready.", "Start with what a buyer's inspector would find: leaks, plumbing, and anything that doesn't work. Then clean everything. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Gather your papers.", _PAPERS + " If you have a septic tank, look for its records. If your home was built before 1978, federal law says you must also give buyers a lead-based paint disclosure."),
+            ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
+            ("Go over the offers together.", "I write you a plain summary of every offer. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Close and get paid.", _CLOSE + " The attorney pays off your loan, and you get the rest of your money."),
+        ]},
+    "travelers-rest": {
+        "desc": "How to sell a house in Travelers Rest, SC, in six plain steps, with recent home prices and what to know about septic, wells and land. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. I live in Landrum, I've been selling homes across the Upstate since 2016, and I've helped folks buy and sell homes in Travelers Rest. Here is how selling a house here works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what it's worth.", "Send me the address and about how much land you have. A house in town and a place out toward the mountains can both say \"Travelers Rest,\" and they shouldn't be priced the same way. I look at the house, the land and the sales around it. " + _VALUE),
+            ("Get the house and yard ready.", "Fix leaks, plumbing and anything that's broken. Clean the house, mow, and clear the driveway. If you have a view, trim what's blocking it. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Gather your papers.", _PAPERS + " If you have a well or a septic tank, find those records. If you have a survey, a map showing your property lines, bring that too."),
+            ("Put it on the market.", "I take the photos. Drone photos show off the land and the setting. " + _MLS),
+            ("Go over the offers.", "I write you a plain summary of each one, and we talk it through. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to check the house, and the well or septic tank if there is one."),
+            ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
+        ],
+        "extra": SELL_TOWNS["campobello"]["extra"]},
+    "taylors": {
+        "desc": "How to sell a house in Taylors, SC, in six plain steps, with recent Taylors home prices and what to know about older homes, sewer and septic. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. After Greer, Taylors is where I've helped the most folks buy and sell. I live in Landrum, and I've been selling homes across the Upstate since 2016. Here is how selling a house in Taylors works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what it's worth.", "Send me the address. Almost half the homes in Taylors were built before 1980, and what's been updated makes a big difference. Tell me what you've replaced, like the roof, windows or kitchen. I compare yours with homes in similar shape nearby. " + _VALUE),
+            ("Fix the basics.", "In an older home, buyers look hard at the roof, the plumbing and the heating and cooling. Fix what's broken there first, then clean everything. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Gather your papers.", _PAPERS + " Receipts for past work help too. Find out if you have public sewer or a septic tank."),
+            ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
+            ("Go over the offers.", "I write you a plain summary of every offer, then we sit down with it together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
+        ]},
+})
+for _k, _t in SELL_TOWNS.items():
+    _t.setdefault("title", f"How Do I Sell My House in {TOWNS[_k]['name']}, SC? – J.R. Grimaldo")
+    _t.setdefault("know", TOWN_MORE[_k]["know"]); _t.setdefault("prices", TOWN_MORE[_k]["sold"]); _t.setdefault("extra", "")
 
 def page_sell_town(key):
     t = SELL_TOWNS[key]; name = TOWNS[key]["name"]
@@ -3125,7 +3216,7 @@ def build():
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
-    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html", *([f"sell-my-house-{k}.html" for k in SELL_TOWNS] if SELL_TOWNS_LIVE else []), "land-guide.html", "es/land-guide.html",
+    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html", *[f"sell-my-house-{k}.html" for k in SELL_TOWNS_LIVE], "land-guide.html", "es/land-guide.html",
             "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
@@ -3219,7 +3310,8 @@ def build():
         (OUT / (k + ".html")).write_text(layout(EN, k + ".html", title, page_town(k), "es/index.html", desc))
     (OUT / "sell-my-house-landrum.html").write_text(layout(EN, "sell-my-house-landrum.html", SELL_LANDRUM_META[0], page_sell_landrum(), "es/index.html", SELL_LANDRUM_META[1]))
     if SELL_TOWNS_LIVE:
-        for k, t in SELL_TOWNS.items():
+        for k in SELL_TOWNS_LIVE:
+            t = SELL_TOWNS[k]
             f = f"sell-my-house-{k}.html"
             (OUT / f).write_text(layout(EN, f, t["title"], page_sell_town(k), "es/index.html", t["desc"]))
     # Spanish
