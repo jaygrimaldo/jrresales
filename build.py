@@ -2312,7 +2312,7 @@ SELL_TOWNS.update({
             ("Fix the basics.", "In an older home, buyers look hard at the roof, the plumbing and the heating and cooling. Fix what's broken there first, then clean everything. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " Receipts for past work help too. Find out if you have public sewer or a septic tank."),
             ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
-            ("Go over the offers.", "I write you a plain summary of every offer, then we sit down with it together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Go over the offers.", "I write you a plain summary of every offer, then we go over it together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
         ]},
 })
@@ -2338,7 +2338,7 @@ def page_sell_town(key):
 <section class="alt"><div class="wrap"><h2>What are homes selling for in {esc(name)}?</h2>
 <p>{esc(t["prices"])}</p>
 <p class="fine"><a href="{TOWN_ISSUE[0]}">{esc(TOWN_ISSUE[1])}</a>. {esc(TOWN_SOURCE)}</p>
-<p><a href="{key}.html">More about selling in {esc(name)}, and my sales here</a></p></div></section>
+<p><a href="{key}.html">More about selling in {esc(name)}{", and my sales here" if town_sales(name) else ""}</a></p></div></section>
 <section><div class="wrap"><h2>What will I pay at closing?</h2><ul class="plain">
 <li>Your loan payoff.</li>
 <li>The state deed recording fee, $3.70 for each $1,000 of the price.</li>
