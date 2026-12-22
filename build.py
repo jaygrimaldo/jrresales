@@ -2128,6 +2128,9 @@ def town_more(key):
 <p class="fine"><a href="{TOWN_ISSUE[0]}">{esc(TOWN_ISSUE[1])}</a>. {esc(TOWN_SOURCE)}</p></div></section>''') if m.get("sold") else ""
     how = ('<p><a href="sell-my-house-landrum.html">How do I sell my house in Landrum, SC? Here are the steps.</a></p>'
            if key == "landrum" and SELL_LANDRUM_LIVE else "")
+    if key in SELL_TOWNS and SELL_TOWNS_LIVE:
+        nm = TOWNS[key]["name"]
+        how = f'<p><a href="sell-my-house-{key}.html">How do I sell my house in {esc(nm)}, SC? Here are the steps.</a></p>'
     return sold, f'''<section><div class="wrap"><h2>What homes here are like</h2><p>{esc(m["like"])}</p>
 <p class="fine">Source: U.S. Census Bureau, 2019 to 2023 survey.</p></div></section>
 <section class="alt"><div class="wrap"><h2>What sellers here should know</h2><ul class="plain">{"".join(item(x) for x in m["know"])}</ul>{how}
@@ -2171,6 +2174,92 @@ def page_sell_landrum():
 <p>That's fine. I wrote a free guide for that too.</p>
 <p><a class="btn quiet" href="fsbo-guide-info.html">Open the free for-sale-by-owner guide</a></p></div></section>
 <section class="alt"><div class="wrap"><h2>Ready to talk?</h2>
+<p>Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. If you'd rather call and I don't pick up, please leave a message.</p>
+<p><a class="btn" href="home-value.html">Get my free valuation</a></p>
+<p class="fine">This page explains the process in plain words. It isn't legal advice. Rules can change; check with a Real Estate attorney.</p></div></section>"""
+
+# "How do I sell my house in Inman / Campobello, SC?" DRAFTS, 12/22/2026 (project doc claude_Sell_My_House_Inman_Campobello_DRAFT_2026-12-22.md).
+# Each page is written for its own town, not copied. Set SELL_TOWNS_LIVE = True only after J.R. approves the wording.
+SELL_TOWNS_LIVE = False
+SELL_TOWNS = {
+    "inman": {
+        "title": "How Do I Sell My House in Inman, SC? – J.R. Grimaldo",
+        "desc": "How to sell a house in Inman, SC, in six plain steps, with recent Inman home prices and what to know about sewer, septic and USDA loans. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. I live in nearby Landrum, and Inman is one of the towns where I've helped the most folks buy and sell homes. Here is how selling a house in Inman works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what your home is worth.", "Send me the address. A house in town and a house out by Lake Bowen can both say \"Inman,\" but they don't sell for the same reasons. I compare yours with homes like it that sold nearby, and I send you a written value within one business day. It's free. It's my opinion of value as a Real Estate agent, not an appraisal."),
+            ("Fix the things buyers worry about.", "Start with leaks, plumbing and anything that's broken. Then clean from top to bottom. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Pull your papers together.", "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater. Find out if you're on the city sewer or a septic tank. If it's septic, look for those records."),
+            ("Put it on the market.", "I take the photos, including drone photos. I put your home in the MLS (the listing system agents search), and on my website and Facebook. I also mail your neighbors and put up a yard sign."),
+            ("Choose an offer.", "I write you a plain summary of each offer, and we go over it together. You can say yes, say no, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Close and get paid.", "Most closings take 4 to 6 weeks from the day we agree on an offer. In South Carolina, an attorney handles the closing. The attorney pays off your loan, and you get the rest of your money."),
+        ],
+        "know": [
+            "The City of Inman runs the sewer in town. The Inman-Campobello Water District supplies the water. Outside the city's sewer area, some homes use a septic tank.",
+            "Some buyers use a USDA loan, a home loan backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Inman showed as eligible. Each address is checked on its own, and buyers confirm with their lender.",
+            "Almost half the homes inside the town limits were built before 1980. If yours was built before 1978, federal law says you must give buyers a lead-based paint disclosure.",
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+        ],
+        "prices": "In Inman, 162 homes sold from September 1 to November 29, 2026. The typical price was $299,500, down about 5% from a year ago. When prices ease a little, starting at the right price matters even more.",
+        "extra": "",
+    },
+    "campobello": {
+        "title": "How Do I Sell My House in Campobello, SC? – J.R. Grimaldo",
+        "desc": "How to sell a house in Campobello, SC, in six plain steps, with recent home prices and what to know about town limits, septic tanks and land. From J.R. Grimaldo.",
+        "intro": "I'm J.R. Grimaldo. I live just down the road in Landrum, and Campobello is part of the area I focus on. I've helped folks buy homes here, and I'd be glad to help you sell. Here is how it works, start to finish, in plain English.",
+        "steps": [
+            ("Find out what your place is worth.", "Send me the address and about how much land you have. In Campobello, the land can matter as much as the house. I look at both, along with recent sales nearby, and I send you a written value within one business day. It's free. It's my opinion of value as a Real Estate agent, not an appraisal."),
+            ("Get the house and the land ready.", "Fix leaks, plumbing and anything that's broken, and clean the house well. Outside, mow, clear the driveway, and pick up around any sheds or barns. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
+            ("Find your papers.", "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater. If you have a survey, a map showing your property lines, bring that too. Do the same with any septic tank or well records."),
+            ("Put it on the market.", "I take the photos. Drone photos show buyers the land as well as the house. I put your home in the MLS (the listing system agents search), and on my website and Facebook. I also mail your neighbors and put up a yard sign."),
+            ("Look at the offers with me.", "I write you a plain summary of each one. You can accept it, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to check the house, and the septic tank or well if there is one."),
+            ("Close.", "Most closings take 4 to 6 weeks from the day we agree on an offer. In South Carolina, an attorney handles the closing. You sign, the attorney pays off your loan, and you get the rest of your money."),
+        ],
+        "know": [
+            "A Campobello mailing address doesn't always mean the home is inside the town limits. The Spartanburg County Assessor's website shows which it is.",
+            "Water here comes from the Inman-Campobello Water District. Some homes use a septic tank. Check your property records.",
+            "Some buyers use a USDA loan, a home loan backed by the U.S. Department of Agriculture for rural areas. On 12/18/2026, every spot checked around Campobello showed as eligible. Each address is checked on its own, and buyers confirm with their lender.",
+            "Most homes inside the town limits were built before 1980. If yours was built before 1978, federal law says you must give buyers a lead-based paint disclosure.",
+            "If there's a mobile home on the land, have its title and tax papers ready. Buyers and lenders will ask.",
+        ],
+        "prices": "In Campobello and Landrum together, 63 homes sold from September 1 to November 29, 2026. The same time last year, 53 sold. The typical price was $367,500, up about 4% from a year ago.",
+        "extra": """<section><div class="wrap"><h2>What if I'm only selling land?</h2>
+<p>Land sells differently from a house. I wrote a free guide just for that. No email needed.</p>
+<p><a class="btn quiet" href="land-guide.html">Open the free land guide</a></p></div></section>""",
+    },
+}
+
+def page_sell_town(key):
+    t = SELL_TOWNS[key]; name = TOWNS[key]["name"]
+    steps = "".join(f"<li><b>{esc(h)}</b> {esc(x)}</li>" for h, x in t["steps"])
+    def item(x):
+        h = esc(x)
+        if "USDA loan" in x: h += f' <a href="{USDA_MAP}" rel="noopener">USDA map</a>'
+        if "lead-based paint" in x: h += f' <a href="{EPA_LEAD}" rel="noopener">EPA page on lead paint</a>'
+        return f"<li>{h}</li>"
+    return f"""
+<section><div class="wrap"><div class="me-head"><img src="assets/jr-headshot-400.jpg" alt="" width="72" height="72"><div><h1>How do I sell my house in {esc(name)}, SC?</h1><p class="me-by">J.R. Grimaldo, Landrum, SC</p></div></div>
+<p>{esc(t["intro"])}</p>
+<p><a class="btn" href="home-value.html">Get my free valuation</a></p>
+<p><a class="btn quiet" href="sellers-guide.html">Read my free seller guide. No email needed.</a></p></div></section>
+<section class="alt"><div class="wrap"><h2>The six steps</h2><ol class="steps">{steps}</ol></div></section>
+<section><div class="wrap"><h2>What should I know about selling in {esc(name)}?</h2><ul class="plain">{"".join(item(x) for x in t["know"])}</ul></div></section>
+<section class="alt"><div class="wrap"><h2>What are homes selling for in {esc(name)}?</h2>
+<p>{esc(t["prices"])}</p>
+<p class="fine"><a href="{TOWN_ISSUE[0]}">{esc(TOWN_ISSUE[1])}</a>. {esc(TOWN_SOURCE)}</p>
+<p><a href="{key}.html">More about selling in {esc(name)}, and my sales here</a></p></div></section>
+<section><div class="wrap"><h2>What will I pay at closing?</h2><ul class="plain">
+<li>Your loan payoff.</li>
+<li>The state deed recording fee, $3.70 for each $1,000 of the price.</li>
+<li>Preparing the deed, and the attorney's fee for your side.</li>
+<li>Your share of this year's property taxes.</li>
+<li>Any neighborhood association dues you owe.</li>
+<li>My fee, as our listing agreement says.</li></ul></div></section>
+{t["extra"]}
+<section class="alt"><div class="wrap"><h2>What if I want to sell it on my own?</h2>
+<p>That's fine. I wrote a free guide for that too.</p>
+<p><a class="btn quiet" href="fsbo-guide-info.html">Open the free for-sale-by-owner guide</a></p></div></section>
+<section><div class="wrap"><h2>Ready to talk?</h2>
 <p>Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. If you'd rather call and I don't pick up, please leave a message.</p>
 <p><a class="btn" href="home-value.html">Get my free valuation</a></p>
 <p class="fine">This page explains the process in plain words. It isn't legal advice. Rules can change; check with a Real Estate attorney.</p></div></section>"""
@@ -3036,7 +3125,7 @@ def build():
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
     # Search engines: list of public pages, and where to find it.
     base = "https://" + SITE["domain"] + "/"
-    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html", "land-guide.html", "es/land-guide.html",
+    urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html", *([f"sell-my-house-{k}.html" for k in SELL_TOWNS] if SELL_TOWNS_LIVE else []), "land-guide.html", "es/land-guide.html",
             "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
@@ -3129,6 +3218,10 @@ def build():
         title, desc = town_meta(k)
         (OUT / (k + ".html")).write_text(layout(EN, k + ".html", title, page_town(k), "es/index.html", desc))
     (OUT / "sell-my-house-landrum.html").write_text(layout(EN, "sell-my-house-landrum.html", SELL_LANDRUM_META[0], page_sell_landrum(), "es/index.html", SELL_LANDRUM_META[1]))
+    if SELL_TOWNS_LIVE:
+        for k, t in SELL_TOWNS.items():
+            f = f"sell-my-house-{k}.html"
+            (OUT / f).write_text(layout(EN, f, t["title"], page_sell_town(k), "es/index.html", t["desc"]))
     # Spanish
     es_pages = {
         "index.html": ("J.R. Grimaldo, Profesional de Bienes Raíces – Venda su casa en el Upstate de Carolina del Sur", page_home(ES), "../index.html"),
