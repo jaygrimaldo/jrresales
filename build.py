@@ -2578,34 +2578,49 @@ def land_help(es, up):
 LAND_VIDEO = "EZsq_O9WSQk"
 
 # Guide videos on YouTube (J.R. approved each one 12/22/2026). No AI line on the website (J.R. 12/22 12:34 PM).
-SELLER_VIDEO = "lXNGjIOq4RQ"  # set to "lXNGjIOq4RQ" once that video is Public on YouTube
+SELLER_VIDEO = "lXNGjIOq4RQ"
 FSBO_VIDEO = "w2uNeJzfgmA"
+# Spanish versions (J.R. OK 12/22/2026 7:42 PM)
+LAND_VIDEO_ES = "fSiSN5Si5mA"
+SELLER_VIDEO_ES = "mKXdz9uIwrc"
+FSBO_VIDEO_ES = "KAlQnnyLEoY"
 
-def guide_video(vid, h2, poster, alt, secs, title, event):
+def guide_video(vid, h2, poster, alt, secs, title, event, es=False):
     """A still picture first; YouTube's player loads only when tapped."""
     url = f"https://www.youtube.com/watch?v={vid}"
+    up = "../" if es else ""
+    play = f"Ver el video, {secs} segundos" if es else f"Play the video, {secs} seconds"
+    note = f"{secs} segundos, con subtítulos." if es else f"{secs} seconds, with captions."
     return f"""
 <section><div class="wrap"><h2>{h2}</h2>
-<div class="lvid"><a href="{url}" target="_blank" rel="noopener" id="lvid" aria-label="Play the video, {secs} seconds"><img src="assets/{poster}" alt="{alt}" width="960" height="540" loading="lazy"><span class="lplay" aria-hidden="true"></span></a></div>
-<p class="lnote">{secs} seconds, with captions.</p></div></section>
+<div class="lvid"><a href="{url}" target="_blank" rel="noopener" id="lvid" aria-label="{play}"><img src="{up}assets/{poster}" alt="{alt}" width="960" height="540" loading="lazy"><span class="lplay" aria-hidden="true"></span></a></div>
+<p class="lnote">{note}</p></div></section>
 <style>.lvid{{max-width:760px;aspect-ratio:16/9;position:relative;border-radius:10px;overflow:hidden;background:#000}}.lvid a{{display:block;height:100%}}.lvid img,.lvid iframe{{width:100%;height:100%;object-fit:cover;display:block;border:0}}.lplay{{position:absolute;left:50%;top:68%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.68)}}.lplay::after{{content:"";position:absolute;left:33px;top:24px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #fff}}.lvid a:focus-visible{{outline:4px solid #c9a24b;outline-offset:-4px}}.lnote{{font-size:.95rem;margin-top:.6rem}}</style>
 <script>(function(){{var a=document.getElementById("lvid");if(!a)return;a.addEventListener("click",function(e){{e.preventDefault();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&rel=0&playsinline=1";f.title="{title}";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";if(window.gtag)gtag("event","{event}");a.replaceWith(f);f.focus();}});}})();</script>"""
 
 def land_video(es):
     if es:
-        return ""  # the video is in English; the Spanish page waits for the Spanish video
+        return guide_video(LAND_VIDEO_ES, "Vea: 3 preguntas de los compradores de terrenos", "land-video-poster-es.jpg",
+                           "José Grimaldo en un camino de grava junto a un potrero", 68,
+                           "Cómo Vender un Terreno en Carolina del Sur: 3 Preguntas de los Compradores", "video_land_guide_es", es=True)
     return guide_video(LAND_VIDEO, "Watch: 3 things land buyers will ask", "land-video-poster.jpg",
                        "J.R. Grimaldo walking up a gravel road beside a pasture gate", 52,
                        "Selling Land in Landrum SC and the Upstate: 3 Things Buyers Ask", "video_land_guide")
 
 def seller_video(es):
-    if es or not SELLER_VIDEO:
-        return ""
+    if es:
+        return guide_video(SELLER_VIDEO_ES, "Vea: 3 cosas que debe saber antes de vender", "seller-video-poster-es.jpg",
+                           "José Grimaldo en el porche de una casa blanca", 57,
+                           "Cómo Vender su Casa en Landrum SC: 3 Cosas que Debe Saber Antes", "video_sellers_guide_es", es=True)
     return guide_video(SELLER_VIDEO, "Watch: 3 things to know before you list", "seller-video-poster-2.jpg",
                        "J.R. Grimaldo on the front porch of a white house", 45,
                        "Selling Your Home in Landrum SC and the Upstate: 3 Things to Know Before You List", "video_sellers_guide")
 
-def fsbo_video():
+def fsbo_video(es=False):
+    if es:
+        return guide_video(FSBO_VIDEO_ES, "Vea: 3 cosas que le pueden ayudar", "fsbo-video-poster-es.jpg",
+                           "José Grimaldo frente a una casa de ladrillo", 63,
+                           "Cómo Vender su Casa por su Cuenta en Carolina del Sur: 3 Cosas que Ayudan", "video_fsbo_guide_es", es=True)
     return guide_video(FSBO_VIDEO, "Watch: 3 things that can help", "fsbo-video-poster.jpg",
                        "J.R. Grimaldo in the front yard of a brick home", 51,
                        "Selling Your Home On Your Own in Upstate SC: 3 Things That Can Help", "video_fsbo_guide")
@@ -2732,7 +2747,7 @@ def page_fsbo_guide_es():
     top = guide_top(cover, "Guía gratis para dueños que venden por su cuenta", FSBO_GUIDE_ES["title"],
                     "Gratis, 8 páginas, en español. Toque el botón y se abre enseguida. No hace falta dar su correo.", top_btn,
                     short, "Qué contiene")
-    return top + f"""
+    return top + fsbo_video(True) + f"""
 <section class="alt"><div class="wrap"><h2>Qué contiene</h2>
 <p class="glong">¿Va a vender su casa por su cuenta? Es su decisión, y la respeto. Esta guía de 8 páginas le explica los pasos en orden: el precio, las visitas y el cierre en Carolina del Sur. Le dice con honestidad dónde la gente suele tropezar.</p>
 <div class="truths">{p_html}</div><p class="gagain">{open_btn(pdf, "Abrir la guía ahora", gid, big=False)}</p></div></section>
