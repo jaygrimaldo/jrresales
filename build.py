@@ -2578,7 +2578,7 @@ def land_help(es, up):
 LAND_VIDEO = "EZsq_O9WSQk"
 
 # Guide videos on YouTube (J.R. approved each one 12/22/2026). No AI line on the website (J.R. 12/22 12:34 PM).
-SELLER_VIDEO = "jQUUdpQFbmw"  # set to "jQUUdpQFbmw" once that video is Public on YouTube
+SELLER_VIDEO = "lXNGjIOq4RQ"  # set to "lXNGjIOq4RQ" once that video is Public on YouTube
 FSBO_VIDEO = "w2uNeJzfgmA"
 
 def guide_video(vid, h2, poster, alt, secs, title, event):
@@ -2601,7 +2601,7 @@ def land_video(es):
 def seller_video(es):
     if es or not SELLER_VIDEO:
         return ""
-    return guide_video(SELLER_VIDEO, "Watch: 3 things to know before you list", "seller-video-poster.jpg",
+    return guide_video(SELLER_VIDEO, "Watch: 3 things to know before you list", "seller-video-poster-2.jpg",
                        "J.R. Grimaldo on the front porch of a white house", 45,
                        "Selling Your Home in Landrum SC and the Upstate: 3 Things to Know Before You List", "video_sellers_guide")
 
