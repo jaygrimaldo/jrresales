@@ -3226,6 +3226,25 @@ def build():
     _short("guia-fsbo", "/es/fsbo-guide.html", "es", *META_ES["fsbo-guide.html"], "share-fsbo-guide.jpg")
     _short("land", "/land-guide.html", "en", *META_EN["land-guide.html"], "share-land-guide.jpg")
     _short("terreno", "/es/land-guide.html", "es", *META_ES["land-guide.html"], "share-guia-terrenos.jpg")
+    # jrREsales.com/disclosure (J.R., 12/24/2026): opens the state's seller's disclosure form right away, for the scan
+    # code in the by-owner first letter (?src=letter). Counts the open in Google Analytics as open_disclosure_form with
+    # the source tag, then goes to the PDF. Waits at most 2.5 seconds for Google; the form opens either way. Noindex, not in the sitemap.
+    (OUT / "disclosure").mkdir(exist_ok=True)
+    (OUT / "disclosure" / "index.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>South Carolina seller's disclosure form</title><meta name="description" content="The South Carolina seller's disclosure form. Free, no email needed.">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+(function(){
+  var gone=false,s='';
+  function go(){if(gone)return;gone=true;location.replace('/assets/sc-disclosure-form.pdf');}
+  try{s=(new URLSearchParams(location.search).get('src')||'').trim().slice(0,60);}catch(e){}
+  try{if(s)sessionStorage.setItem('jr_src',s);else s=sessionStorage.getItem('jr_src')||'';}catch(e){}
+  gtag('event','open_disclosure_form',{source:s||'website',guide:'disclosure-form',event_callback:function(){setTimeout(go,150);}});
+  setTimeout(go,2500);
+  var g=document.createElement('script');g.async=true;g.onerror=go;g.src='https://www.googletagmanager.com/gtm.js?id=GTM-PZDSR9CG';document.head.appendChild(g);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/assets/sc-disclosure-form.pdf"></noscript></head>
+<body style="font:18px/1.5 Georgia,serif;margin:0;padding:32px 20px;color:#1f2d36"><p>Opening the South Carolina seller's disclosure form.</p><p><a href="/assets/sc-disclosure-form.pdf" style="color:#1f4e79">If it doesn't open, tap here.</a></p></body></html>""")
     (OUT / "defaultsite").mkdir(exist_ok=True)
     (OUT / "defaultsite" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/index.html"><link rel="canonical" href="https://jrresales.com/"><title>J.R. Grimaldo</title><a href="/index.html">Go to jrREsales.com</a><script>location.replace("/index.html")</script>')
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
