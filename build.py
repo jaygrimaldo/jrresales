@@ -2587,12 +2587,13 @@ FSBO_VIDEO_ES = "KAlQnnyLEoY"
 
 # ============================================================================================
 # THE VIDEO ON jrREsales.com/tour (J.R., 12/24/2026). TO SWAP IT, CHANGE ONLY THE CODE BELOW.
-# It is the last part of the YouTube link: https://youtu.be/FHupS4fN2ik  ->  FHupS4fN2ik
+# It is the last part of the YouTube link: https://youtu.be/j5q7MUMYuaE  ->  j5q7MUMYuaE
 # The address /tour is PRINTED on page 4 of "Selling Your Home the Second Time Around". Never change or remove it.
-# Use a video with J.R.'s name on it, never the unbranded MLS copy. If the new video has no virtually
-# staged photos, set TOUR_STAGED = False and the staging line comes off the page.
-TOUR_VIDEO = "FHupS4fN2ik"   # 300 Colony Rd, Travelers Rest
+# Use the copy with NO name on it (J.R., 12/24/2026, 12:58 PM), because TOUR_COPIES below says "This is that one."
+# If the new video has no virtually staged photos, set TOUR_STAGED = False and the staging line comes off the page.
+TOUR_VIDEO = "j5q7MUMYuaE"   # 300 Colony Rd, Travelers Rest, no name on it (the copy with his name is FHupS4fN2ik)
 TOUR_STAGED = True
+TOUR_COPIES = "Every home I list gets two copies of its video. One has my name on it, for my website and social media. The other doesn't, so any agent can share it with their buyers. This is that one."
 # ============================================================================================
 
 def guide_video(vid, h2, poster, alt, secs, title, event, es=False):
@@ -3271,7 +3272,7 @@ gtag('event','open_tour_page',{source:s||'website',guide:'tour-page'});})();</sc
 <body><header class="top"><div class="wrap"><a class="brand" href="/index.html">J.R. Grimaldo<small>""" + esc(BRAND["brokerage"]) + """</small></a></div></header>
 <main class="tour"><h1>See one of my video tours</h1>
 <div class="tourvid"><iframe src="https://www.youtube-nocookie.com/embed/""" + TOUR_VIDEO + """?rel=0&amp;playsinline=1" title="Video home tour by J.R. Grimaldo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-""" + _staged + f"""
+<p>""" + TOUR_COPIES + "</p>\n" + _staged + f"""
 <p>Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. If you'd rather call and I don't pick up, please leave a message.</p>
 <p class="motto">\u201cPrinciples Before Profits\u201d</p></main>
 <footer class="site"><div class="wrap"><div><p>{esc(SITE['agent'])}, Real Estate Professional \u00b7 {esc(SITE['license'])}</p><p>{esc(BRAND['brokerage'])} \u00b7 {esc(BRAND['broker_in_charge'])}</p><p>{esc(BRAND['office'])}</p></div></div></footer></body></html>""")
