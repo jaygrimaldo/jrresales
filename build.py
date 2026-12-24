@@ -2585,6 +2585,16 @@ LAND_VIDEO_ES = "fSiSN5Si5mA"
 SELLER_VIDEO_ES = "mKXdz9uIwrc"
 FSBO_VIDEO_ES = "KAlQnnyLEoY"
 
+# ============================================================================================
+# THE VIDEO ON jrREsales.com/tour (J.R., 12/24/2026). TO SWAP IT, CHANGE ONLY THE CODE BELOW.
+# It is the last part of the YouTube link: https://youtu.be/FHupS4fN2ik  ->  FHupS4fN2ik
+# The address /tour is PRINTED on page 4 of "Selling Your Home the Second Time Around". Never change or remove it.
+# Use a video with J.R.'s name on it, never the unbranded MLS copy. If the new video has no virtually
+# staged photos, set TOUR_STAGED = False and the staging line comes off the page.
+TOUR_VIDEO = "FHupS4fN2ik"   # 300 Colony Rd, Travelers Rest
+TOUR_STAGED = True
+# ============================================================================================
+
 def guide_video(vid, h2, poster, alt, secs, title, event, es=False):
     """A still picture first; YouTube's player loads only when tapped."""
     url = f"https://www.youtube.com/watch?v={vid}"
@@ -3245,6 +3255,26 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=/assets/sc-disclosure-form.pdf"></noscript></head>
 <body style="font:18px/1.5 Georgia,serif;margin:0;padding:32px 20px;color:#1f2d36"><p>Opening the South Carolina seller's disclosure form.</p><p><a href="/assets/sc-disclosure-form.pdf" style="color:#1f4e79">If it doesn't open, tap here.</a></p></body></html>""")
+    # jrREsales.com/tour (J.R., 12/24/2026): a sample video tour, for the scan code in the printed guide (?src=second-guide).
+    # The video is set by TOUR_VIDEO above. Counts each visit in Google Analytics as open_tour_page with the source tag.
+    # A sample of his work: no price, no for-sale wording. Noindex, not in the menu or the sitemap.
+    (OUT / "tour").mkdir(exist_ok=True)
+    _staged = "<p>Some photos are virtually staged and labeled that way. The furniture in those photos is digital.</p>" if TOUR_STAGED else ""
+    (OUT / "tour" / "index.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>See one of my video tours \u2013 J.R. Grimaldo</title><meta name="description" content="A sample video home tour by J.R. Grimaldo, Real Estate Professional.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=@V@"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+""" .replace("@V@", ASSET_V) + GOOGLE_TAG + """
+<script>(function(){var s='';try{s=(new URLSearchParams(location.search).get('src')||'').trim().slice(0,60);}catch(e){}
+try{if(s)sessionStorage.setItem('jr_src',s);else s=sessionStorage.getItem('jr_src')||'';}catch(e){}
+gtag('event','open_tour_page',{source:s||'website',guide:'tour-page'});})();</script>
+<style>.tour{max-width:960px;margin:0 auto;padding:22px 16px 40px}.tour h1{margin:0 0 14px}.tourvid{position:relative;aspect-ratio:16/9;background:#000;margin:0 -16px 18px}.tourvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}@media(min-width:992px){.tourvid{margin:0 0 20px;border-radius:10px;overflow:hidden}}.tour .motto{font-weight:600;margin-top:1.4em}</style></head>
+<body><header class="top"><div class="wrap"><a class="brand" href="/index.html">J.R. Grimaldo<small>""" + esc(BRAND["brokerage"]) + """</small></a></div></header>
+<main class="tour"><h1>See one of my video tours</h1>
+<div class="tourvid"><iframe src="https://www.youtube-nocookie.com/embed/""" + TOUR_VIDEO + """?rel=0&amp;playsinline=1" title="Video home tour by J.R. Grimaldo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+""" + _staged + f"""
+<p>Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. If you'd rather call and I don't pick up, please leave a message.</p>
+<p class="motto">\u201cPrinciples Before Profits\u201d</p></main>
+<footer class="site"><div class="wrap"><div><p>{esc(SITE['agent'])}, Real Estate Professional \u00b7 {esc(SITE['license'])}</p><p>{esc(BRAND['brokerage'])} \u00b7 {esc(BRAND['broker_in_charge'])}</p><p>{esc(BRAND['office'])}</p></div></div></footer></body></html>""")
     (OUT / "defaultsite").mkdir(exist_ok=True)
     (OUT / "defaultsite" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/index.html"><link rel="canonical" href="https://jrresales.com/"><title>J.R. Grimaldo</title><a href="/index.html">Go to jrREsales.com</a><script>location.replace("/index.html")</script>')
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
