@@ -323,7 +323,7 @@ EN = {
     "so_sides": {"S": "Sold for the seller", "B": "Represented the buyer", "SB": "Helped both buyer and seller"},
     "so_tags": {"repeat": "Repeat client", "referral": "Referred by a past client"},
     # about
-    "ab_h1": "Principles Before Profits",
+    "ab_h1": "“Principles Before Profits”",
     "ab_p1": "Honesty and integrity are what you can expect when you hire me. I help people sell and buy homes across the Upstate, and I'm based in Landrum.",
     "ab_p2": "I give you a clear read on your situation, guide you through each step, and deal with problems before they grow. I negotiate for you from the first offer to closing.",
     "ab_p3": "Here's how I work. I'm genuinely concerned with my clients' best interest, and I don't let up on whatever comes up between the signed contract and closing day. My clients tend to stay friends long after the keys change hands. Ten families have come back to buy or sell with me again, and others have sent their friends and family my way.",
@@ -479,7 +479,7 @@ ES = {
     "so_fine": "Las más recientes primero.",
     "so_sides": {"S": "Representé al vendedor", "B": "Representé al comprador", "SB": "Ayudé al comprador y al vendedor"},
     "so_tags": {"repeat": "Cliente previo", "referral": "Recomendado por un cliente previo"},
-    "ab_h1": "Principios Antes De Ganancias",
+    "ab_h1": "“Principios Antes De Ganancias”",
     "ab_p1": "Honestidad e integridad es lo que puede esperar cuando me contrata. Ayudo a vender y comprar casas en todo el Upstate, y vivo en Landrum.",
     "ab_p2": "Le doy una idea clara de su situación, lo guío en cada paso y me ocupo de los problemas antes de que crezcan. Negocio por usted desde la primera oferta hasta el cierre.",
     "ab_p3": "Así trabajo yo. Me importa de verdad el interés de mis clientes, y no me detengo ante nada de lo que surja entre la firma del contrato y el día del cierre. Mis clientes suelen seguir siendo amigos mucho después de recibir las llaves. Diez familias han vuelto a comprar o vender conmigo, y otros me han recomendado a sus amigos y familiares.",
@@ -1137,7 +1137,7 @@ AGENT_LD = _json.dumps({
                 "addressLocality": "Landrum", "addressRegion": "SC", "postalCode": "29356", "addressCountry": "US"},
     "areaServed": [{"@type": "City", "name": a + ", SC"} for a in SITE["areas"]],
     "knowsLanguage": ["en", "es"],
-    "slogan": "Principles Before Profits",
+    "slogan": "“Principles Before Profits”",
     "parentOrganization": {"@type": "RealEstateAgent", "name": BRAND["brokerage"]},
     "sameAs": SITE["profiles"],
 }, ensure_ascii=False).replace("</", "<\\/")
@@ -1676,7 +1676,7 @@ def page_issue1():
 <h2>What's your home worth today?</h2>
 <p>Tell me the address. I'll look at your home and the recent sales around it, and send you a written valuation within one business day. I prepare each one myself. It's not an automatic estimate. Free, no obligation.</p>
 <p><a class="btn" href="../home-value.html">What's your home worth today?</a></p>
-<p class="nl-sign">Principles Before Profits. · J.R. Grimaldo, Real Estate Professional · SC License #95641 · {esc(BRAND['brokerage'])} · {esc(BRAND['office'])} · Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. · <a href="mailto:{SITE['email']}">jr@jrREsales.com</a> · <a href="../index.html">jrREsales.com</a> · Hablo español.</p>
+<p class="nl-sign">“Principles Before Profits” · J.R. Grimaldo, Real Estate Professional · SC License #95641 · {esc(BRAND['brokerage'])} · {esc(BRAND['office'])} · Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. · <a href="mailto:{SITE['email']}">jr@jrREsales.com</a> · <a href="../index.html">jrREsales.com</a> · Hablo español.</p>
 <p class="fine">Got this from a friend? <a href="../newsletter.html">Sign up to get Front Porch Notes by email.</a></p>
 </div></section>"""
 
