@@ -2147,7 +2147,7 @@ SELL_LANDRUM_STEPS = [
     ("Get the house ready.", "Fix what's broken, like a roof leak or a plumbing problem. Clean everything. Wait on paint and carpet until a buyer asks, unless something really stands out."),
     ("Gather a few papers.", "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater. If your home has a septic tank or a well, find those records too. Homes built before 1978 also need a federal lead paint form."),
     ("Put it on the market.", "I take the listing photos, put your home in the MLS (the listing system agents search), and post it on my website and Facebook. I also mail your neighbors and put up a yard sign."),
-    ("Go over the offers.", "I write you a plain summary of every offer, then we go over it together. You can accept it, turn it down, or make a counteroffer. After that, the buyer usually gets about two weeks to look the home over."),
+    ("Go over the offers.", "I'll send you every offer, along with a plain summary of it. Then we'll go over them together. You can accept it, turn it down, or make a counteroffer. After that, the buyer usually gets about two weeks to look the home over."),
     ("Close.", "Most closings take 4 to 6 weeks from the day we agree on an offer. In South Carolina, an attorney handles the closing. You sign, the attorney pays off your loan, and you get the rest of your money."),
 ]
 
@@ -2192,7 +2192,7 @@ SELL_TOWNS = {
             ("Fix the things buyers worry about.", "Start with leaks, plumbing and anything that's broken. Then clean from top to bottom. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Pull your papers together.", "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater. Find out if you're on the city sewer or a septic tank. If it's septic, look for those records."),
             ("Put it on the market.", "I take the photos, including drone photos. I put your home in the MLS (the listing system agents search), and on my website and Facebook. I also mail your neighbors and put up a yard sign."),
-            ("Choose an offer.", "I write you a plain summary of each offer, and we go over it together. You can say yes, say no, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Choose an offer.", "I send you each offer with a plain summary, and we go over them together. You can say yes, say no, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close and get paid.", "Most closings take 4 to 6 weeks from the day we agree on an offer. In South Carolina, an attorney handles the closing. The attorney pays off your loan, and you get the rest of your money."),
         ],
         "know": [
@@ -2213,7 +2213,7 @@ SELL_TOWNS = {
             ("Get the house and the land ready.", "Fix leaks, plumbing and anything that's broken, and clean the house well. Outside, mow, clear the driveway, and pick up around any sheds or barns. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Find your papers.", "You'll need your loan information, the state disclosure form, and the age of your roof, heating and cooling, and water heater. If you have a survey, a map showing your property lines, bring that too. Do the same with any septic tank or well records."),
             ("Put it on the market.", "I take the photos. Drone photos show buyers the land as well as the house. I put your home in the MLS (the listing system agents search), and on my website and Facebook. I also mail your neighbors and put up a yard sign."),
-            ("Look at the offers with me.", "I write you a plain summary of each one. You can accept it, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to check the house, and the septic tank or well if there is one."),
+            ("Look at the offers with me.", "I send you each one, along with a plain summary. You can accept it, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to check the house, and the septic tank or well if there is one."),
             ("Close.", "Most closings take 4 to 6 weeks from the day we agree on an offer. In South Carolina, an attorney handles the closing. You sign, the attorney pays off your loan, and you get the rest of your money."),
         ],
         "know": [
@@ -2245,7 +2245,7 @@ SELL_TOWNS.update({
             ("Make it feel cared for.", "A newer home still needs a once-over. Fix leaks and anything that's broken, change the filters, and clean everything. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " If your neighborhood has an HOA (a homeowners association), get its contact, rules and dues too. Buyers ask for those early."),
             ("Put it on the market.", "I take the photos, including drone photos. " + _MLS + " If a builder is selling new homes close by, we'll talk about what yours has that a new one doesn't."),
-            ("Go over the offers.", "I write you a plain summary of each one, and we look at them together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Go over the offers.", "I send you each one with a plain summary, and we look at them together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
         ]},
     "greer": {
@@ -2256,7 +2256,7 @@ SELL_TOWNS.update({
             ("Get it ready to show.", "Fix leaks, plumbing and anything that's broken. Clean every room. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " Look at your tax bill to see which county you're in, Greenville or Spartanburg. If your home was built before 1978, federal law says you must also give buyers a lead-based paint disclosure."),
             ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
-            ("Compare the offers.", "The highest price isn't always the best offer. I write you a plain summary of each one, and we go over them together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Compare the offers.", "The highest price isn't always the best offer. I send you each offer, along with a plain summary, and we go over them together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close and get paid.", _CLOSE + " The attorney pays off your loan, and you get the rest of your money."),
         ]},
     "lyman": {
@@ -2267,7 +2267,7 @@ SELL_TOWNS.update({
             ("Take care of repairs first.", "Fix leaks, plumbing and anything that's broken, then clean the whole house. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " Find out if you're on the town sewer or a septic tank. If there's an HOA (a homeowners association), get its contact and rules."),
             ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
-            ("Go over the offers.", "You'll get a plain summary of every offer from me, and we'll talk each one through. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Go over the offers.", "You'll get every offer from me, along with a plain summary, and we'll talk each one through. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close.", _CLOSE + " You sign, your loan gets paid off, and the rest of the money is yours."),
         ]},
     "duncan": {
@@ -2278,7 +2278,7 @@ SELL_TOWNS.update({
             ("Fix and clean.", "Take care of leaks, plumbing and anything that's broken, and clean inside and out. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " If you're selling a mobile home with land, find the title to the home. If you're in a neighborhood with an HOA (a homeowners association), get its rules and contact."),
             ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
-            ("Pick the offer that fits you.", "I write you a plain summary of each offer. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Pick the offer that fits you.", "I send you each offer, along with a plain summary. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
         ]},
     "wellford": {
@@ -2289,7 +2289,7 @@ SELL_TOWNS.update({
             ("Get the house ready.", "Start with what a buyer's inspector would find: leaks, plumbing, and anything that doesn't work. Then clean everything. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " If you have a septic tank, look for its records. If your home was built before 1978, federal law says you must also give buyers a lead-based paint disclosure."),
             ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
-            ("Go over the offers together.", "I write you a plain summary of every offer. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Go over the offers together.", "I send you every offer, along with a plain summary. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close and get paid.", _CLOSE + " The attorney pays off your loan, and you get the rest of your money."),
         ]},
     "travelers-rest": {
@@ -2300,7 +2300,7 @@ SELL_TOWNS.update({
             ("Get the house and yard ready.", "Fix leaks, plumbing and anything that's broken. Clean the house, mow, and clear the driveway. If you have a view, trim what's blocking it. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " If you have a well or a septic tank, find those records. If you have a survey, a map showing your property lines, bring that too."),
             ("Put it on the market.", "I take the photos. Drone photos show off the land and the setting. " + _MLS),
-            ("Go over the offers.", "I write you a plain summary of each one, and we talk it through. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to check the house, and the well or septic tank if there is one."),
+            ("Go over the offers.", "I send you each one with a plain summary, and we talk it through. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to check the house, and the well or septic tank if there is one."),
             ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
         ],
         "extra": SELL_TOWNS["campobello"]["extra"]},
@@ -2312,7 +2312,7 @@ SELL_TOWNS.update({
             ("Fix the basics.", "In an older home, buyers look hard at the roof, the plumbing and the heating and cooling. Fix what's broken there first, then clean everything. Hold off on new paint and carpet until a buyer asks, unless something really stands out."),
             ("Gather your papers.", _PAPERS + " Receipts for past work help too. Find out if you have public sewer or a septic tank."),
             ("Put it on the market.", "I take the photos, including drone photos. " + _MLS),
-            ("Go over the offers.", "I write you a plain summary of every offer, then we go over it together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
+            ("Go over the offers.", "I send you every offer with a plain summary, then we go over them together. You can accept, turn it down, or make a counteroffer. After you agree, the buyer usually gets about two weeks to look the home over."),
             ("Close.", _CLOSE + " You sign, the attorney pays off your loan, and you get the rest of your money."),
         ]},
 })
