@@ -2647,7 +2647,7 @@ def page_land_guide(T=None):
         alt = ("Portada de la guía " if es else "Cover of the guide ") + G["title"]
         cover = f'<a href="{pdf}" target="_blank" rel="noopener" class="gopen" data-guide="{gid}"><img src="{up}{G["cover"]}" alt="{esc(alt)}" width="400" height="518"></a>'
     if es:
-        parts = [("Parte 1: Lo primero que revisan los compradores", "Zonificación, pozo séptico, agua, luz, acceso, inundaciones y linderos, y dónde averiguar cada cosa."),
+        parts = [("Parte 1: Lo primero que revisan los compradores", "Zonificación, sistema séptico, agua, luz, acceso, inundaciones y linderos, y dónde averiguar cada cosa."),
                  ("Parte 2: Papeles y datos que debe juntar", "La escritura, el survey o plat, servidumbres, el estado del séptico, impuestos y el uso agrícola."),
                  ("Parte 3: Impuestos, precio y fotos", "Quién paga los rollback taxes, cómo se pone precio a un terreno y por qué importan las fotos aéreas."),
                  ("Parte 4: Problemas, cierre y costos", "Los problemas que atrasan una venta y cómo arreglarlos a tiempo, el cierre en Carolina del Sur y lo que paga el vendedor."),
