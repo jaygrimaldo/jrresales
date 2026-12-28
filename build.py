@@ -38,7 +38,7 @@ SITE = {
     # J.R.'s focus area (10/27/2026). He still takes listings elsewhere.
     "areas": ["Landrum", "Campobello", "Inman", "Boiling Springs", "Greer", "Lyman",
               "Duncan", "Wellford", "Travelers Rest", "Taylors"],
-    # Added to the ENGLISH pages 12/28/2026 (J.R., 10:19 AM). Spanish waits for his OK on the wording.
+    # Added 12/28/2026: English (J.R., 10:19 AM), Spanish (J.R., 10:52 AM).
     "areas_more": ["Greenville", "Simpsonville", "Fountain Inn"],
     # Leave empty to send the valuation form by the visitor's own email app.
     # Paste a Formspree form ID (e.g. "xabcdefg") to send through Formspree.
@@ -498,7 +498,7 @@ ES = {
         ("Licencia", "Profesional de Bienes Raíces con licencia en Carolina del Sur desde 2016, Licencia de SC #95641"),
         ("Agencia", BRAND["brokerage"]),
         ("Vivo en", "Landrum, SC"),
-        ("Zona de servicio", ", ".join(SITE["areas"])),
+        ("Zona de servicio", ", ".join(SITE["areas"] + SITE["areas_more"])),
         ("Miembro", "Western Upstate Association of REALTORS®, South Carolina Association of REALTORS®, National Association of REALTORS®"),
         ("Idiomas", "Inglés y español"),
     ],
@@ -1143,7 +1143,7 @@ def _agent_ld(areas): return _json.dumps({
     "parentOrganization": {"@type": "RealEstateAgent", "name": BRAND["brokerage"]},
     "sameAs": SITE["profiles"],
 }, ensure_ascii=False).replace("</", "<\\/")
-AGENT_LD = {"en": _agent_ld(SITE["areas"] + SITE["areas_more"]), "es": _agent_ld(SITE["areas"])}
+AGENT_LD = {"en": _agent_ld(SITE["areas"] + SITE["areas_more"]), "es": _agent_ld(SITE["areas"] + SITE["areas_more"])}
 
 # Meta Pixel (J.R., 11/10/2026), exactly as J.R. gave it, plus his autoConfig line (a second lock
 # against Facebook reading form fields on its own; added 11/10 at his request). Goes in the <head> of every layout() page.
@@ -1284,7 +1284,7 @@ def layout(T, page, title, body, lang_switch, desc=None, alt=None):
         hreflang = (f'\n<link rel="alternate" hreflang="en" href="{en_url}">'
                     f'\n<link rel="alternate" hreflang="es" href="{es_url}">'
                     f'\n<link rel="alternate" hreflang="x-default" href="{en_url}">')
-    towns_links = " · ".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in (TOWN_PAGES if T["lang"] == "en" else TOWN_ORDER))
+    towns_links = " · ".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in TOWN_PAGES)
     towns_label = "Selling your home in" if T["lang"] == "en" else "Vender su casa en"
     return f"""<!doctype html>
 <html lang="{T['lang']}">
@@ -1429,10 +1429,10 @@ def page_home(T):
     g_alt = GUIDE_ES["title"] if es else "Selling Your Home, Step by Step"
     covers = (f'<a class="guide" href="sellers-guide.html"><img src="{up}{GUIDE_ES["cover"] if es else GUIDE["cover"]}" alt="{esc(g_alt)}" loading="lazy"></a>'
               + "".join(f'<a href="{b["slug"]}.html"><img src="{up}assets/{b["photo"]}" alt="{esc(b["title"])}" loading="lazy"></a>' for b in BOOKS))
-    town_btns = "".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in (TOWN_ORDER if es else TOWN_PAGES))
+    town_btns = "".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in TOWN_PAGES)
     if es:
-        towns_band = (f'<section class="towns-band"><div class="wrap"><h2>Pueblos donde trabajo</h2>'
-                      f'<p>Toque su pueblo para saber más sobre cómo vender su casa allí.</p>'
+        towns_band = (f'<section class="towns-band"><div class="wrap"><h2>Ayudo a vendedores en todo el Upstate</h2>'
+                      f'<p>Desde Landrum hasta Simpsonville, usted trabaja directamente conmigo de principio a fin. Toque un pueblo para saber más sobre cómo vender su casa allí.</p>'
                       f'<div class="town-btns">{town_btns}</div>'
                       f'<p class="note">Las páginas de los pueblos están en inglés.</p></div></section>')
     else:
@@ -1930,7 +1930,7 @@ def page_reviews(T):
 TOWN_ORDER = ["landrum", "campobello", "inman", "boiling-springs", "greer", "lyman",
               "duncan", "wellford", "travelers-rest", "taylors"]
 # J.R., 12/28/2026, 10:19 AM: now linked after the ten, on the home page, in the footer and in
-# the town lists (English). This replaces his 11/10 decision to keep them unlinked. Still left
+# the town lists (English, then Spanish at 10:52 AM). This replaces his 11/10 decision to keep them unlinked. Still left
 # out of the sitemap, until he decides.
 TOWN_EXTRA = ["greenville", "simpsonville", "fountain-inn"]
 TOWN_PAGES = TOWN_ORDER + TOWN_EXTRA
