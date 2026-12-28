@@ -343,7 +343,7 @@ EN = {
         ("Brokerage", BRAND["brokerage"]),
         ("Based in", "Landrum, SC"),
         ("Serving", ", ".join(SITE["areas"] + SITE["areas_more"])),
-        ("Member", "Greater Greenville Association of REALTORS®, South Carolina Association of REALTORS®, National Association of REALTORS®"),
+        ("Member", "Western Upstate Association of REALTORS®, South Carolina Association of REALTORS®, National Association of REALTORS®"),
         ("Languages", "English and Spanish"),
     ],
     # reviews
@@ -499,7 +499,7 @@ ES = {
         ("Agencia", BRAND["brokerage"]),
         ("Vivo en", "Landrum, SC"),
         ("Zona de servicio", ", ".join(SITE["areas"])),
-        ("Miembro", "Greater Greenville Association of REALTORS®, South Carolina Association of REALTORS®, National Association of REALTORS®"),
+        ("Miembro", "Western Upstate Association of REALTORS®, South Carolina Association of REALTORS®, National Association of REALTORS®"),
         ("Idiomas", "Inglés y español"),
     ],
     "rv_h1": "Reseñas",
