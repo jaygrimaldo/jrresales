@@ -1930,8 +1930,8 @@ def page_reviews(T):
 TOWN_ORDER = ["landrum", "campobello", "inman", "boiling-springs", "greer", "lyman",
               "duncan", "wellford", "travelers-rest", "taylors"]
 # J.R., 12/28/2026, 10:19 AM: now linked after the ten, on the home page, in the footer and in
-# the town lists (English, then Spanish at 10:52 AM). This replaces his 11/10 decision to keep them unlinked. Still left
-# out of the sitemap, until he decides.
+# the town lists (English, then Spanish at 10:52 AM). This replaces his 11/10 decision to keep them unlinked. In the
+# sitemap too since 12/28/2026, 11:44 AM (J.R.).
 TOWN_EXTRA = ["greenville", "simpsonville", "fountain-inn"]
 TOWN_PAGES = TOWN_ORDER + TOWN_EXTRA
 TOWNS = {
@@ -3288,7 +3288,7 @@ gtag('event','open_tour_page',{source:s||'website',guide:'tour-page'});})();</sc
             "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
     urls += [n["path"] for n in NEWSLETTERS]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
-    urls += [b["slug"] + ".html" for b in BOOKS] + ["es/" + b["slug"] + ".html" for b in BOOKS] + [k + ".html" for k in TOWN_PAGES if k not in ("greenville", "simpsonville", "fountain-inn")]
+    urls += [b["slug"] + ".html" for b in BOOKS] + ["es/" + b["slug"] + ".html" for b in BOOKS] + [k + ".html" for k in TOWN_PAGES]
     import datetime as _dt
     today = _dt.date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
