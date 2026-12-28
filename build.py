@@ -38,6 +38,8 @@ SITE = {
     # J.R.'s focus area (10/27/2026). He still takes listings elsewhere.
     "areas": ["Landrum", "Campobello", "Inman", "Boiling Springs", "Greer", "Lyman",
               "Duncan", "Wellford", "Travelers Rest", "Taylors"],
+    # Added to the ENGLISH pages 12/28/2026 (J.R., 10:19 AM). Spanish waits for his OK on the wording.
+    "areas_more": ["Greenville", "Simpsonville", "Fountain Inn"],
     # Leave empty to send the valuation form by the visitor's own email app.
     # Paste a Formspree form ID (e.g. "xabcdefg") to send through Formspree.
     "formspree_id": "mdeenynr",
@@ -340,7 +342,7 @@ EN = {
         ("Licensed", "Licensed South Carolina Real Estate Professional since 2016, SC License #95641"),  # licensed Feb 2016 (J.R.)
         ("Brokerage", BRAND["brokerage"]),
         ("Based in", "Landrum, SC"),
-        ("Serving", ", ".join(SITE["areas"])),
+        ("Serving", ", ".join(SITE["areas"] + SITE["areas_more"])),
         ("Member", "Greater Greenville Association of REALTORS®, South Carolina Association of REALTORS®, National Association of REALTORS®"),
         ("Languages", "English and Spanish"),
     ],
@@ -1124,7 +1126,7 @@ def field(name, label, typ="text", req=False, opts=None, textarea=False, fid=Non
     return f'<label>{esc(label)}<input type="{typ}" name="{name}"{i}{r}></label>'
 
 import json as _json
-AGENT_LD = _json.dumps({
+def _agent_ld(areas): return _json.dumps({
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "name": "J.R. Grimaldo",
@@ -1135,12 +1137,13 @@ AGENT_LD = _json.dumps({
     "email": SITE["email"],
     "address": {"@type": "PostalAddress", "streetAddress": "P.O. Box 106",
                 "addressLocality": "Landrum", "addressRegion": "SC", "postalCode": "29356", "addressCountry": "US"},
-    "areaServed": [{"@type": "City", "name": a + ", SC"} for a in SITE["areas"]],
+    "areaServed": [{"@type": "City", "name": a + ", SC"} for a in areas],
     "knowsLanguage": ["en", "es"],
     "slogan": "“Principles Before Profits”",
     "parentOrganization": {"@type": "RealEstateAgent", "name": BRAND["brokerage"]},
     "sameAs": SITE["profiles"],
 }, ensure_ascii=False).replace("</", "<\\/")
+AGENT_LD = {"en": _agent_ld(SITE["areas"] + SITE["areas_more"]), "es": _agent_ld(SITE["areas"])}
 
 # Meta Pixel (J.R., 11/10/2026), exactly as J.R. gave it, plus his autoConfig line (a second lock
 # against Facebook reading form fields on its own; added 11/10 at his request). Goes in the <head> of every layout() page.
@@ -1281,7 +1284,7 @@ def layout(T, page, title, body, lang_switch, desc=None, alt=None):
         hreflang = (f'\n<link rel="alternate" hreflang="en" href="{en_url}">'
                     f'\n<link rel="alternate" hreflang="es" href="{es_url}">'
                     f'\n<link rel="alternate" hreflang="x-default" href="{en_url}">')
-    towns_links = " · ".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in TOWN_ORDER)
+    towns_links = " · ".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in (TOWN_PAGES if T["lang"] == "en" else TOWN_ORDER))
     towns_label = "Selling your home in" if T["lang"] == "en" else "Vender su casa en"
     return f"""<!doctype html>
 <html lang="{T['lang']}">
@@ -1298,7 +1301,7 @@ def layout(T, page, title, body, lang_switch, desc=None, alt=None):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="{canon}">
 <link rel="canonical" href="{canon}">{hreflang}
-<script type="application/ld+json">{AGENT_LD}</script>
+<script type="application/ld+json">{AGENT_LD[T["lang"]]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -1426,15 +1429,15 @@ def page_home(T):
     g_alt = GUIDE_ES["title"] if es else "Selling Your Home, Step by Step"
     covers = (f'<a class="guide" href="sellers-guide.html"><img src="{up}{GUIDE_ES["cover"] if es else GUIDE["cover"]}" alt="{esc(g_alt)}" loading="lazy"></a>'
               + "".join(f'<a href="{b["slug"]}.html"><img src="{up}assets/{b["photo"]}" alt="{esc(b["title"])}" loading="lazy"></a>' for b in BOOKS))
-    town_btns = "".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in TOWN_ORDER)
+    town_btns = "".join(f'<a href="{up}{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in (TOWN_ORDER if es else TOWN_PAGES))
     if es:
         towns_band = (f'<section class="towns-band"><div class="wrap"><h2>Pueblos donde trabajo</h2>'
                       f'<p>Toque su pueblo para saber más sobre cómo vender su casa allí.</p>'
                       f'<div class="town-btns">{town_btns}</div>'
                       f'<p class="note">Las páginas de los pueblos están en inglés.</p></div></section>')
     else:
-        towns_band = (f'<section class="towns-band"><div class="wrap"><h2>Towns I serve</h2>'
-                      f'<p>Tap your town to learn more about selling your home there.</p>'
+        towns_band = (f'<section class="towns-band"><div class="wrap"><h2>I help sellers all across the Upstate</h2>'
+                      f'<p>From Landrum to Simpsonville, you work directly with me from start to finish. Tap a town to learn more about selling your home there.</p>'
                       f'<div class="town-btns">{town_btns}</div></div></section>')
     # Order (J.R., 11/29/2026): hero + proof line, three reviews, free guides, recently sold,
     # quality over quantity, towns, then the rest. The video goes third once J.R. records it.
@@ -1926,9 +1929,9 @@ def page_reviews(T):
 # Focus towns, in J.R.'s order (10/27/2026): footer links and "Other towns I work in".
 TOWN_ORDER = ["landrum", "campobello", "inman", "boiling-springs", "greer", "lyman",
               "duncan", "wellford", "travelers-rest", "taylors"]
-# Built and kept online (Google already knows them), but not linked in the footer
-# or town lists. J.R.: he would not turn down a listing there; he just doesn't
-# concentrate there.
+# J.R., 12/28/2026, 10:19 AM: now linked after the ten, on the home page, in the footer and in
+# the town lists (English). This replaces his 11/10 decision to keep them unlinked. Still left
+# out of the sitemap, until he decides.
 TOWN_EXTRA = ["greenville", "simpsonville", "fountain-inn"]
 TOWN_PAGES = TOWN_ORDER + TOWN_EXTRA
 TOWNS = {
@@ -2405,7 +2408,7 @@ def page_town(key):
 <p><a class="btn quiet" href="sold.html">See all my sales</a></p></div></section>''') if sales else ""
     sold_html, more_html = town_more(key)
     how = "".join(f"<li>{esc(x)}</li>" for x in TOWN_HOW)
-    others = " · ".join(f'<a href="{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in TOWN_ORDER if k != key)
+    others = " · ".join(f'<a href="{k}.html">{esc(TOWNS[k]["name"])}</a>' for k in TOWN_PAGES if k != key)
     return f"""
 <section><div class="wrap"><div class="me-head"><img src="assets/jr-headshot-400.jpg" alt="" width="72" height="72"><div><h1>Selling your home in {esc(name)}</h1><p class="me-by">J.R. Grimaldo, Landrum, SC</p></div></div>{intro}
 <p><a class="btn" href="home-value.html">Get my free valuation</a></p></div></section>
