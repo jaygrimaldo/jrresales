@@ -288,6 +288,9 @@ form.sheet .book input[type=checkbox]{position:absolute;top:12px;right:12px;widt
 .book b{display:block;font-size:1.02rem;margin-bottom:4px}
 .book span{display:block;font-size:.95rem;color:var(--ink-2)}
 form.sheet .books label{display:grid}
+.gall .wrap{max-width:760px}.grow{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.grow img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}.grow h3{margin:0 0 4px;font-size:1.12rem;line-height:1.25}.grow p{margin:0 0 10px;font-size:.95rem;color:var(--ink-2);line-height:1.4}
+.gall .ges{margin:26px 0 12px}@media(min-width:640px){.grow{grid-template-columns:140px 1fr;gap:24px}}
 .shelf{display:grid;gap:18px}
 @media(min-width:720px){.shelf{grid-template-columns:repeat(2,1fr);max-width:760px}}
 @media(max-width:359px){.shelf{grid-template-columns:1fr}}

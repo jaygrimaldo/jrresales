@@ -878,6 +878,9 @@ form.sheet .book input[type=checkbox]{position:absolute;top:12px;right:12px;widt
 .book b{display:block;font-size:1.02rem;margin-bottom:4px}
 .book span{display:block;font-size:.95rem;color:var(--ink-2)}
 form.sheet .books label{display:grid}
+.gall .wrap{max-width:760px}.grow{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.grow img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}.grow h3{margin:0 0 4px;font-size:1.12rem;line-height:1.25}.grow p{margin:0 0 10px;font-size:.95rem;color:var(--ink-2);line-height:1.4}
+.gall .ges{margin:26px 0 12px}@media(min-width:640px){.grow{grid-template-columns:140px 1fr;gap:24px}}
 .shelf{display:grid;gap:18px}
 @media(min-width:720px){.shelf{grid-template-columns:repeat(2,1fr);max-width:760px}}
 @media(max-width:359px){.shelf{grid-template-columns:1fr}}
@@ -1189,7 +1192,7 @@ ADDR_SCRUB = ("<script>(function(){try{var u=new URL(location.href),a=u.searchPa
 # Pages kept out of search and the sitemap: the unlisted Buyer's Guide page, and the letter-only
 # FSBO page (fsbo-guide-info.html is the FSBO page for Google). Matched by file name, so es/fsbo-guide.html
 # is hidden too, ON PURPOSE (J.R., 12/18/2026). A Spanish Buyer's Guide page, if ever made, must be added here.
-NOINDEX_PAGES = {"buyers-guide.html", "fsbo-guide.html"}
+NOINDEX_PAGES = {"buyers-guide.html", "fsbo-guide.html", "guides.html"}
 
 # Share pictures (og:image) that differ from the default share.jpg: the guide pages show
 # their own cover when shared on Facebook (J.R., 11/10/2026). Key: (language, page).
@@ -1561,6 +1564,25 @@ def page_books(T):
     return f"""
 <section><div class="wrap"><h1>{esc(T['bk_h1'])}</h1><p>{esc(T['bk_p_over'])}</p>
 <div class="shelf">{shelf}</div></div></section>"""
+
+def page_all_guides():
+    """jrREsales.com/guides: every free guide on one page, one tap each, for scan codes. No books, no Buyer's Guide."""
+    def row(G, gid, line, btn, lang=""):
+        return (f'<div class="grow"{lang}><a href="{G["pdf"]}" target="_blank" rel="noopener" class="gopen" data-guide="{gid}" tabindex="-1" aria-hidden="true">'
+                f'<img src="{G["cover"]}" alt="" width="400" height="518"></a><div><h3>{esc(G["title"])}</h3><p>{esc(line)}</p>{open_btn(G["pdf"], btn, gid, big=False)}</div></div>')
+    en, es, eb = "Open the guide now", "Abrir la guía ahora", ' lang="es"'
+    return f"""
+<section class="gall"><div class="wrap"><div class="me-head"><img src="assets/jr-headshot-400.jpg" alt="" width="72" height="72"><div><h1>Free guides</h1><p class="me-by">J.R. Grimaldo, Landrum, SC</p></div></div>
+<p>Tap a guide and it opens right away. No email needed. I wrote them to help educate home sellers. When you know what's coming, you make better decisions.</p>
+{row(GUIDE, "sellers-guide", "Selling your home, from getting ready to closing day. 8 pages.", en)}
+{row(LAND_GUIDE, "land-guide", "For landowners: what buyers check, papers to gather, price, and who to call. 7 pages.", en)}
+{row(FSBO_GUIDE, "fsbo-guide", "For owners selling their home on their own. 8 pages.", en)}
+<h2 lang="es" class="ges">En español</h2>
+{row(GUIDE_ES, "sellers-guide-es", "Para vender su casa, desde prepararla hasta el día del cierre. 8 páginas.", es, eb)}
+{row(LAND_GUIDE_ES, "land-guide-es", "Para dueños de terrenos: lo que revisan los compradores, papeles, precio y a quién llamar. 7 páginas.", es, eb)}
+{row(FSBO_GUIDE_ES, "fsbo-guide-es", "Para dueños que venden su casa por su cuenta. 8 páginas.", es, eb)}
+</div></section>
+<section class="alt"><div class="wrap"><h2>Questions?</h2><p>Text me at <a href="sms:{SITE['phone_tel']}">{SITE['phone']}</a>. It's the fastest way to reach me. If you'd rather call and I don't pick up, please leave a message.</p></div></section>"""
 
 def page_book(T, b):
     """One book: what's in it, then the request form with this book pre-checked."""
@@ -3308,6 +3330,7 @@ gtag('event','open_tour_page',{source:s||'website',guide:'tour-page'});})();</sc
         "newsletter.html": "J.R. Grimaldo's free monthly newsletter: what homes are selling for in Landrum and nearby Upstate SC towns, whether sales are up or down, and where mortgage rates stand. Sign up by email.",
         "free-books.html": "Free guides and books on selling your home from J.R. Grimaldo, Real Estate Professional in Landrum, SC: an 8-page Seller's Guide that opens right away, and two printed books by mail. No cost, no obligation.",
         "contact.html": "Text J.R. Grimaldo at 864-381-2326. It's the fastest way to reach him. If you call and he doesn't pick up, leave a message. Landrum and Upstate SC Real Estate.",
+        "guides.html": "J.R. Grimaldo's free guides on selling a home or land, in English and Spanish. They open right away, with no email needed.",
         "buyers-guide.html": "A free 8-page guide to buying a home in the Upstate SC, from J.R. Grimaldo, Real Estate Professional. Opens right away.",
         "post-your-home.html": "Selling your home yourself in the Upstate SC? J.R. Grimaldo will post it free on jrREsales.com, with your photos, price and phone number.",
         "sales-list.html": "Get a free one-page list of similar homes that sold near you, with the real sold prices, from J.R. Grimaldo, Real Estate Professional. No estimate, no pressure, no cost.",
@@ -3350,6 +3373,7 @@ gtag('event','open_tour_page',{source:s||'website',guide:'tour-page'});})();</sc
         "fsbo-guide-info.html": ("Free Guide: Selling Your Home on Your Own, Step by Step – " + SITE["agent"], page_fsbo_guide(info=True), "es/fsbo-guide.html", None),
         "sales-list.html": ("A List of Recent Sales Near You – " + SITE["agent"] + ", Real Estate Professional", page_sales_list(), "es/sales-list.html", "sales-list.html"),
         "post-your-home.html": ("Post Your Home Free – " + SITE["agent"], page_post_home(), "es/post-your-home.html", "post-your-home.html"),
+        "guides.html": ("Free Guides for Home and Land Sellers – " + SITE["agent"], page_all_guides(), "es/free-books.html", None),
         "buyers-guide.html": ("Free Buyer's Guide: Buying Your Home, Step by Step – " + SITE["agent"], page_buyers_guide(), "es/index.html", None),
         "land-guide.html": ("Free Guide: Selling Land in the Upstate – " + SITE["agent"], page_land_guide(EN), "es/land-guide.html", "land-guide.html"),
         "privacy.html": ("Privacy – " + SITE["agent"] + ", Real Estate Professional", page_privacy(EN), "es/privacy.html", "privacy.html"),
