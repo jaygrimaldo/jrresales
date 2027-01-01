@@ -529,8 +529,8 @@ ES = {
                   "fine": "También recibirá mi boletín mensual. Nunca vendo su información. La uso solo para contestarle y enviarle lo que pidió.",
                   "ok": "Gracias. Recibí su solicitud. Yo mismo se lo envío por correo en los próximos días.",
                   "need": "Por favor marque al menos un libro."},
-    "nl_h1": "Mi boletín mensual",
-    "nl_p": "El primer miércoles de cada mes, envío un correo corto sobre las casas en nuestra parte del Upstate: en cuánto se venden las casas en nuestros pueblos, si las ventas suben o bajan, cómo están las tasas de hipoteca, y un consejo o dos para los dueños de casa. Es gratis, y puede cancelarlo cuando quiera. El boletín está en inglés.",
+    "nl_h1": "Entre Vecinos con José",
+    "nl_p": "Este es mi boletín mensual en español. El primer miércoles de cada mes, envío un correo corto sobre las casas en nuestra parte del Upstate: en cuánto se venden las casas en nuestros pueblos, si las ventas suben o bajan, cómo están las tasas de hipoteca, y un consejo o dos para los dueños de casa. Es gratis, y puede cancelarlo cuando quiera.",
     "nl_sign_h2": "Recíbalo por correo",
     "nl_fields": {"name": "Su nombre", "email": "Correo electrónico", "submit": "Inscribirme",
                   "fine": "Nunca vendo su información. La uso solo para contestarle y enviarle lo que pidió.",
@@ -1095,6 +1095,7 @@ def mail_form(T, lang, subject, fields_html, submit_label, form_id="", ok=None):
         action = f'https://formspree.io/f/{SITE["formspree_id"]}'
         hidden = (f'<input type="hidden" name="_subject" value="{esc(subject)}">'
                   f'<input type="hidden" name="language" value="{"Spanish" if lang == "es" else "English"}">'
+                  + ('<input type="hidden" name="newsletter_label" value="NewsletterSpanish">' if lang == "es" else "") +
                   '<div style="display:none" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" value=""></div>')
         if lang == "es":
             ok = "Gracias. Su solicitud llegó a J.R. Recibirá respuesta en un día hábil."
@@ -1211,7 +1212,7 @@ def footer_signup(T):
         return ""
     subj = "Newsletter sign-up from " + SITE["domain"] if not es else "Inscripción al boletín desde " + SITE["domain"]
     if es:
-        line = ("Front Porch Notes", ": una nota mensual breve sobre lo que se vendieron las casas en nuestros pueblos. Solo su correo.")
+        line = (NL3.NAME_ES + " con José", ": una nota mensual breve sobre lo que se vendieron las casas en nuestros pueblos. Solo su correo.")
         btn, lab, ph = "Suscribirme", "Su correo electrónico", "Su correo"
         ok = T["nl_fields"]["ok"]
         bad = "No se pudo enviar. Por favor envíe un texto a J.R. al " + SITE["phone"] + "."
@@ -1226,6 +1227,7 @@ def footer_signup(T):
             f'data-ok="{esc(ok)}" data-bad="{esc(bad)}" data-sending="{esc(sending)}">'
             f'<input type="hidden" name="_subject" value="{esc(subj)}">'
             f'<input type="hidden" name="language" value="{"Spanish" if es else "English"}">'
+            + ('<input type="hidden" name="newsletter_label" value="NewsletterSpanish">' if es else "") +
             '<input type="hidden" name="source" value="footer">'
             '<div style="display:none" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" value=""></div>'
             f'<p class="t"><b>{esc(line[0])}</b>{esc(line[1])}</p>'
@@ -1786,7 +1788,56 @@ def page_issue2():
 <p class="fine">Got this from a friend? <a href="../newsletter.html">Sign up to get Front Porch Notes by email.</a></p>
 </div></section>"""
 
+import nl_issue3 as NL3
+
+def page_issue3(es=False):
+    """Issue 3, first one in both languages. All the words live in nl_issue3.py. Links are written as if from es/ (Spanish) or newsletter/ (English)."""
+    c = NL3.C["es" if es else "en"]
+    up = "" if es else "../"
+    ps = lambda xs: "".join(f"<p>{x}</p>" for x in xs)
+    n, d = NL3.n, NL3.d
+    h = c["th"]
+    names = [(t, NL3.NUM[t]) for t in NL3.TOWNS] + [(c["all"], NL3.ALL)]
+    yr = ("Mismas fechas de 2025", "Se vendieron: {} ({} en las mismas fechas del año pasado)", "Del 1 de octubre al 31 de diciembre de 2026") if es else ("Same time 2025", "Homes sold: {} ({} the same time last year)", "October 1 to December 31, 2026")
+    tot = lambda t: ' class="tot"' if t == c["all"] else ""
+    rows = "".join(f'<tr{tot(t)}><th scope="row">{esc(t)}</th><td>{n(x and x[1])}</td><td>{n(x and x[0])}</td><td>{d(x and x[2])}</td></tr>' for t, x in names)
+    boxes = "".join(f'<li{tot(t)}><b>{esc(t)}</b><span>{yr[1].format(n(x and x[1]), n(x and x[0]))}</span><span>{h[3]}: {d(x and x[2])}</span></li>' for t, x in names)
+    if es:
+        back, jump, val, valp, btn = "Todos los boletines", "Vaya a", "¿Cuánto vale su casa hoy?", "Deme la dirección. En un día hábil le preparo una valuación por escrito. Reviso su casa y las ventas recientes a su alrededor. Yo mismo preparo cada valuación. No es un cálculo automático. Gratis y sin compromiso.", "Quiero saber el valor de mi casa"
+        sign = f"“Principios Antes De Ganancias” · José “J.R.” Grimaldo, Profesional de Bienes Raíces · Licencia de SC #95641 · {esc(BRAND['brokerage'])} · {esc(BRAND['office'])} · Envíeme un texto al <a href=\"sms:{SITE['phone_tel']}\">{SITE['phone']}</a>. Es la forma más rápida de comunicarse conmigo."
+        friend = f'¿Se lo mandó un amigo? <a href="newsletter.html">Inscríbase para recibir {esc(NL3.NAME_ES)} con José por correo.</a>'
+        title = f"{NL3.NAME_ES} {c['by']}"
+    else:
+        back, jump, val, valp, btn = "All newsletters", "Jump to", "What's your home worth today?", "Send me your address. Within one business day I'll prepare a written valuation. I look at your home and the recent sales around it. I prepare each one myself. It's not an automatic estimate. Free, with no obligation.", "Get my free valuation"
+        sign = f"“Principles Before Profits” · J.R. Grimaldo, Real Estate Professional · SC License #95641 · {esc(BRAND['brokerage'])} · {esc(BRAND['office'])} · Text me at <a href=\"sms:{SITE['phone_tel']}\">{SITE['phone']}</a>. It's the fastest way to reach me. · Hablo español."
+        friend = 'Got this from a friend? <a href="../newsletter.html">Sign up to get Front Porch Notes by email.</a>'
+        title = "Front Porch Notes with J.R."
+    cap = lambda k: k[0] + k[1:].lower()
+    glinks = "".join(f'<p><a href="{up}{u.split("?")[0].replace("es/", "", 1)}">{t}</a></p>' for u, t in c["g_links"])
+    return f"""
+<section class="nl-head"><div class="wrap">
+<p class="fine"><a href="{up}newsletter.html">&larr; {back}</a></p>
+<p class="nl-kicker">{title} · {c["bar"]}</p>
+<h1>{title}</h1>
+<p>{jump}: <a href="#towns">{cap(c["k_towns"])}</a> · <a href="#guides">{cap(c["k_guides"].split(",")[0])}</a> · <a href="#tip">{cap(c["k_tip"])}</a></p>
+</div></section>
+<section id="towns"><div class="wrap nl-body"><h2>{cap(c["k_towns"])}</h2><h3>{c["h_towns"]}</h3>{ps(c["towns"][:2])}</div>
+<div class="wrap"><div class="tbl-wrap"><table class="nl-table"><caption>{yr[2]}</caption>
+<thead><tr><th scope="col">{h[0]}</th><th scope="col">{h[1]} 2026</th><th scope="col">{yr[0]}</th><th scope="col">{h[3]} 2026</th></tr></thead><tbody>{rows}</tbody></table></div>
+<ul class="nl-boxes"><li class="cap">{yr[2]}</li>{boxes}</ul></div>
+<div class="wrap nl-body"><p class="fine">{c["src"].replace(" Last year&rsquo;s number is in parentheses.", "").replace(" Entre paréntesis, las del año pasado.", "")}</p><p>{c["towns"][2]}</p></div></section>
+<section class="alt" id="guides"><div class="wrap nl-body"><h2>{cap(c["k_guides"].split(",")[0])}</h2><h3>{c["h_guides"]}</h3>{ps(c["guides"])}{glinks}</div></section>
+<section id="tip"><div class="wrap nl-body"><h2>{cap(c["k_tip"])}</h2><h3>{c["h_tip"]}</h3>{ps(c["tip"] + c["tip_more"])}</div></section>
+<section id="rates"><div class="wrap nl-body"><h2>{cap(c["k_rates"])}</h2><p>{c["rate"]}</p><p>{c["rate2"]}</p></div></section>
+<section class="alt"><div class="wrap"><h2>{val}</h2><p>{valp}</p><p><a class="btn" href="{up}home-value.html">{btn}</a></p>
+<p class="nl-sign">{sign}</p><p class="fine">{friend}</p></div></section>"""
+
 NEWSLETTERS = [
+    {"path": "newsletter/issue-3.html", "date": "January 2027", "title": "Front Porch Notes, Issue 3", "es": "es/newsletter/issue-3.html",
+     "summary": "How much homes in our towns sold for at the end of the year. Plus how your asking price gets decided, and all my free guides in one place.",
+     "date_es": "Enero de 2027", "title_es": NL3.NAME_ES + " con José",
+     "summary_es": "En cuánto se vendieron las casas en nuestros pueblos al final del año. Además, cómo se decide el precio de su casa, y mis guías gratis.",
+     "builder": page_issue3},
     {"path": "newsletter/issue-2.html", "date": "December 2026",
      "title": "Front Porch Notes, Issue 2",
      "summary": "How much homes in our towns sold for this fall. Plus one family and four homes, and a tip for selling in December.",
@@ -1808,6 +1859,9 @@ def page_newsletter(T):
     if NEWSLETTERS:
         items = "".join(f'<li><a href="{up}{n["path"]}"><b>{esc(n["title"])}</b></a>'
                         f'<span class="c"> · {esc(n["date"])}</span><br><span class="fine">{esc(n.get("summary", ""))}</span></li>' for n in NEWSLETTERS)
+        if es:
+            items = ("".join(f'<li><a href="newsletter/{n["es"].rsplit("/", 1)[1]}"><b>{esc(n["title_es"])}</b></a><span class="c"> · {esc(n["date_es"])}</span><br><span class="fine">{esc(n["summary_es"])}</span></li>' for n in NEWSLETTERS if n.get("es"))
+                     + "".join(f'<li><a href="{up}{n["path"]}"><b>{esc(n["title"])}</b></a><span class="c"> · {esc(n["date"])} · en inglés</span></li>' for n in NEWSLETTERS))
         past = f'<ul class="nl-list">{items}</ul>'
     else:
         past = f'<div class="empty"><p style="margin:0">{esc(T["nl_empty"])}</p></div>'
@@ -2511,7 +2565,7 @@ def more_help(es, up):
         items = [("sales-list.html", "Una lista de ventas recientes cerca de usted", "Casas parecidas a la suya que se vendieron cerca, con los precios reales. La lista está en inglés."),
                  ("home-value.html", "Cuánto vale su casa", "Una valoración gratis por escrito, preparada por mí."),
                  ("free-books.html", "Libros gratis sobre vender su casa", "Dos libros cortos impresos, en inglés, que le envío por correo."),
-                 ("newsletter.html", "Mi boletín mensual, Front Porch Notes", "Noticias de las casas de la zona, una vez al mes. En inglés.")]
+                 ("newsletter.html", "Mi boletín mensual, " + NL3.NAME_ES + " con José", "Noticias de las casas de la zona, una vez al mes. En español.")]
         h = "Más ayuda gratis, si la quiere"
         p = "Nada de esto hace falta para abrir la guía. Es solo por si le sirve."
     else:
@@ -2591,7 +2645,7 @@ def land_help(es, up):
     if es:
         h, p = "Más ayuda gratis, si la quiere", "Nada de esto hace falta para abrir la guía. Es solo por si le sirve."
         items = [("sms:+18643812326", "Las ventas de terrenos cerca de usted", "Mándeme un texto al 864-381-2326 con la dirección o el número de parcela. Le busco gratis las ventas de terrenos parecidos cerca."),
-                 ("newsletter.html", "Mi boletín mensual, Front Porch Notes", "Noticias de las casas y terrenos de la zona, una vez al mes. En inglés.")]
+                 ("newsletter.html", "Mi boletín mensual, " + NL3.NAME_ES + " con José", "Noticias de las casas y terrenos de la zona, una vez al mes. En español.")]
     else:
         h, p = "More free help, if you want it", "None of this is needed to open the guide. It's here in case it helps."
         items = [("sms:+18643812326", "Land sales near you", "Text me at 864-381-2326 with the address or parcel number. I'll pull the land sales near you for free."),
@@ -2801,7 +2855,7 @@ def page_sales_list(T=None):
         fields = ('<input type="hidden" name="request" value="saleslist"><input type="hidden" name="idioma" value="es">'
                   + '<div class="two">' + field("name", "Su nombre", req=True) + field("email", "Correo electrónico", "email", req=True) + '</div>'
                   + '<div class="pair">' + field("street", "Dirección de su casa (calle)", req=True) + field("city", "Pueblo", req=True) + '</div>'
-                  + '<p class="fine">También recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Puede cancelarlo cuando quiera. '
+                  + '<p class="fine">También recibirá mi boletín mensual, Entre Vecinos, en español. Puede cancelarlo cuando quiera. '
                     'Nunca vendo su información. La uso solo para contestarle y enviarle lo que pidió.</p>')
         form = mail_form(T, "es", "Solicitud: Lista de ventas (español)", fields, "Envíeme la lista", "sl-form",
                          ok="Gracias. Recibí su solicitud. Se la envío yo mismo por correo electrónico, por lo general en un día.")
@@ -2845,7 +2899,7 @@ def page_post_home(T=None):
                   + '<p class="fine">Fotos: después de enviar esto, le mando un texto para recibir sus fotos.</p>'
                   + '<label class="consent"><input type="checkbox" name="permission" value="yes" required>'
                   + '<span>' + esc(POST_HOME_PERMISSION_ES) + '</span></label>'
-                  + '<p class="fine">También recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Puede cancelarlo cuando quiera. '
+                  + '<p class="fine">También recibirá mi boletín mensual, Entre Vecinos, en español. Puede cancelarlo cuando quiera. '
                     'Nunca vendo su información. La uso solo para contestarle y enviarle lo que pidió.</p>')
         form = mail_form(T, "es", "FSBO page request from jrREsales.com (español)", fields, "Publique mi casa", "fp-form",
                          ok="Gracias. Recibí su solicitud. Le mando un texto yo mismo, por lo general en un día, para recibir sus fotos.")
@@ -3072,29 +3126,29 @@ var NOTES={
  es:{
   v:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Recibí su solicitud de valuación para {addr}. Ya estoy revisando las ventas recientes cerca de usted, y tendrá su valuación por correo en un día hábil. Si tiene alguna pregunta, escríbame aquí. - J.R.",
      subj:"Su solicitud de valuación para {addr}",
-     mail:"Hola {first}:\n\nGracias por pedirme la valuación de su casa en {addr}. Recibí su solicitud y ya estoy trabajando en ella.\n\nSoy Profesional de Bienes Raíces con licencia en Carolina del Sur y preparo cada valuación personalmente. Voy a revisar las ventas recientes cerca de usted y los detalles de su casa, y le enviaré una valuación por escrito en un día hábil, con las ventas que usé para que vea el razonamiento. Es mi opinión de valor como agente de bienes raíces, no un appraisal (el informe de valor que pide el banco).\n\nTambién recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi prefiere hablar antes, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
+     mail:"Hola {first}:\n\nGracias por pedirme la valuación de su casa en {addr}. Recibí su solicitud y ya estoy trabajando en ella.\n\nSoy Profesional de Bienes Raíces con licencia en Carolina del Sur y preparo cada valuación personalmente. Voy a revisar las ventas recientes cerca de usted y los detalles de su casa, y le enviaré una valuación por escrito en un día hábil, con las ventas que usé para que vea el razonamiento. Es mi opinión de valor como agente de bienes raíces, no un appraisal (el informe de valor que pide el banco).\n\nTambién recibirá mi boletín mensual, Entre Vecinos, en español. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi prefiere hablar antes, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
   n:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Gracias por inscribirse a mi boletín. Sale una vez al mes. Si algún día tiene una pregunta sobre su casa, escríbame aquí. - J.R.",
      subj:"Gracias por inscribirse a mi boletín",
      mail:"Hola {first}:\n\nGracias por inscribirse a mi boletín mensual. Ya está en la lista, y el próximo boletín le llegará a este correo.\n\nSi algún día tiene una pregunta sobre su casa o el mercado, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
   b:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Recibí su solicitud de libro desde mi página web. Sale por correo en los próximos días. Si algún día quiere hablar de su casa, escríbame aquí. - J.R.",
      subj:"Su solicitud de libro gratis",
-     mail:"Hola {first}:\n\nGracias por pedirlo. Recibí su solicitud, y saldrá por correo a {addr} en los próximos días.\n\nTambién recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSin compromiso. Si algún día quiere hablar de vender o comprar una casa, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
+     mail:"Hola {first}:\n\nGracias por pedirlo. Recibí su solicitud, y saldrá por correo a {addr} en los próximos días.\n\nTambién recibirá mi boletín mensual, Entre Vecinos, en español. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSin compromiso. Si algún día quiere hablar de vender o comprar una casa, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
   g:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Gracias por pedir mi guía para vendedores. Aquí la tiene: https://jrREsales.com/assets/guia-vendedores.pdf - J.R.",
      subj:"Su guía para vendedores: Cómo vender su casa, paso a paso",
-     mail:"Hola {first}:\n\nGracias por pedir mi guía para vendedores, \"Cómo vender su casa, paso a paso\". Puede abrirla o guardarla aquí:\n\nhttps://jrREsales.com/assets/guia-vendedores.pdf\n\nLe explica toda la venta, desde que prepara su casa hasta el día del cierre.\n\nTambién recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta sobre su casa, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
+     mail:"Hola {first}:\n\nGracias por pedir mi guía para vendedores, \"Cómo vender su casa, paso a paso\". Puede abrirla o guardarla aquí:\n\nhttps://jrREsales.com/assets/guia-vendedores.pdf\n\nLe explica toda la venta, desde que prepara su casa hasta el día del cierre.\n\nTambién recibirá mi boletín mensual, Entre Vecinos, en español. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta sobre su casa, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
   y:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Le acabo de enviar por correo la guía que me pidió. - J.R.",
      subj:"La guía que me pidió",
-     mail:"Hola {first}:\n\nAquí está la guía que me pidió: Buying Your Home, Step by Step (Cómo comprar su casa, paso a paso). La guía está en inglés.\nhttps://jrREsales.com/assets/buyers-guide.pdf\n\nTambién recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta, o ya está listo para empezar a buscar, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
+     mail:"Hola {first}:\n\nAquí está la guía que me pidió: Buying Your Home, Step by Step (Cómo comprar su casa, paso a paso). La guía está en inglés.\nhttps://jrREsales.com/assets/buyers-guide.pdf\n\nTambién recibirá mi boletín mensual, Entre Vecinos, en español. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta, o ya está listo para empezar a buscar, envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
   f:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Le acabo de enviar por correo la guía que me pidió. - J.R.",
      subj:"La guía que me pidió",
-     mail:"Hola {first}:\n\nAquí está la guía que me pidió, y dos cosas que van con ella. Los tres documentos están en inglés.\n\n1. Selling Your Home on Your Own, Step by Step (Cómo vender su casa por su cuenta, paso a paso).\nhttps://jrREsales.com/assets/fsbo-guide.pdf\n\n2. El formulario de divulgación de Carolina del Sur. Debe entregárselo al comprador antes de que los dos firmen un contrato.\nhttps://jrREsales.com/assets/sc-disclosure-form.pdf\n\n3. Una lista de una página para las visitas, para su refrigerador.\nhttps://jrREsales.com/assets/fsbo-showing-checklist.pdf\n\nTambién recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta, o quiere una lista de ventas recientes cerca de usted, solo pregúnteme. Sin costo y sin compromiso. Envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje.\n\nLe deseo mucha suerte con su venta."},
+     mail:"Hola {first}:\n\nAquí está la guía que me pidió, y dos cosas que van con ella. Los tres documentos están en inglés.\n\n1. Selling Your Home on Your Own, Step by Step (Cómo vender su casa por su cuenta, paso a paso).\nhttps://jrREsales.com/assets/fsbo-guide.pdf\n\n2. El formulario de divulgación de Carolina del Sur. Debe entregárselo al comprador antes de que los dos firmen un contrato.\nhttps://jrREsales.com/assets/sc-disclosure-form.pdf\n\n3. Una lista de una página para las visitas, para su refrigerador.\nhttps://jrREsales.com/assets/fsbo-showing-checklist.pdf\n\nTambién recibirá mi boletín mensual, Entre Vecinos, en español. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta, o quiere una lista de ventas recientes cerca de usted, solo pregúnteme. Sin costo y sin compromiso. Envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje.\n\nLe deseo mucha suerte con su venta."},
   s:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Le acabo de enviar por correo la lista de ventas recientes cerca de {addr}. - J.R.",
      subj:"Ventas recientes cerca de {addr}",
      tip:"Before you send: attach the one-page sales list for this address.",
-     mail:"Hola {first}:\n\nAquí está la lista de ventas recientes cerca de {addr} que me pidió. Va adjunta. Son casas parecidas que se vendieron cerca, con los precios reales de venta. La lista está en inglés.\n\nTambién recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta, solo pregúnteme. Envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
+     mail:"Hola {first}:\n\nAquí está la lista de ventas recientes cerca de {addr} que me pidió. Va adjunta. Son casas parecidas que se vendieron cerca, con los precios reales de venta. La lista está en inglés.\n\nTambién recibirá mi boletín mensual, Entre Vecinos, en español. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\nSi tiene alguna pregunta, solo pregúnteme. Envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje."},
   c:{text:"Hola {first}, le saluda J.R. Grimaldo de NorthGroup Real Estate. Recibí su mensaje desde mi página web. ¿A qué hora le queda bien que hablemos? También puede escribirme aquí. - J.R.",
      subj:"Gracias por comunicarse",
-     mail:"Hola {first}:\n\nGracias por su mensaje. Lo recibí y quería avisarle de inmediato.\n\nTambién recibirá mi boletín mensual, Front Porch Notes, que está en inglés. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\n¿A qué hora le queda bien que hablemos? Envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje. También puede simplemente responder a este correo."}}
+     mail:"Hola {first}:\n\nGracias por su mensaje. Lo recibí y quería avisarle de inmediato.\n\nTambién recibirá mi boletín mensual, Entre Vecinos, en español. Si prefiere no recibirlo, solo responda a este correo y dígamelo.\n\n¿A qué hora le queda bien que hablemos? Envíeme un texto al 864-381-2326. Es la forma más rápida de comunicarse conmigo. Si prefiere llamar y no contesto, por favor deje un mensaje. También puede simplemente responder a este correo."}}
 };
 var q=new URLSearchParams(location.hash.slice(1));
 var d={t:['c','b','n','g','f','s','y','p'].indexOf(q.get('t'))>=0?q.get('t'):'v',l:q.get('l')==='es'?'es':'en',n:q.get('n')||'',p:(q.get('p')||'').replace(/[^0-9+]/g,''),e:q.get('e')||'',a:q.get('a')||''};
@@ -3182,7 +3236,7 @@ META_ES = {
    "Lo que dicen los clientes de vender y comprar casas con J.R. Grimaldo, Profesional de Bienes Raíces, en el Upstate de Carolina del Sur."),
  "free-books.html": ("Guías y libros gratis para vender su casa – J.R. Grimaldo",
    "Guías y libros gratis para vender su casa, de J.R. Grimaldo en Landrum, SC: una guía de 8 páginas en español por correo electrónico y dos libros impresos."),
- "newsletter.html": ("Boletín mensual, Front Porch Notes – J.R. Grimaldo",
+ "newsletter.html": ("Boletín mensual, " + NL3.NAME_ES + " con José – J.R. Grimaldo",
    "El boletín mensual gratis de J.R. Grimaldo sobre las casas en Landrum y el Upstate de Carolina del Sur. Inscríbase por correo."),
  "contact.html": ("Contácteme – J.R. Grimaldo",
    "Envíe un texto a J.R. Grimaldo al 864-381-2326. Es la forma más rápida de comunicarse con él. Bienes raíces en Landrum y el Upstate."),
@@ -3308,7 +3362,7 @@ gtag('event','open_tour_page',{source:s||'website',guide:'tour-page'});})();</sc
     base = "https://" + SITE["domain"] + "/"
     urls = ["", "home-value.html", "listings.html", "sold.html", "about.html", "reviews.html", "free-books.html", "newsletter.html", "contact.html", "sellers-guide.html", "fsbo-guide-info.html", "sales-list.html", "post-your-home.html", "sell-my-house-landrum.html", *[f"sell-my-house-{k}.html" for k in SELL_TOWNS_LIVE], "land-guide.html", "es/land-guide.html",
             "es/", "es/home-value.html", "es/listings.html", "es/sold.html", "es/about.html", "es/reviews.html", "es/free-books.html", "es/newsletter.html", "es/contact.html", "es/sellers-guide.html", "privacy.html", "es/privacy.html", "es/sales-list.html", "es/post-your-home.html"]
-    urls += [n["path"] for n in NEWSLETTERS]
+    urls += [n["path"] for n in NEWSLETTERS] + [n["es"] for n in NEWSLETTERS if n.get("es")]
     urls += ["fsbo/" + h["slug"] + ".html" for h in OWNER_HOMES]
     urls += [b["slug"] + ".html" for b in BOOKS] + ["es/" + b["slug"] + ".html" for b in BOOKS] + [k + ".html" for k in TOWN_PAGES]
     import datetime as _dt
@@ -3388,7 +3442,12 @@ gtag('event','open_tour_page',{source:s||'website',guide:'tour-page'});})();</sc
         for n in NEWSLETTERS:
             fname = n["path"].split("/", 1)[1]
             (OUT / n["path"]).write_text(layout(NLT, fname, n["title"] + " – Front Porch Notes with J.R.",
-                                                n["builder"](), "../es/newsletter.html", n["summary"]))
+                                                n["builder"](), "../" + n.get("es", "es/newsletter.html"), n["summary"]))
+            if n.get("es"):   # Spanish issue page: laid out as if in es/, then every relative link goes one folder up
+                (OUT / "es" / "newsletter").mkdir(exist_ok=True)
+                h = layout(ES, "newsletter/" + fname, n["title_es"] + " – " + n["date_es"], n["builder"](True), "../" + n["path"], n["summary_es"])
+                h = _re.sub(r'((?:href|src)=")(?!https?:|#|mailto:|tel:|sms:|/|data:)', r"\1../", h)
+                (OUT / n["es"]).write_text(h)
     for name, (title, body, sw, alt) in pages.items():
         title, desc = _meta(META_EN, name, title, D[name], n_sales, REPEAT_FAMILIES)
         (OUT / name).write_text(layout(EN, name, title, body, sw, desc, alt))
